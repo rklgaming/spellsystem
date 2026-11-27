@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RKL Spell System Guide</title>
+<meta name="description" content="Interactive guide for the RKL Spell System for FiveM: install, spells, grimoire, Architect editor, configuration, spells from other scripts and the API.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/guide.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='%23d8b25a'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="brand" href="#overview">RKL <span>Spell System</span> <small>Guide</small></a>
+  <span class="badge">rklspellcore 2.8.0</span>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search spells, settings, commands ... ( / )" autocomplete="off" aria-label="Search the guide">
+    <div class="results" id="results"></div>
+  </div>
+  <button class="iconbtn" id="themeBtn" aria-label="Light or dark">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+  </button>
+</header>
+
+<div class="wrap">
+<nav class="side" aria-label="Sections">
+  <div class="grp">Start</div>
+  <a href="#overview"><span class="num">1</span>Overview</a>
+  <a href="#install"><span class="num">2</span>Install</a>
+  <a href="#players"><span class="num">3</span>Playing</a>
+  <div class="grp">Content</div>
+  <a href="#spells"><span class="num">4</span>Spells</a>
+  <a href="#grimoire"><span class="num">5</span>Grimoire &amp; Architect</a>
+  <div class="grp">Server owners</div>
+  <a href="#commands"><span class="num">6</span>Commands</a>
+  <a href="#config"><span class="num">7</span>Configuration</a>
+  <a href="#external"><span class="num">8</span>Spells from other scripts</a>
+  <a href="#making"><span class="num">9</span>Make your own spell</a>
+  <div class="grp">Developers</div>
+  <a href="#api"><span class="num">10</span>Exports &amp; events</a>
+  <a href="#faq"><span class="num">11</span>Troubleshooting</a>
+</nav>
+
+<main>
+
+<!-- ============================================================ OVERVIEW -->
+<section id="overview">
+  <div class="hero">
+    <h1>RKL Spell System</h1>
+    <p class="lead">A complete magic system for FiveM: an engine that draws every spell with its own props, particles and
+      animations on every nearby player, checks every hit on the server, and a grimoire with skill trees, mana,
+      cooldowns, a hotbar and an in-game editor.</p>
+    <div class="stats">
+      <div class="stat"><b id="statSpells">103</b><span>spells</span></div>
+      <div class="stat"><b id="statGroups">15</b><span>spell groups</span></div>
+      <div class="stat"><b id="statArch">22</b><span>archetypes</span></div>
+      <div class="stat"><b id="statEl">14</b><span>elements</span></div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><h4>One engine, small spells</h4><p><code>rklspellcore</code> holds the engine and the grimoire. Every spell is its own small resource: start only the ones you want.</p></div>
+    <div class="card"><h4>Staged effects</h4><p>Spells play as scenes: casting circles, imploding rings, domes, spires, serpents, storm clouds, blood moons. Props are sized in metres.</p></div>
+    <div class="card"><h4>Own animations</h4><p>Most spells have their own caster animation; hits land on the strike frames of the clip.</p></div>
+    <div class="card"><h4>Server-checked</h4><p>Damage is capped per spell, distances are measured on the server, every victim has a hit budget. A cheated client cannot raise the numbers.</p></div>
+    <div class="card"><h4>Aim marker + cast bar</h4><p>A marker shows where the spell lands (or its flight path). E casts, BACKSPACE cancels; a broken cast refunds the mana.</p></div>
+    <div class="card"><h4>Grimoire + Architect</h4><p>Skill trees, codex, spellbook, loadout and a hotbar with health and mana. Edit spells, trees, altars and shops in game, live, with history.</p></div>
+    <div class="card"><h4>Any spell script</h4><p>Add spells from other scripts to the grimoire without editing them: events, exports, commands or a hook.</p></div>
+    <div class="card"><h4>Clean on performance</h4><p>No dynamic lights, a single shared particle pack, props and clips streamed per spell, and nothing drawn beyond 120 m.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ INSTALL -->
+<section id="install">
+  <h2>Install</h2>
+  <p class="lead">Tick each step as you go. Your progress is kept in this browser.</p>
+
+  <div class="opts">
+    <label>Framework
+      <select id="optFramework" style="height:30px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text)">
+        <option value="auto">auto (detect)</option><option value="esx">ESX</option><option value="qb">QBCore</option>
+        <option value="qbx">Qbox</option><option value="standalone">Standalone</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="optOx" checked> I use ox_inventory (tomes and potions)</label>
+    <label><input type="checkbox" id="optAll" checked> Start every spell folder</label>
+  </div>
+  <div class="progress" id="installBar"><div></div></div>
+  <div class="toolbar"><span class="count" id="installCount"></span><button class="btn" id="installReset" type="button">Reset checklist</button></div>
+
+  <ol class="steps" id="installSteps">
+    <li>
+      <h4>Check the requirements <label class="tick"><input type="checkbox"> done</label></h4>
+      <ul>
+        <li>A current FXServer artifact with OneSync on (the txAdmin default). Tested on game build 3258.</li>
+        <li><a href="https://github.com/overextended/oxmysql">oxmysql</a> (required: the grimoire saves players and the catalog in your database).</li>
+        <li>Optional: <code>ox_inventory</code> for spell tomes and potions; ESX, QBCore or Qbox (standalone works too).</li>
+      </ul>
+    </li>
+    <li>
+      <h4>Copy the folders <label class="tick"><input type="checkbox"> done</label></h4>
+      <p>Put <code>rklspellcore</code> and the <code>[spells]</code> folder (or the spells you have) into your <code>resources</code> folder:</p>
+<pre><code>resources/
+  [new spell system]/
+    rklspellcore/          the engine + the grimoire
+    [spells]/
+      [blast]/rklfireblast/
+      [ball]/rklfireball/
+      ...</code></pre>
+      <p>Each spell holds <code>fxmanifest.lua</code>, <code>shared/config.lua</code> (the spell), <code>client/</code>, <code>server/</code>, <code>stream/</code> (its own props and animations) and <code>html/</code> (its icon).</p>
+    </li>
+    <li>
+      <h4>Add the lines to server.cfg <label class="tick"><input type="checkbox"> done</label></h4>
+      <p>The order matters: the database, then the engine, then the spells. <span id="mineNote"></span></p>
+      <pre><code id="cfgOut"></code></pre>
+    </li>
+    <li>
+      <h4>Pick the framework <label class="tick"><input type="checkbox"> done</label></h4>
+      <p><code>auto</code> finds ESX, QBCore or Qbox by itself. Set it only if you want to force one:</p>
+      <pre><code id="fwOut"></code></pre>
+    </li>
+    <li id="oxItems">
+      <h4>Add the items to ox_inventory <label class="tick"><input type="checkbox"> done</label></h4>
+      <p>Paste into <code>ox_inventory/data/items.lua</code>:</p>
+<pre><code>['arcana_tome'] = {
+    label = 'Spell Tome', weight = 400, stack = false, close = true,
+    description = 'Read it to learn the spell written inside.',
+    client = { export = 'rklspellcore.useTome' },
+},
+['arcana_health_potion'] = {
+    label = 'Health Potion', weight = 250, stack = true, close = true,
+    description = 'A crimson draught that closes wounds.',
+    client = { export = 'rklspellcore.usePotion' },
+},
+['arcana_mana_potion'] = {
+    label = 'Mana Potion', weight = 250, stack = true, close = true,
+    description = 'A sapphire draught that refills your mana.',
+    client = { export = 'rklspellcore.usePotion' },
+},</code></pre>
+      <p>Give a tome with <code>arcana_tome &lt;id|me&gt; &lt;spell id&gt;</code>; the tome teaches the spell in its metadata.</p>
+    </li>
+    <li>
+      <h4>Start the server and read the console <label class="tick"><input type="checkbox"> done</label></h4>
+      <p>On the first start the grimoire creates its tables (<code>arcana_*</code>) and fills the catalog from its seed file. Look for:</p>
+<pre><code>[rklspellcore] catalog v1: 9 schools, 103 spells, 9 trees, 130 nodes
+[rklspellcore] ready: framework esx, catalog v1</code></pre>
+      <p>Players of the old rklgrimoire tables are copied once (the old tables are only read).</p>
+    </li>
+    <li>
+      <h4>Test in game <label class="tick"><input type="checkbox"> done</label></h4>
+      <p>As an admin: <code>/spelltest</code> opens the test menu (arrows pick, ENTER casts, LEFT ALT shows the mouse, BACKSPACE closes). Then give yourself a spell, open the grimoire with <kbd>J</kbd>, drag it onto the hotbar (Loadout), hold right mouse and press its slot key.</p>
+<pre><code>arcana_give me fireball
+arcana_points me 10</code></pre>
+    </li>
+  </ol>
+</section>
+
+<!-- ============================================================ PLAYERS -->
+<section id="players">
+  <h2>Playing</h2>
+  <p class="lead">What players press, and how a cast works from the first key to the hit.</p>
+
+  <div class="keys">
+    <div class="key"><span class="k"><kbd>J</kbd></span><span>Open the grimoire (skill trees, codex, spellbook, loadout)</span></div>
+    <div class="key"><span class="k"><kbd>RMB</kbd></span><span>Hold to arm the spell keys (the stance)</span></div>
+    <div class="key"><span class="k"><kbd>1</kbd>&ndash;<kbd>9</kbd></span><span>Cast the spell in that hotbar slot (while holding right mouse)</span></div>
+    <div class="key"><span class="k"><kbd>Wheel</kbd></span><span>Change the hotbar page (while holding right mouse)</span></div>
+    <div class="key"><span class="k"><kbd>E</kbd></span><span>Cast at the marker</span></div>
+    <div class="key"><span class="k"><kbd>&#9003;</kbd></span><span>BACKSPACE: cancel the marker or the cast bar (mana comes back)</span></div>
+  </div>
+  <p class="count">Every key can be rebound in GTA Settings &gt; Key Bindings &gt; FiveM ("Arcana: cast slot N", the grimoire key).</p>
+
+  <h3>A cast, step by step</h3>
+  <ol>
+    <li><b>Aim.</b> Targeted spells open a marker: a ring the size of the spell that follows the ground, chevrons for line spells, small rings under anyone inside. Fast spells (projectiles, beams, breaths) aim freely at walls, bodies or the air and show their flight path as a dashed ribbon. Self spells skip the marker.</li>
+    <li><b>Confirm.</b> <kbd>E</kbd> casts, <kbd>BACKSPACE</kbd> or right mouse again cancels. The marker closes by itself after 15 seconds.</li>
+    <li><b>Charge.</b> The caster plays the spell's animation behind a cast bar. BACKSPACE, death, a ragdoll or a hit of 3+ damage breaks it, and a broken cast costs nothing.</li>
+    <li><b>Release.</b> The caster turns to face the point and the spell goes off. Every player within 120 m sees it.</li>
+    <li><b>Hit.</b> The server checks the hit (range, radius, damage cap, hit budget) and applies damage and status effects.</li>
+  </ol>
+
+  <h3>Special spells</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Spell</th><th>Controls</th></tr>
+    <tr><td>Fly</td><td><kbd>W</kbd> forward, <kbd>S</kbd> brake / back, <kbd>A</kbd> <kbd>D</kbd> turn, <kbd>SHIFT</kbd> climb, <kbd>CTRL</kbd> descend, <kbd>E</kbd> land. Let go and you hover. No fall damage while flying and 3 s after.</td></tr>
+    <tr><td>Transform / Transform Four Leg</td><td>Cast again to turn back. While in the four-legged form, attacks become bites.</td></tr>
+    <tr><td>Summon Wolf</td><td><kbd>E</kbd> on a body sends the pack after it.</td></tr>
+    <tr><td>Breaths</td><td>You stay rooted; the breath follows the camera.</td></tr>
+    <tr><td>Prison Hand / Prison Tree</td><td>Holds the victim in place; a shield spell (Protego) frees them.</td></tr>
+  </table></div>
+</section>
+
+<!-- ============================================================ SPELLS -->
+<section id="spells">
+  <h2>Spells</h2>
+  <p class="lead">Every spell, with its numbers and how to start it. Click a spell for its server.cfg line and cast snippets; tick "On my server" to build your server.cfg in the install guide.</p>
+  <div class="chips" id="groupChips"></div>
+  <div class="toolbar">
+    <input type="search" id="spellSearch" placeholder="Search by name, resource, element, status ..." aria-label="Search spells">
+    <select id="elFilter" aria-label="Element"></select>
+    <select id="typeFilter" aria-label="Archetype"></select>
+    <span class="count" id="spellCount"></span>
+  </div>
+  <div class="spell-grid" id="spellGrid"></div>
+
+  <div class="tabs" data-group="sref">
+    <button class="on" data-tab="arch" type="button">Archetypes</button>
+    <button data-tab="el" type="button">Elements</button>
+    <button data-tab="status" type="button">Status effects</button>
+  </div>
+  <div class="tabpane on" data-group="sref" data-tab="arch">
+    <p>An archetype is how a spell behaves; every spell config picks one with <code>type</code>.</p>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>type</th><th>What it does</th><th>Examples</th></tr></thead><tbody id="archTable"></tbody></table></div>
+  </div>
+  <div class="tabpane" data-group="sref" data-tab="el">
+    <p>The element gives a spell its particles, props, colours, sounds and status effect.</p>
+    <p id="elTable"></p>
+  </div>
+  <div class="tabpane" data-group="sref" data-tab="status">
+    <p>Built in, no other resource needed. A spell names one with <code>damage.status</code>; the numbers live in <code>Config.Status</code>.</p>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>status</th><th>Lasts</th><th>Effect</th></tr></thead><tbody id="statusTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ============================================================ GRIMOIRE -->
+<section id="grimoire">
+  <h2>Grimoire &amp; Architect</h2>
+  <p class="lead">The grimoire is the players' window; the Architect is the in-game editor behind it. Every game number lives in the database and can be changed live, without a restart.</p>
+
+  <div class="tabs" data-group="gr">
+    <button class="on" data-tab="win" type="button">The grimoire</button>
+    <button data-tab="arch" type="button">The Architect</button>
+    <button data-tab="learn" type="button">Learning spells</button>
+    <button data-tab="look" type="button">Themes</button>
+  </div>
+  <div class="tabpane on" data-group="gr" data-tab="win">
+    <ul>
+      <li><b>Skill trees</b>: one tree per school (Fire, Water &amp; Ice, Earth, Storm, Light, Dark, Blood, Wolf, Arcane). Spend skill points on spell nodes and passives.</li>
+      <li><b>Codex</b>: every spell with its description, numbers and ranks.</li>
+      <li><b>Spellbook</b>: the spells you know.</li>
+      <li><b>Loadout</b>: drag spells onto the hotbar pages.</li>
+      <li><b>Hotbar HUD</b>: slots with cooldowns, health and mana orbs (or bars).</li>
+    </ul>
+    <p>Levels come from XP (quests, monsters, admin commands); each level gives skill points. Mana regenerates over time and with potions.</p>
+  </div>
+  <div class="tabpane" data-group="gr" data-tab="arch">
+    <p>Open it with <code>/arcana</code> (or the Architect tab in the grimoire). Edit spells, schools, skill trees (drag nodes, connect them), altars, shops, trial runes, players and settings. Every save is live for all players at once, and every change can be undone in <b>History</b>.</p>
+    <p>Roles are aces; the first one a player has wins:</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>Ace</th><th>Can</th></tr>
+      <tr><td><code>arcana.admin</code></td><td>Everything (and server calls for spells from other scripts)</td></tr>
+      <tr><td><code>arcana.designer</code></td><td>Spells, schools, skill trees, history</td></tr>
+      <tr><td><code>arcana.builder</code></td><td>Altars, shops, trial runes</td></tr>
+      <tr><td><code>arcana.teacher</code></td><td>Give and take spells of online players</td></tr>
+      <tr><td><code>arcana.viewer</code></td><td>Look only</td></tr>
+    </table></div>
+<pre><code>add_ace group.admin arcana.admin allow
+add_principal identifier.license:xxxxxxxx arcana.designer   # one designer</code></pre>
+    <div class="note">The catalog starts from a seed file. A newer seed replaces it by itself only while nobody edited the catalog in game; after that, <code>arcana_reseed confirm</code> loads the new seed (backup first, player progress kept, in-game catalog edits replaced) or you add new spells by hand in the Architect.</div>
+  </div>
+  <div class="tabpane" data-group="gr" data-tab="learn">
+    <ul>
+      <li><b>Skill trees</b>: players buy spell nodes with skill points.</li>
+      <li><b>Altars</b>: placed in the world from the Architect; a rune trial teaches the spell.</li>
+      <li><b>Shops</b>: an arcane merchant sells tomes or lessons.</li>
+      <li><b>Tomes</b>: an ox_inventory item that teaches the spell in its metadata.</li>
+      <li><b>Admins and scripts</b>: <code>arcana_give</code>, the Architect's Players page, or <code>exports.rklspellcore:GrantSpell(src, id, 'quest')</code>.</li>
+    </ul>
+  </div>
+  <div class="tabpane" data-group="gr" data-tab="look">
+    <p>Three looks for the grimoire: <b>fantasy</b> (walnut and gold), <b>book</b> (leather and parchment pages) and <b>medieval</b> (iron, banners, vellum). Players can pick their own and arrange the layout with the quill button (saved per PC).</p>
+<pre><code>AConfig.UI = {
+    Scale = 1.0,
+    Theme = 'fantasy',     -- the default look
+    PlayerTheme = true,    -- false keeps everyone on Theme
+    Themes = nil,          -- nil = every theme, or { 'fantasy', 'book' }
+}</code></pre>
+  </div>
+</section>
+
+<!-- ============================================================ COMMANDS -->
+<section id="commands">
+  <h2>Commands</h2>
+  <p class="lead"><code>&lt;id&gt;</code> is a server id or <code>me</code>. Admin commands work from the server console or for players with <code>arcana.admin</code>.</p>
+  <div class="toolbar"><input type="search" id="cmdSearch" placeholder="Filter commands ..." aria-label="Filter commands"></div>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Command</th><th>Who</th><th>What it does</th></tr></thead><tbody id="cmdTable"></tbody></table></div>
+</section>
+
+<!-- ============================================================ CONFIG -->
+<section id="config">
+  <h2>Configuration</h2>
+  <p class="lead">Two files: <code>rklspellcore/config.lua</code> (the engine: <code>Config</code>) and <code>rklspellcore/arcana/config.lua</code> (the grimoire's start-up settings: <code>AConfig</code>). Game numbers (mana, cooldowns, XP curve, ranks, PvP) are edited in game in the Architect, and each spell's own numbers are in its <code>shared/config.lua</code>.</p>
+  <div class="toolbar"><input type="search" id="cfgSearch" placeholder="Filter settings, e.g. damage, key, theme ..." aria-label="Filter settings"></div>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody id="cfgTable"></tbody></table></div>
+</section>
+
+<!-- ============================================================ EXTERNAL -->
+<section id="external">
+  <h2>Spells from other scripts</h2>
+  <p class="lead">Put a spell made by anyone (any format) into the grimoire WITHOUT editing that script. Players learn it in a skill tree, put it on the hotbar and pay mana and cooldowns like any other spell. When a player casts it, our server checks it and then calls the other script the way it is normally started.</p>
+
+  <ol>
+    <li>Install the other script and <code>ensure</code> it. It keeps streaming its own files.</li>
+    <li>Find how it is started: its readme, or search its Lua for <code>RegisterCommand(</code>, <code>RegisterNetEvent(</code> or <code>exports(</code>.</li>
+    <li>Turn off its own key, command or item, so nobody casts it for free.</li>
+    <li>Add the spell: in the Architect (<code>/arcana</code> &gt; Spells &gt; New spell &gt; Cast through), or with the builder below in <code>rklspellcore/arcana/external_spells.lua</code>.</li>
+    <li>Make it learnable: a skill-tree node, a tome, a shop, an altar, or <code>arcana_give</code>.</li>
+  </ol>
+
+  <h3>Builder</h3>
+  <p>Fill in the form; the entry for <code>external_spells.lua</code> and the call it will make update as you type.</p>
+  <div class="builder">
+    <form class="form" id="xb" onsubmit="return false">
+      <label class="full">Start from an example
+        <select id="xbExample">
+          <option value="">(keep my values)</option>
+          <option value="event">Client event with skill arguments</option>
+          <option value="server">Server event with the target point</option>
+          <option value="command">Chat command</option>
+          <option value="ours">Effect-only script, our server deals the damage</option>
+          <option value="hook">Hook + your own bridge</option>
+        </select>
+      </label>
+      <h4>The spell</h4>
+      <label>Spell id <input id="xbId" value="ext_firebolt"></label>
+      <label>Name <input id="xbLabel" value="Firebolt"></label>
+      <label>School <select id="xbSchool"></select></label>
+      <label>Element <select id="xbElement"></select></label>
+      <label class="full">Description <input id="xbDesc" value="A quick bolt of fire."></label>
+      <h4>How it is started</h4>
+      <label>Script resource <input id="xbRes" value="xs_firebolt"></label>
+      <label>Cast through
+        <select id="xbVia"><option value="event">Event</option><option value="export">Export</option><option value="command">Command</option><option value="hook">Hook (own bridge)</option></select>
+      </label>
+      <label class="full">Side <select id="xbSide"></select></label>
+      <label id="xbNameLabel">Event name <input id="xbName" value="xs_firebolt:cast"></label>
+      <label>Arguments
+        <select id="xbArgs">
+          <option value="none">none</option>
+          <option value="skill" selected>skill (damage, true, radius, range, rank)</option>
+          <option value="rkl">rkl (skill + ticket)</option>
+          <option value="coords">coords (the target point)</option>
+          <option value="table">table (one table with everything)</option>
+        </select>
+      </label>
+      <label>Aim
+        <select id="xbAim"><option value="camera">Where the camera looks</option><option value="marker">Ground marker</option><option value="self">On the caster</option></select>
+      </label>
+      <label>Cast bar (s) <input id="xbChannel" type="number" min="0" max="10" step="0.5" value="0"></label>
+      <label>Hits
+        <select id="xbHits"><option value="script">The script deals its own damage</option><option value="ours">Our server deals the damage</option></select>
+      </label>
+      <label class="xb-ours">Hit delay (ms) <input id="xbDelay" type="number" min="0" max="10000" value="400"></label>
+      <label class="xb-ours">Hits per victim <input id="xbCount" type="number" min="1" max="20" value="1"></label>
+      <label class="xb-ours">Status
+        <select id="xbStatus"><option value="">none</option><option>burn</option><option>bleed</option><option>chill</option><option>freeze</option><option>soak</option><option>shock</option><option>stagger</option><option>blind</option><option>daze</option></select>
+      </label>
+      <label class="xb-ours">Knockback <input id="xbKnock" type="number" min="0" max="30" value="0"></label>
+      <h4>Numbers</h4>
+      <label>Damage <input id="xbDamage" type="number" value="40"></label>
+      <label>Mana <input id="xbMana" type="number" value="8"></label>
+      <label>Cooldown (s) <input id="xbCd" type="number" step="0.5" value="2.5"></label>
+      <label>Cast lock (s) <input id="xbWait" type="number" step="0.5" value="1"></label>
+      <label>Range (m) <input id="xbRange" type="number" value="50"></label>
+      <label>Radius (m) <input id="xbRadius" type="number" step="0.5" value="3"></label>
+      <label class="full" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="xbRanks" checked> Add three ranks (+5 damage each, the last one also -0.5 s cooldown)</label>
+    </form>
+    <div class="out">
+      <h4>external_spells.lua entry</h4>
+      <pre><code id="xbOut"></code></pre>
+      <h4>Call preview (rank 2)</h4>
+      <div class="preview-line" id="xbCall"></div>
+      <ul class="warnings" id="xbWarn"></ul>
+<pre><code>-- rklspellcore/arcana/external_spells.lua
+ExternalSpells = {
+    Enabled = true,
+    ServerResources = { },   -- resources our SERVER may call (admin)
+    Spells = {
+        -- paste entries here
+    },
+}</code></pre>
+      <p class="count">Restart the server (or <code>ensure rklspellcore</code>) after editing the file. <code>sync = 'add'</code> (default) adds a spell only when it does not exist yet, so later Architect edits are kept; <code>sync = 'file'</code> makes the file win at every start.</p>
+    </div>
+  </div>
+
+  <h3>Argument tokens</h3>
+  <p>In the Architect each argument row is a token (a number of this cast), a fixed value, or a table with the script's own key names. Tokens may be multiplied (<code>mul</code>), offset (<code>add</code>) and rounded (<code>int = true</code>).</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Token</th><th>Value</th></tr>
+    <tr><td><code>damage</code> <code>radius</code> <code>range</code> <code>rank</code></td><td>This cast's numbers (rank and skill-tree bonuses included), checked by our server</td></tr>
+    <tr><td><code>mana</code> <code>cooldown</code></td><td>Mana paid, cooldown started</td></tr>
+    <tr><td><code>aoe</code></td><td><code>true</code> (the old skill-system argument)</td></tr>
+    <tr><td><code>ticket</code></td><td>The cast ticket id</td></tr>
+    <tr><td><code>spell</code> <code>label</code> <code>element</code></td><td>The spell's id, name, element</td></tr>
+    <tr><td><code>source</code> <code>ped</code> <code>caster</code> <code>heading</code></td><td>The caster's server id, ped, position, heading</td></tr>
+    <tr><td><code>target</code></td><td>The aim point (vector3), limited to the range</td></tr>
+    <tr><td><code>target_x</code> <code>target_y</code> <code>target_z</code> <code>target_table</code></td><td>Its parts, or <code>{ x, y, z }</code></td></tr>
+    <tr><td><code>target_player</code> <code>target_ped</code> <code>target_net</code></td><td>The nearest other player (server id), ped (client only) or its network id at the point</td></tr>
+    <tr><td><code>all</code></td><td>One table with everything above</td></tr>
+  </table></div>
+  <p>Full walkthrough with eight copy-paste examples and a problem table: <a href="https://github.com/rklgaming/spellsystem/blob/main/docs/external-spells.md">docs/external-spells.md</a>.</p>
+</section>
+
+<!-- ============================================================ MAKING -->
+<section id="making">
+  <h2>Make your own spell</h2>
+  <p class="lead">Every RKL spell is a small resource with the same files; only <code>shared/config.lua</code> differs. The quickest way to a new spell is to copy the closest one and change its config.</p>
+<pre><code>[spells]/[custom]/rklfrostball/
+    fxmanifest.lua        name, version, dependencies { 'rklspellcore' }
+    shared/config.lua     THE SPELL: Config.Spell = { ... }
+    client/client.lua     the same in every spell (do not edit)
+    server/server.lua     the same in every spell (do not edit)
+    stream/models/*.ydr   the props this spell uses
+    stream/anims/*.ycd    the animations this spell uses
+    html/frost_ball.png   its icon</code></pre>
+  <ol>
+    <li>Copy a spell with the same element and archetype (its <code>stream/</code> already holds the right props and animation) into a new folder; lower-case name, no spaces.</li>
+    <li>In <code>fxmanifest.lua</code> change <code>name</code> and <code>description</code>.</li>
+    <li>In <code>shared/config.lua</code> give it a UNIQUE <code>id</code>, a <code>label</code>, a <code>description</code> and the start event <code>'&lt;resource&gt;:start'</code>; tune <code>damage</code>, <code>cast</code> and the archetype block.</li>
+    <li>Replace the icon in <code>html/</code>. If you changed the element, archetype, a prop or an animation, copy the missing <code>.ydr</code> / <code>.ycd</code> files into its <code>stream/</code>.</li>
+    <li><code>refresh</code> and <code>ensure rklfrostball</code>, then <code>/spelltest rklfrostball</code>.</li>
+    <li>Add it in the Architect: Spells &gt; New spell &gt; Cast through <b>RKL spell</b> &gt; Spell resource <code>rklfrostball</code>. The grimoire's spell id must equal <code>Config.Spell.id</code>.</li>
+  </ol>
+<pre><code>Config.Spell = {
+    id = 'frost_ball',                  -- UNIQUE: the grimoire uses exactly this id
+    label = 'Frost Ball',
+    description = 'A ball of frost that grows as it flies and bursts into ice.',
+    element = 'ice',                    -- see Spells > Elements
+    type = 'projectile',                -- see Spells > Archetypes
+    category = 'Ball',                  -- tab in the /spelltest menu
+    events = { 'rklfrostball:start' },
+    damage = { base = 50, max = 200, radius = 3.5, range = 60.0, status = 'chill', knockback = 4.0, ragdoll = 0.2 },
+    cast = { ... },                     -- keep the copied block, tune later
+    projectile = { ... },               -- the archetype's own block
+}</code></pre>
+  <div class="note"><code>damage.max</code>, <code>maxRadius</code> and <code>maxRange</code> are hard caps on the server: whatever a client sends, a hit never goes over them. Keep them a little above your highest rank.</div>
+  <div class="note warn">House rules that keep servers healthy: no dynamic lights, and no new particle (.ypt) files (GTA's particle pool is small); use the elements' effects. Custom props and animations are fine: they go into the spell's own <code>stream/</code>, never into rklspellcore.</div>
+  <p>Every config field and archetype block: <a href="https://github.com/rklgaming/spellsystem/blob/main/docs/making-spells.md">docs/making-spells.md</a>.</p>
+</section>
+
+<!-- ============================================================ API -->
+<section id="api">
+  <h2>Exports &amp; events</h2>
+  <p class="lead">Everything is exported by <code>rklspellcore</code>.</p>
+  <div class="tabs" data-group="api">
+    <button class="on" data-tab="ex" type="button">Exports</button>
+    <button data-tab="ev" type="button">Events</button>
+    <button data-tab="sample" type="button">Examples</button>
+  </div>
+  <div class="tabpane on" data-group="api" data-tab="ex">
+    <div class="toolbar"><input type="search" id="apiSearch" placeholder="Filter exports ..." aria-label="Filter exports"></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Export</th><th>Use</th></tr></thead><tbody id="apiTable"></tbody></table></div>
+  </div>
+  <div class="tabpane" data-group="api" data-tab="ev">
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Event</th><th>Arguments</th></tr></thead><tbody id="evtTable"></tbody></table></div>
+  </div>
+  <div class="tabpane" data-group="api" data-tab="sample">
+<pre><code>-- server: reward a quest with a spell and some XP
+RegisterNetEvent('myquests:finished', function(questId)
+    local src = source
+    if questId == 'ember_trial' then
+        exports.rklspellcore:GrantSpell(src, 'fireball', 'quest')
+        exports.rklspellcore:AddXP(src, 150, 'quest')
+    end
+end)</code></pre>
+<pre><code>-- server: log every confirmed spell hit on a player
+AddEventHandler('rklspellcore:hitConfirmed', function(src, spellId, kind, victim, damage)
+    if kind == 'player' then
+        print(('%s hit %s with %s for %d'):format(GetPlayerName(src), GetPlayerName(victim), spellId, damage))
+    end
+end)</code></pre>
+<pre><code>-- client: no casting inside a safe zone
+CreateThread(function()
+    while true do
+        local inZone = #(GetEntityCoords(PlayerPedId()) - vector3(215.0, -810.0, 30.7)) &lt; 80.0
+        if inZone ~= exports.rklspellcore:IsSkillsDisabled() then
+            exports.rklspellcore:SetDisableSkills(inZone)
+        end
+        Wait(1000)
+    end
+end)</code></pre>
+  </div>
+</section>
+
+<!-- ============================================================ FAQ -->
+<section id="faq">
+  <h2>Troubleshooting</h2>
+  <div class="toolbar"><input type="search" id="faqSearch" placeholder="Describe the problem ..." aria-label="Search troubleshooting"></div>
+  <div id="faqList"></div>
+  <footer>RKL Spell System &middot; documentation for rklspellcore 2.8.0 &middot; <a href="https://github.com/rklgaming/spellsystem">github.com/rklgaming/spellsystem</a></footer>
+</section>
+
+</main>
+</div>
+
+<dialog id="spellDlg" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <h3 id="dlgTitle"></h3>
+    <div class="count" id="dlgSub"></div>
+    <button class="iconbtn x" id="dlgClose" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<script src="assets/guide.js"></script>
+</body>
+</html>
