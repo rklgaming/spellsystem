@@ -3,8 +3,23 @@
 Add a spell script made by someone else (any format) to the grimoire WITHOUT editing that script. Players learn it in
 a skill tree, put it on the hotbar and pay mana and cooldowns like any other spell.
 
-[Back to the guide](https://rklgaming.github.io/spellsystem/#external) (it has a form that writes the entry for you) ·
-[Make your own spell](making-spells.md)
+[Back to the guide](https://rklgaming.github.io/spellsystem/#external) (it asks you 3 questions and fills in the
+form for you) · [Make your own spell](making-spells.md)
+
+## The short version (no coding)
+
+1. Install the other script like any script and start it (`ensure` in server.cfg).
+2. Find how players start that spell now: a chat command, a key, an item, or what its readme says.
+3. Turn that old way off in its settings, so nobody casts it for free.
+4. In game type `/arcana` > **Spells** > **+ NEW SPELL**, pick **Cast through** (Command, Event, Export ...), choose
+   the script, set mana and cooldown, press **SAVE · LIVE**, then **TEST CAST**.
+5. Make it learnable: put it in a skill tree, or give it with `arcana_give`.
+
+<img src="img/arch_ext_event.webp" alt="The Architect form for a spell from another script" width="900">
+
+*The Architect form for a spell from another script. The "Call preview" line shows exactly what will be called.*
+
+The rest of this page explains each step in detail, with eight copy-paste examples.
 
 ## Contents
 

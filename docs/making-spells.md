@@ -1,5 +1,9 @@
 # Make your own spell
 
+> **Advanced.** You do not need this page to run the spell system. To change an existing spell's numbers (damage,
+> mana, cooldown ...) use the in-game editor instead: [how](https://rklgaming.github.io/spellsystem/#how-stronger).
+> This page is for making a brand-new spell.
+
 Every RKL spell is a small resource with the same files. Only `shared/config.lua` is different. The engine
 (`rklspellcore`) draws the spell on every nearby player, plays the animation and sounds, and checks every hit on the
 server. Your config picks an **archetype** (how the spell behaves) and an **element** (its particles, props, colours,

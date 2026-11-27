@@ -210,6 +210,10 @@
   ];
 
   const FAQ = [
+    ['I typed /arcana and nothing happened (or "no permission")', 'You need the editor permission. Add <code>add_ace group.admin arcana.admin allow</code> to server.cfg and make sure you are in the admin group, then restart. See <a href="#how-admin">Give myself the editor</a>.'],
+    ['Where do I type commands like arcana_give?', 'In the <b>server console</b>: in txAdmin open <b>Live Console</b> and type the command there (no slash). In game you can type them in chat with a slash only if you have the admin permission.'],
+    ['I changed config.lua but nothing changed', 'Save the file, then restart the server (or the resource). Check you edited the file on the SERVER, not a copy on your desktop. A typo (a missing comma or quote) stops the file from loading: the server console shows the line.'],
+    ['Players cannot see the hotbar', 'The hotbar only shows once a player knows a spell (or only while right mouse is held if <code>AConfig.Hud.Show = \'stance\'</code>). Give a spell with <code>arcana_give</code> and check again.'],
     ['A spell does nothing when I cast it', 'Check that the spell resource is started (<code>ensure rklfireball</code>) and that <code>rklspellcore</code> starts BEFORE <code>[spells]</code>. The console says when a spell runs on an older engine than it needs. F8 shows client errors.'],
     ['"Pool full" / PtFxAssetStore crash after adding other particle scripts', 'GTA has a limit of about 400 particle files. The whole spell system uses only its shared particle files in rklspellcore, never one per spell. If your server is near the limit, remove unused particle packs from other resources.'],
     ['Players are not hurt by spells', 'Check <code>Config.Damage.Players</code> / <code>Npcs</code>. Hits are checked on the server: the victim must be inside the spell radius at the target point (plus <code>Config.Damage.Tolerance</code>). A shield resource (Protego bridge) can block hits.'],
@@ -348,10 +352,9 @@
   const filt = { q: '', group: 'all', el: 'all', type: 'all' };
   function initSpells(data) {
     SPELLS = data.spells;
-    $('#statSpells').textContent = SPELLS.length;
-    $('#statGroups').textContent = new Set(SPELLS.map((s) => s.group)).size;
-    $('#statArch').textContent = new Set(SPELLS.map((s) => s.type)).size;
-    $('#statEl').textContent = new Set(SPELLS.map((s) => s.element)).size;
+    const stat = (id, v) => { const el = $('#' + id); if (el) el.textContent = v; };
+    stat('statSpells', SPELLS.length);
+    stat('statGroups', new Set(SPELLS.map((s) => s.group)).size);
     const groups = Array.from(new Set(SPELLS.map((s) => s.group)));
     const chips = $('#groupChips');
     chips.innerHTML = '<button class="chip on" data-g="all">All</button>' +
@@ -366,7 +369,7 @@
     const els = Array.from(new Set(SPELLS.map((s) => s.element))).sort();
     $('#elFilter').innerHTML = '<option value="all">Every element</option>' + els.map((e) => '<option value="' + e + '">' + esc((ELEMENTS[e] || [e])[0]) + '</option>').join('');
     const types = Array.from(new Set(SPELLS.map((s) => s.type))).sort();
-    $('#typeFilter').innerHTML = '<option value="all">Every archetype</option>' + types.map((t) => '<option value="' + t + '">' + t + '</option>').join('');
+    $('#typeFilter').innerHTML = '<option value="all">Every kind</option>' + types.map((t) => '<option value="' + t + '">' + t + '</option>').join('');
     $('#spellSearch').addEventListener('input', (e) => { filt.q = e.target.value.trim().toLowerCase(); drawSpells(); });
     $('#elFilter').addEventListener('change', (e) => { filt.el = e.target.value; drawSpells(); });
     $('#typeFilter').addEventListener('change', (e) => { filt.type = e.target.value; drawSpells(); });
@@ -448,14 +451,21 @@
     input.addEventListener('input', go); go();
   }
   function initTables() {
-    tableFilter($('#cfgSearch'), CONFIG, (rows) => {
+    const POPULAR = new Set(['Config.Damage.Players', 'Config.Damage.Npcs', 'Config.Sound.Volume', 'Config.Aim.Confirm', 'Config.Cast.Bar.CancelKey',
+      'AConfig.Framework', 'AConfig.Locale', 'AConfig.Grimoire.Key', 'AConfig.Cast.Stance', 'AConfig.Hud.Show', 'AConfig.Hud.Vitals',
+      'AConfig.UI.Theme', 'AConfig.UI.PlayerTheme', 'AConfig.Vitals.ManageHealth']);
+    const cfgDraw = (rows) => {
+      const only = $('#cfgPopular').checked;
       let last = '';
-      $('#cfgTable').innerHTML = rows.map((r) => {
+      $('#cfgTable').innerHTML = rows.filter((r) => !only || POPULAR.has(r[0])).map((r) => {
         const head = r[3] !== last ? '<tr><th colspan="3" style="color:var(--gold);padding-top:14px">' + esc(r[3]) + '</th></tr>' : '';
         last = r[3];
-        return head + '<tr><td><code>' + esc(r[0]) + '</code></td><td><code>' + esc(r[1]) + '</code></td><td>' + esc(r[2]) + '</td></tr>';
+        return head + '<tr><td><code>' + esc(r[0]) + '</code>' + (POPULAR.has(r[0]) ? '<span class="popular">often changed</span>' : '') +
+          '</td><td><code>' + esc(r[1]) + '</code></td><td>' + esc(r[2]) + '</td></tr>';
       }).join('') || '<tr><td colspan="3">Nothing matches.</td></tr>';
-    });
+    };
+    tableFilter($('#cfgSearch'), CONFIG, cfgDraw);
+    $('#cfgPopular').addEventListener('change', () => $('#cfgSearch').dispatchEvent(new Event('input')));
     tableFilter($('#cmdSearch'), COMMANDS, (rows) => {
       $('#cmdTable').innerHTML = rows.map((r) => '<tr><td><code>' + esc(r[0]) + '</code></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>').join('');
     });
@@ -602,12 +612,14 @@
     const input = $('#q');
     const box = $('#results');
     let sel = -1;
-    const sections = $$('main section[id]').map((s) => ({ id: s.id, title: ($('h2', s) || {}).textContent || s.id, text: s.textContent.toLowerCase() }));
+    const sections = $$('main section[id]').map((s) => ({ id: s.id, title: (($('h2', s) || $('h1', s) || {}).textContent || s.id).replace(/advanced|skip this if you don't code/i, '').trim(), text: s.textContent.toLowerCase() }));
     const run = () => {
       const q = input.value.trim().toLowerCase();
       sel = -1;
       if (q.length < 2) { box.classList.remove('open'); return; }
       const out = [];
+      (window.GUIDE_EXTRA || []).filter((x) => (x.title + ' ' + x.sub + ' ' + (x.text || '')).toLowerCase().includes(q)).slice(0, 6)
+        .forEach((x) => out.push({ href: x.href, title: x.title, sub: x.sub }));
       SPELLS.filter((s) => (s.label + ' ' + s.res + ' ' + s.id).toLowerCase().includes(q)).slice(0, 6)
         .forEach((s) => out.push({ href: '#spells', res: s.res, title: s.label, sub: 'Spell · ' + s.res }));
       CONFIG.filter((r) => (r[0] + ' ' + r[2]).toLowerCase().includes(q)).slice(0, 4)

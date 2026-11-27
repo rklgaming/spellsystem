@@ -2,12 +2,18 @@
 
 # RKL Spell System
 
-**A complete magic system for FiveM**: 103 spells with their own props, particles and animations, server-checked
-hits, and a grimoire with skill trees, mana, cooldowns, a hotbar and an in-game editor.
+**Magic for your FiveM server.** 103 spells with their own effects and animations, a spell book with skill trees,
+mana and a hotbar, and an in-game editor, so you can change everything **without coding**.
 
-**[Open the interactive guide](https://rklgaming.github.io/spellsystem/)** ·
-[Spells from other scripts](docs/external-spells.md) ·
-[Make your own spell](docs/making-spells.md)
+### [Open the step-by-step guide (with pictures)](https://rklgaming.github.io/spellsystem/)
+
+[Install](https://rklgaming.github.io/spellsystem/#install) ·
+[How to play](https://rklgaming.github.io/spellsystem/#players) ·
+[How to ... (no coding)](https://rklgaming.github.io/spellsystem/#howto) ·
+[All spells](https://rklgaming.github.io/spellsystem/#spells) ·
+[Problems & fixes](https://rklgaming.github.io/spellsystem/#faq)
+
+<img src="docs/img/loadout.webp" alt="The grimoire: put spells on your hotbar" width="900">
 
 </div>
 
@@ -17,44 +23,30 @@ hits, and a grimoire with skill trees, mana, cooldowns, a hotbar and an in-game 
 
 | | |
 |---|---|
-| **One engine, small spells** | `rklspellcore` holds the engine and the grimoire. Every spell is its own small resource: start only the ones you want. |
-| **Staged effects** | Spells play as scenes built from props: casting circles, imploding rings, domes, spires, real serpents, storm clouds, blood moons. |
-| **Own animations** | Most spells have their own caster animation; hits land on the strike frames. |
-| **Server-checked** | Damage is capped per spell, distances are measured on the server, every victim has a hit budget. |
-| **Aim marker + cast bar** | A marker shows where the spell lands (or its flight path). E casts, BACKSPACE cancels; a broken cast refunds the mana. |
-| **Grimoire + Architect** | Skill trees, codex, spellbook, loadout, hotbar with health and mana. Edit spells, trees, altars and shops live in game, with history. Three themes: fantasy, book, medieval. |
-| **Any spell script** | Add spells from other scripts to the grimoire without editing them (events, exports, commands or a hook). |
-| **Light on the server** | No dynamic lights, one shared particle pack, props and clips streamed per spell, nothing drawn beyond 120 m. |
+| **103 spells** | Blasts, balls, breaths, snakes, circles, summons, vampire and werewolf powers, fly, portals, prisons, walls, heals ... |
+| **Spells that look like scenes** | Casting circles, exploding domes, real snakes, storm clouds, blood moons. |
+| **A spell book (the grimoire)** | Skill trees, levels, mana, a hotbar, potions and spell tomes. Press **J**. |
+| **An editor in game (the Architect)** | Change any spell, skill tree, shop or setting live. No files, no restart. |
+| **Three looks** | Fantasy, book or medieval; every player can pick their own. |
+| **Fair and safe** | The server checks every hit. Cheaters cannot raise damage or range. |
+| **Other spell scripts welcome** | Put spells you bought elsewhere into the grimoire too, without editing them. |
+| **Easy on your server** | No dynamic lights, one shared particle pack, each spell only loads its own files. |
 
-### The spells
+<p align="center">
+  <img src="docs/img/tree.webp" alt="Skill tree" width="440">
+  <img src="docs/img/arch_spells.webp" alt="The Architect editor" width="440"><br>
+  <sub>Left: a skill tree. Right: changing a spell in the Architect editor.</sub>
+</p>
 
-| Group | Spells |
-|---|---|
-| Blast | Fire, Earth, Electric, Ice, Rock, Water, Light, Dark, Blood Blast |
-| Ball | Fireball, Frost Ball, Water Ball, Earth Ball, Rock Ball, Lightning Ball, Light Ball, Shadow Ball, Blood Ball |
-| Shoot | Arcane Bolt, Shoot Fire / Ice / Electric / Rock / Water / Light / Dark / Blood |
-| Breath | Fire, Ice, Water, Lightning, Storm, Siren, Holy, Sand, Dark, Blood Breath |
-| Circle | Circle of Fire / Ice / Water / Earth / Electric / Light / Dark / Blood |
-| Snake | Fire, Frost, Water, Earth, Electric, Light, Dark, Blood Snake |
-| Summon | Summon Fire / Ice / Water / Earth / Electric / Light / Dark / Blood Element |
-| Spired | Blaze Fall, Fire Tornado, Flame Cast, Lightning Strike, Oblivion Ray |
-| Vampire | Blood Pull, Blood Rush, Crimson Eruption, Suck Blood, Summon Bats, Sword Circle, Sword Dance |
-| Wolf | Transform, Transform Four Leg, Summon Wolf, Scratch, Slash, Jump Attack, Jump Spin, Rush Attack, Special Combo, Dash Strike, Teleport Strike, Stomp, Howl |
-| Conjure | Hammer of God, Rock Throw, Shield Throw, Summon Sword, Void Slice |
-| Control | Prison Hand, Prison Tree, Stone Wall |
-| Mobility | Fly, Portal, Super Jump, Super Speed, Teleport |
-| Stealth | Invisibility, Smoke Screen, Smoke Transform |
-| Support | Heal |
+## Install in 5 steps
 
-Every spell with its numbers, filters and copy-paste snippets: **[the interactive guide](https://rklgaming.github.io/spellsystem/#spells)**.
+> The [guide](https://rklgaming.github.io/spellsystem/#install) has the same steps with pictures, a checklist that
+> remembers your progress, and writes your `server.cfg` lines for you.
 
-## Install
-
-**Requirements:** a current FXServer artifact with OneSync, [oxmysql](https://github.com/overextended/oxmysql).
-Optional: ox_inventory (spell tomes and potions); ESX, QBCore or Qbox (standalone works too).
-
-1. Copy `rklspellcore` and the `[spells]` folder (or the spells you have) into your `resources` folder.
-2. Add to `server.cfg`, in this order:
+1. **Check you have [oxmysql](https://github.com/overextended/oxmysql/releases)** (almost every server has it). ESX,
+   QBCore, Qbox or no framework: all work. ox_inventory is optional (tomes and potions).
+2. **Copy** `rklspellcore` and the `[spells]` folder into your server's `resources` folder.
+3. **Open `server.cfg`** (txAdmin: CFG Editor) and add, in this order:
 
    ```cfg
    ensure oxmysql
@@ -64,13 +56,15 @@ Optional: ox_inventory (spell tomes and potions); ESX, QBCore or Qbox (standalon
    add_ace group.admin arcana.admin allow
    ```
 
-3. Start the server. The grimoire creates its `arcana_*` tables and fills its catalog on the first start. The console
-   shows `[rklspellcore] ready: framework esx, catalog v1`.
-4. In game, as an admin: `/spelltest` opens the test menu. `arcana_give me fireball` teaches a spell; open the
-   grimoire with **J**, drag the spell onto the hotbar (Loadout), hold **right mouse** and press its slot key.
+4. **Restart the server.** The console shows `[rklspellcore] ready: framework esx, catalog v1`. The database tables
+   are made automatically.
+5. **Try it:** in game type `/spelltest` (admin test menu) or `/arcana_give me fire_blast`, press **J**, open
+   **Loadout**, drag the spell to slot 1, hold **right mouse** and press **1**.
 
 <details>
-<summary><b>ox_inventory items</b> (optional)</summary>
+<summary><b>ox_inventory items</b> (optional, for tomes and potions)</summary>
+
+Paste into `ox_inventory/data/items.lua`:
 
 ```lua
 ['arcana_tome'] = {
@@ -92,66 +86,82 @@ Optional: ox_inventory (spell tomes and potions); ESX, QBCore or Qbox (standalon
 
 </details>
 
-## Controls
+## How to play
+
+<p align="center"><img src="docs/img/hud.webp" alt="The hotbar with health and mana" width="600"></p>
 
 | Key | |
 |---|---|
-| <kbd>J</kbd> | Open the grimoire |
-| hold <kbd>Right mouse</kbd> + <kbd>1</kbd>-<kbd>9</kbd> | Cast the spell in that hotbar slot (mouse wheel = next page) |
-| <kbd>E</kbd> | Cast at the marker |
-| <kbd>Backspace</kbd> | Cancel the marker or the cast bar (the mana comes back) |
+| <kbd>J</kbd> | Open your spell book |
+| hold <kbd>Right mouse</kbd> + <kbd>1</kbd>-<kbd>9</kbd> | Cast the spell in that slot (mouse wheel = next page) |
+| <kbd>E</kbd> | Cast where the circle is |
+| <kbd>Backspace</kbd> | Cancel (you get your mana back) |
 
-Fly: <kbd>W</kbd> forward, <kbd>S</kbd> brake, <kbd>A</kbd> <kbd>D</kbd> turn, <kbd>Shift</kbd> climb, <kbd>Ctrl</kbd>
-descend, <kbd>E</kbd> land.
+Fly: <kbd>W</kbd> forward, <kbd>S</kbd> brake, <kbd>A</kbd> <kbd>D</kbd> turn, <kbd>Shift</kbd> up, <kbd>Ctrl</kbd>
+down, <kbd>E</kbd> land.
 
-## Commands
+## Change things without coding
 
-| Command | Who | |
-|---|---|---|
-| `/grimoire` | players | open the grimoire (key **J**) |
-| `/arcana` | editor roles | the Architect editor |
-| `/spelltest [resource \| list]` | admins | test menu / cast a spell / list spells |
-| `arcana_give <id\|me> <spell> [rank]` | console, `arcana.admin` | teach a spell (`arcana_take` forgets it) |
-| `arcana_xp`, `arcana_points` | console, `arcana.admin` | give XP / skill points |
-| `arcana_tome <id\|me> <spell>` | console, `arcana.admin` | give a spell tome |
-| `arcana_status`, `arcana_player <id>` | console, `arcana.admin` | summaries |
-| `arcana_respec <id>` | console, `arcana.admin` | give back every tree point |
-| `arcana_export` | console, `arcana.admin` | write the catalog to a backup file |
-| `arcana_reseed confirm` | console, `arcana.admin` | load the seed catalog again (backup first; player progress stays) |
+Step-by-step recipes in the guide:
 
-Editor roles (aces): `arcana.admin`, `arcana.designer`, `arcana.builder`, `arcana.teacher`, `arcana.viewer`.
+* [Give a player a spell](https://rklgaming.github.io/spellsystem/#how-give) ·
+  [Give skill points or XP](https://rklgaming.github.io/spellsystem/#how-points)
+* [Make a spell stronger, cheaper or faster](https://rklgaming.github.io/spellsystem/#how-stronger) ·
+  [Turn a spell off](https://rklgaming.github.io/spellsystem/#how-off)
+* [Put a spell into a skill tree](https://rklgaming.github.io/spellsystem/#how-tree) ·
+  [Change mana, health, XP or PvP damage](https://rklgaming.github.io/spellsystem/#how-settings)
+* [Stop spells hurting players](https://rklgaming.github.io/spellsystem/#how-pvp) ·
+  [Change the grimoire key](https://rklgaming.github.io/spellsystem/#how-key) ·
+  [Change the look](https://rklgaming.github.io/spellsystem/#how-look)
+* [Undo a mistake](https://rklgaming.github.io/spellsystem/#how-undo) ·
+  [Add a spell from another script](https://rklgaming.github.io/spellsystem/#external)
 
-## Configuration
+## The spells
 
-* `rklspellcore/config.lua`: the engine (`Config`): aim marker keys, cast bar, damage rules, status effects, effects,
-  sounds, test menu.
-* `rklspellcore/arcana/config.lua`: the grimoire's start-up settings (`AConfig`): framework, language, keys, HUD,
-  editor roles, theme.
-* Game numbers (mana, cooldowns, XP curve, ranks, PvP) are edited in game in the Architect.
-* Each spell's own numbers are in its `shared/config.lua`.
+| Group | Spells |
+|---|---|
+| Blast | Fire, Earth, Electric, Ice, Rock, Water, Light, Dark, Blood Blast |
+| Ball | Fireball, Frost Ball, Water Ball, Earth Ball, Rock Ball, Lightning Ball, Light Ball, Shadow Ball, Blood Ball |
+| Shoot | Arcane Bolt, Shoot Fire / Ice / Electric / Rock / Water / Light / Dark / Blood |
+| Breath | Fire, Ice, Water, Lightning, Storm, Siren, Holy, Sand, Dark, Blood Breath |
+| Circle | Circle of Fire / Ice / Water / Earth / Electric / Light / Dark / Blood |
+| Snake | Fire, Frost, Water, Earth, Electric, Light, Dark, Blood Snake |
+| Summon | Summon Fire / Ice / Water / Earth / Electric / Light / Dark / Blood Element |
+| Spired | Blaze Fall, Fire Tornado, Flame Cast, Lightning Strike, Oblivion Ray |
+| Vampire | Blood Pull, Blood Rush, Crimson Eruption, Suck Blood, Summon Bats, Sword Circle, Sword Dance |
+| Wolf | Transform, Transform Four Leg, Summon Wolf, Scratch, Slash, Jump Attack, Jump Spin, Rush Attack, Special Combo, Dash Strike, Teleport Strike, Stomp, Howl |
+| Conjure | Hammer of God, Rock Throw, Shield Throw, Summon Sword, Void Slice |
+| Control | Prison Hand, Prison Tree, Stone Wall |
+| Mobility | Fly, Portal, Super Jump, Super Speed, Teleport |
+| Stealth | Invisibility, Smoke Screen, Smoke Transform |
+| Support | Heal |
 
-Every setting with its default and meaning: **[the interactive guide](https://rklgaming.github.io/spellsystem/#config)**.
+Search them, see their numbers and copy their start lines in the
+**[spell browser](https://rklgaming.github.io/spellsystem/#spells)**.
 
-## For developers
+## Admin commands
 
-```lua
--- server
-exports.rklspellcore:GrantSpell(src, 'fireball', 'quest')
-exports.rklspellcore:AddXP(src, 150, 'quest')
-exports.rklspellcore:HasSpell(src, 'fireball', 2)
+Type them in the server console (txAdmin: Live Console) without a slash, or in game with a slash if you are an admin.
 
-AddEventHandler('rklspellcore:hitConfirmed', function(src, spellId, kind, victim, damage) end)
+| Command | What it does |
+|---|---|
+| `/arcana` | open the Architect editor (in game) |
+| `/spelltest` | admin test menu: try any spell |
+| `arcana_give <id> <spell>` | teach a player a spell (`arcana_take` removes it) |
+| `arcana_points <id> <amount>` / `arcana_xp <id> <amount>` | give skill points / XP |
+| `arcana_tome <id> <spell>` | give a spell tome item |
+| `arcana_player <id>` | show a player's level and spells |
+| `arcana_respec <id>` | give a player all their tree points back |
+| `arcana_export` | back up all spells and trees to a file |
 
--- client
-exports.rklspellcore:SetDisableSkills(true)   -- no casting (cutscenes, jail, safe zones)
-exports.rklspellcore:Cast('rklfireball')
-```
+`<id>` = the player's server id (txAdmin's player list), or `me` in game. All commands:
+[the guide](https://rklgaming.github.io/spellsystem/#commands).
 
-The full list of exports and events: **[the interactive guide](https://rklgaming.github.io/spellsystem/#api)**.
+## More
 
-## Documentation
-
-* **[Interactive guide](https://rklgaming.github.io/spellsystem/)**: install checklist, spell browser, config
-  explorer, external-spell builder, API, troubleshooting.
+* **[The step-by-step guide](https://rklgaming.github.io/spellsystem/)**: pictures with explanations, every
+  spell, how-to recipes, settings, problems & fixes, and every word explained.
 * **[Spells from other scripts](docs/external-spells.md)**: add any spell script to the grimoire without editing it.
-* **[Make your own spell](docs/making-spells.md)**: the spell format, every config field and every archetype's options.
+* **[Make your own spell](docs/making-spells.md)** (advanced): the spell format and every setting.
+* For script developers: exports and events are in
+  [the guide's developer section](https://rklgaming.github.io/spellsystem/#api).
