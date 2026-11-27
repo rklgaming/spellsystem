@@ -355,6 +355,12 @@
     const stat = (id, v) => { const el = $('#' + id); if (el) el.textContent = v; };
     stat('statSpells', SPELLS.length);
     stat('statGroups', new Set(SPELLS.map((s) => s.group)).size);
+    const wall = $('#iconWall');
+    if (wall) {
+      wall.innerHTML = SPELLS.filter((s) => s.icon).map((s) => '<button type="button" data-res="' + esc(s.res) + '" title="' + esc(s.label) +
+        '" style="--el:' + (ELEMENTS[s.element] || ['', '#999'])[1] + '"><img src="' + esc(s.icon) + '" alt="' + esc(s.label) + '" width="40" height="40" loading="lazy"></button>').join('');
+      wall.addEventListener('click', (e) => { const b = e.target.closest('button[data-res]'); if (b) openSpell(b.dataset.res); });
+    }
     const groups = Array.from(new Set(SPELLS.map((s) => s.group)));
     const chips = $('#groupChips');
     chips.innerHTML = '<button class="chip on" data-g="all">All</button>' +
@@ -403,10 +409,11 @@
     $('#spellGrid').innerHTML = list.map((s) => {
       const el = ELEMENTS[s.element] || [s.element, '#999'];
       return '<button class="spell" style="--el:' + el[1] + '" data-res="' + esc(s.res) + '">' +
-        '<b>' + esc(s.label) + (mine.has(s.res) ? ' <span title="On my server">&#10003;</span>' : '') + '</b>' +
+        (s.icon ? '<img class="sico" src="' + esc(s.icon) + '" alt="" width="48" height="48" loading="lazy">' : '<span class="sico"></span>') +
+        '<span class="sbody"><b>' + esc(s.label) + (mine.has(s.res) ? ' <span title="On my server">&#10003;</span>' : '') + '</b>' +
         '<span class="meta">' + esc(s.res) + '</span>' +
-        '<div class="tags"><span class="tag el">' + esc(el[0]) + '</span><span class="tag">' + esc(GROUPS[s.group] || s.group) +
-        '</span><span class="tag">' + esc(s.type) + '</span>' + (s.aim === 'self' ? '<span class="tag">self</span>' : '') + '</div></button>';
+        '<span class="tags"><span class="tag el">' + esc(el[0]) + '</span><span class="tag">' + esc(GROUPS[s.group] || s.group) +
+        '</span>' + (s.aim === 'self' ? '<span class="tag">on you</span>' : s.aim === 'melee' ? '<span class="tag">close range</span>' : '') + '</span></span></button>';
     }).join('') || '<p class="count">No spell matches. Clear the search or pick "All".</p>';
   }
   function num(v, unit) { return v == null || v === '' ? '&ndash;' : esc(v) + (unit || ''); }
@@ -415,9 +422,11 @@
     const el = ELEMENTS[s.element] || [s.element, '#999'];
     const mine = new Set(store.get('mine', []));
     const d = $('#spellDlg');
-    $('#dlgTitle').innerHTML = '<span style="color:' + el[1] + '">&#9670;</span> ' + esc(s.label);
+    $('#dlgTitle').innerHTML = (s.icon ? '<img class="dico" src="' + esc(s.icon) + '" alt="" width="56" height="56" style="--el:' + el[1] + '">' :
+      '<span style="color:' + el[1] + '">&#9670;</span> ') + esc(s.label);
     $('#dlgSub').textContent = (GROUPS[s.group] || s.group) + ' · ' + el[0] + ' · archetype ' + s.type;
-    const aim = { marker: 'Aim marker (E casts, BACKSPACE cancels)', self: 'On the caster (no marker)', camera: 'Camera aim' }[s.aim];
+    const aim = { marker: 'Aim marker (E casts, BACKSPACE cancels)', self: 'On the caster (no marker)', camera: 'Camera aim',
+      melee: 'Close range: strikes in front of you right away (no marker)' }[s.aim];
     $('#dlgBody').innerHTML =
       '<p>' + esc(s.description) + '</p>' +
       '<div class="kv">' +
@@ -621,7 +630,7 @@
       (window.GUIDE_EXTRA || []).filter((x) => (x.title + ' ' + x.sub + ' ' + (x.text || '')).toLowerCase().includes(q)).slice(0, 6)
         .forEach((x) => out.push({ href: x.href, title: x.title, sub: x.sub }));
       SPELLS.filter((s) => (s.label + ' ' + s.res + ' ' + s.id).toLowerCase().includes(q)).slice(0, 6)
-        .forEach((s) => out.push({ href: '#spells', res: s.res, title: s.label, sub: 'Spell · ' + s.res }));
+        .forEach((s) => out.push({ href: '#spells', res: s.res, title: s.label, sub: 'Spell · ' + s.res, icon: s.icon }));
       CONFIG.filter((r) => (r[0] + ' ' + r[2]).toLowerCase().includes(q)).slice(0, 4)
         .forEach((r) => out.push({ href: '#config', title: r[0], sub: 'Setting · ' + r[2] }));
       COMMANDS.filter((r) => (r[0] + ' ' + r[2]).toLowerCase().includes(q)).slice(0, 4)
@@ -630,7 +639,8 @@
         .forEach((r) => out.push({ href: '#api', title: r[0], sub: 'Export (' + r[1] + ') · ' + r[3] }));
       sections.filter((s) => s.text.includes(q)).slice(0, 5)
         .forEach((s) => out.push({ href: '#' + s.id, title: s.title, sub: 'Section' }));
-      box.innerHTML = out.map((o, i) => '<a href="' + o.href + '" data-i="' + i + '"' + (o.res ? ' data-res="' + esc(o.res) + '"' : '') + '>' + esc(o.title) + '<small>' + esc(o.sub) + '</small></a>').join('') ||
+      box.innerHTML = out.map((o, i) => '<a href="' + o.href + '" data-i="' + i + '"' + (o.res ? ' data-res="' + esc(o.res) + '"' : '') + (o.icon ? ' class="hasico"' : '') + '>' +
+        (o.icon ? '<img src="' + esc(o.icon) + '" alt="" width="32" height="32">' : '') + esc(o.title) + '<small>' + esc(o.sub) + '</small></a>').join('') ||
         '<a href="#faq">Nothing found<small>Try the Troubleshooting section</small></a>';
       box.classList.add('open');
     };
