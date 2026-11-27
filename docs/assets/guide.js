@@ -672,7 +672,7 @@
     initTheme(); initNav(); initTabs(); initTables(); copyAll();
     $('#dlgClose').addEventListener('click', () => $('#spellDlg').close());
     $('#spellDlg').addEventListener('click', (e) => { if (e.target.id === 'spellDlg') e.target.close(); });
-    fetch('assets/spells.json').then((r) => r.json()).then((data) => {
+    fetch('assets/spells.json?v=4').then((r) => r.json()).then((data) => {
       initSpells(data); initInstall(); initBuilder(data); initSearch();
     }).catch(() => {
       $('#spellGrid').innerHTML = '<p class="note warn">The spell list could not load (open this page through GitHub Pages or a local web server, not as a file).</p>';
