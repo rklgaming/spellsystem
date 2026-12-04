@@ -127,6 +127,7 @@
     ['AConfig.Hud.Vitals', "'orbs'", "Health and mana display: 'orbs', 'bars' or 'off'.", 'Grimoire: HUD'],
     ['AConfig.Editor.Command', "'arcana'", 'Opens the Architect editor (needs an editor role).', 'Grimoire: Architect'],
     ['AConfig.Editor.Roles', '{ admin, designer, builder, teacher, viewer }', 'Ace per editor role; the first one a player has wins.', 'Grimoire: Architect'],
+    ['AConfig.Classes.Commands', "{ Set = 'setclass', Add = 'addclass', Remove = 'removeclass', Check = 'checkclass', TreeAccess = 'treeaccess' }", 'Names of the class and patron-tree commands (false = that command is off). Classes themselves are set in game: Architect > Classes, a tree\'s panel, Settings > Classes.', 'Grimoire: classes'],
     ['AConfig.Save.DebounceMs', '5000', 'Player saves are batched: a change is written at most this long after it happened (always on disconnect).', 'Grimoire: storage'],
     ['AConfig.Rpc', '{ PerSecond = 6, Burst = 12 }', 'Rate limit for player requests (learn, respec, ...).', 'Grimoire: storage'],
     ['AConfig.Catalog.CacheOnClient', 'true', 'The catalog is cached on each client by version, so a rejoin downloads nothing when nothing changed.', 'Grimoire: storage'],
@@ -155,6 +156,12 @@
     ['arcana_take <id|me> <spell>', 'Console / arcana.admin', 'Make a player forget a spell.'],
     ['arcana_learn <id|me> <node>', 'Console / arcana.admin', 'Buy a skill-tree node for the player with their own points (same checks as the window).'],
     ['arcana_respec <id|me>', 'Console / arcana.admin', 'Give back every tree point.'],
+    ['setclass <id|me> <class[,class2]|none>', 'Console / arcana.admin / arcana.teacher', "Set a player's class, or several (setclass 12 pyromancer,cryomancer). none = no class. Never changes the job."],
+    ['addclass <id|me> <class>', 'Console / arcana.admin / arcana.teacher', 'Add one class (multi-class: counts against Classes per player).'],
+    ['removeclass <id|me> <class>', 'Console / arcana.admin / arcana.teacher', 'Remove one class.'],
+    ['checkclass <id|me>', 'Console / arcana.admin / arcana.teacher', "A player's classes and patron trees."],
+    ['treeaccess add|remove <tree> <id|identifier>', 'Console / arcana.admin', 'Give or take a patron (donator) tree. An identifier works for offline players.'],
+    ['treeaccess list <tree>', 'Console / arcana.admin', 'Who has a patron tree.'],
     ['arcana_tome <id|me> <spell>', 'Console / arcana.admin', 'Give a spell tome item (ox_inventory).'],
     ['arcana_export', 'Console / arcana.admin', 'Write the catalog to arcana/data/backups.'],
     ['arcana_import legacy', 'Console / arcana.admin', 'Copy the old rklgrimoire tables again (existing rows are never overwritten).'],
@@ -191,6 +198,12 @@
     ['AddXP', 'server', "exports.rklspellcore:AddXP(src, 50, 'monster')", 'Give XP.'],
     ['AddPoints', 'server', 'exports.rklspellcore:AddPoints(src, 1)', 'Give skill points.'],
     ['UnlockNode', 'server', "exports.rklspellcore:UnlockNode(src, nodeId, 'quest')", 'Unlock a skill-tree node for free.'],
+    ['GetClasses', 'server', 'exports.rklspellcore:GetClasses(src)', "The player's classes, e.g. { 'pyromancer' }."],
+    ['HasClass', 'server', "exports.rklspellcore:HasClass(src, 'pyromancer')", 'Whether the player has that class.'],
+    ['SetClass', 'server', "exports.rklspellcore:SetClass(src, { 'pyromancer', 'cryomancer' })", "Set the player's classes: one id, a list, or 'none'. Not held back by Classes per player."],
+    ['AddClass / RemoveClass', 'server', "exports.rklspellcore:AddClass(src, 'stormcaller', force?)", 'Add or remove one class (force = true goes past Classes per player).'],
+    ['GiveTreeAccess / RemoveTreeAccess', 'server', "exports.rklspellcore:GiveTreeAccess(srcOrIdentifier, 'fire_patron')", 'Give or take a patron tree, e.g. from your donator or Tebex script. An identifier works for offline players.'],
+    ['HasTreeAccess', 'server', "exports.rklspellcore:HasTreeAccess(src, 'fire_patron')", 'Whether the player may use that tree.'],
     ['GiveTome', 'server', "exports.rklspellcore:GiveTome(src, 'fireball', 1)", 'Give spell tome items (ox_inventory).'],
     ['GetSpellStats', 'server', "exports.rklspellcore:GetSpellStats(src, 'fireball')", 'Final numbers of a known spell: damage, mana, cooldown, wait, range, radius, rank.'],
     ['Heal', 'server', 'exports.rklspellcore:Heal(src, 25)', 'Heal a player.'],
@@ -204,12 +217,17 @@
     ['rklspellcore:hitConfirmed', 'server', "src, spellId, kind ('player' | 'ped'), victim, damage", 'The server applied a hit.'],
     ['rklspellcore:castCancelled', 'server', 'src, spellId, ticket, why', 'A cast was broken before it went off (mana and cooldown are refunded).'],
     ['rklspellcore:hitBlocked', 'server', 'victimSrc, castId', 'A shield blocked a hit.'],
+    ['rklarcana:classChanged', 'server', 'src, classes, before', "A player's classes changed (both are lists of class ids)."],
+    ['rklarcana:treeAccess', 'server', 'identifier, treeId, granted', 'A patron tree was given (true) or taken away (false).'],
     ['rklspellcore:externalCast', 'client', 'spellId, data', 'A spell with "Cast through: Hook" was approved (runs on the caster). data = numbers, target, ticket ...'],
     ['rklspellcore:externalCastServer', 'server', 'src, spellId, data', 'The same hook cast on the server.'],
     ['<resource>:start', 'client', 'damage?, aoe?, radius?, range?, rank?, ticket?',"Every RKL spell's own start event (e.g. rklfireball:start)."],
   ];
 
   const FAQ = [
+    ['A player cannot learn a tree ("Only the ... class can use this")', 'That tree belongs to a class. Give the player the class (<code>setclass 12 pyromancer</code>) or let players choose their own (<a href="#how-classes">Set up classes</a>). To open a tree to everyone, untick all its classes in the tree\'s panel.'],
+    ['Does a class change the player\'s job?', 'No. Classes are for magic only and the spell system saves them itself. Players keep any job they have.'],
+    ['A donator cannot see the patron tree', 'Check the list: <code>treeaccess list fire_patron</code>. Add them with <code>treeaccess add fire_patron 12</code>. Using an ace instead? The player needs it in server.cfg (e.g. <code>add_ace group.donator arcana.donator allow</code>) and must rejoin after a group change.'],
     ['I typed /arcana and nothing happened (or "no permission")', 'You need the editor permission. Add <code>add_ace group.admin arcana.admin allow</code> to server.cfg and make sure you are in the admin group, then restart. See <a href="#how-admin">Give myself the editor</a>.'],
     ['Where do I type commands like arcana_give?', 'In the <b>server console</b>: in txAdmin open <b>Live Console</b> and type the command there (no slash). In game you can type them in chat with a slash only if you have the admin permission.'],
     ['I changed config.lua but nothing changed', 'Save the file, then restart the server (or the resource). Check you edited the file on the SERVER, not a copy on your desktop. A typo (a missing comma or quote) stops the file from loading: the server console shows the line.'],
@@ -672,7 +690,7 @@
     initTheme(); initNav(); initTabs(); initTables(); copyAll();
     $('#dlgClose').addEventListener('click', () => $('#spellDlg').close());
     $('#spellDlg').addEventListener('click', (e) => { if (e.target.id === 'spellDlg') e.target.close(); });
-    fetch('assets/spells.json?v=4').then((r) => r.json()).then((data) => {
+    fetch('assets/spells.json?v=5').then((r) => r.json()).then((data) => {
       initSpells(data); initInstall(); initBuilder(data); initSearch();
     }).catch(() => {
       $('#spellGrid').innerHTML = '<p class="note warn">The spell list could not load (open this page through GitHub Pages or a local web server, not as a file).</p>';

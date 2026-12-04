@@ -27,6 +27,9 @@ mana and a hotbar, and an in-game editor, so you can change everything **without
 | **Spells that look like scenes** | Casting circles, exploding domes, real snakes, storm clouds, blood moons. |
 | **A spell book (the grimoire)** | Skill trees, levels, mana, a hotbar, potions and spell tomes. Press **J**. |
 | **An editor in game (the Architect)** | Change any spell, skill tree, shop or setting live. No files, no restart. |
+| **Classes** | Pyromancer, Cryomancer, Stormcaller ... decide which trees a player learns. Give them with `/setclass` or let players choose. One class or several (multi-class). Players keep their job. |
+| **Requirements** | Any skill-tree node can need a level, points spent, or items (used up or only carried). |
+| **Patron trees** | Skill trees only chosen players can see: donators, VIPs, event winners. |
 | **Three looks** | Fantasy, book or medieval; every player can pick their own. |
 | **Fair and safe** | The server checks every hit. Cheaters cannot raise damage or range. |
 | **Other spell scripts welcome** | Put spells you bought elsewhere into the grimoire too, without editing them. |
@@ -36,6 +39,12 @@ mana and a hotbar, and an in-game editor, so you can change everything **without
   <img src="docs/img/tree.webp" alt="Skill tree" width="440">
   <img src="docs/img/arch_spells.webp" alt="The Architect editor" width="440"><br>
   <sub>Left: a skill tree. Right: changing a spell in the Architect editor.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/img/classes_pick.webp" alt="Choosing a class" width="440">
+  <img src="docs/img/arch_patron.webp" alt="A patron tree and its player list in the Architect" width="440"><br>
+  <sub>Left: a player choosing a class. Right: a patron (donator) tree and who may use it.</sub>
 </p>
 
 ## Install in 5 steps
@@ -113,6 +122,12 @@ Step-by-step recipes in the guide:
 * [Stop spells hurting players](https://rklgaming.github.io/spellsystem/#how-pvp) ·
   [Change the grimoire key](https://rklgaming.github.io/spellsystem/#how-key) ·
   [Change the look](https://rklgaming.github.io/spellsystem/#how-look)
+* [Set up classes](https://rklgaming.github.io/spellsystem/#how-classes) ·
+  [Give a player a class](https://rklgaming.github.io/spellsystem/#how-setclass) ·
+  [More than one class](https://rklgaming.github.io/spellsystem/#how-multiclass)
+* [Make a node need a level](https://rklgaming.github.io/spellsystem/#how-level) ·
+  [Make a node need an item](https://rklgaming.github.io/spellsystem/#how-items) ·
+  [A skill tree only for donators](https://rklgaming.github.io/spellsystem/#how-patron)
 * [Undo a mistake](https://rklgaming.github.io/spellsystem/#how-undo) ·
   [Add a spell from another script](https://rklgaming.github.io/spellsystem/#external)
 
@@ -152,6 +167,9 @@ Type them in the server console (txAdmin: Live Console) without a slash, or in g
 | `arcana_tome <id> <spell>` | give a spell tome item |
 | `arcana_player <id>` | show a player's level and spells |
 | `arcana_respec <id>` | give a player all their tree points back |
+| `setclass <id> <class>` | give a player a class (`setclass 12 pyromancer,cryomancer` for two, `none` for no class) |
+| `addclass` / `removeclass <id> <class>` | add or remove one class; `checkclass <id>` shows them |
+| `treeaccess add <tree> <id>` | give a player a patron (donator) tree (`remove`, `list <tree>`) |
 | `arcana_export` | back up all spells and trees to a file |
 
 `<id>` = the player's server id (txAdmin's player list), or `me` in game. All commands:
