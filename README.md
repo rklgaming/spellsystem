@@ -28,8 +28,8 @@ mana and a hotbar, and an in-game editor, so you can change everything **without
 | **A spell book (the grimoire)** | Skill trees, levels, mana, a hotbar, potions and spell tomes. Press **J**. |
 | **An editor in game (the Architect)** | Change any spell, skill tree, shop or setting live. No files, no restart. |
 | **Classes** | Pyromancer, Cryomancer, Stormcaller ... decide which trees a player learns. Give them with `/setclass` or let players choose. One class or several (multi-class). Players keep their job. |
-| **Requirements** | Any skill-tree node can need a level, points spent, or items (used up or only carried). |
-| **Patron trees** | Skill trees only chosen players can see: donators, VIPs, event winners. |
+| **Requirements** | Any skill-tree node can need a level, points spent, or items (used up or only carried; read from the inventory, no setup). |
+| **Patron trees & spells** | Skill trees, or single spells, only chosen players can use: donators, VIPs, event winners. Others do not see them, or see a locked teaser. |
 | **Three looks** | Fantasy, book or medieval; every player can pick their own. |
 | **Fair and safe** | The server checks every hit. Cheaters cannot raise damage or range. |
 | **Other spell scripts welcome** | Put spells you bought elsewhere into the grimoire too, without editing them. |
@@ -127,7 +127,8 @@ Step-by-step recipes in the guide:
   [More than one class](https://rklgaming.github.io/spellsystem/#how-multiclass)
 * [Make a node need a level](https://rklgaming.github.io/spellsystem/#how-level) ·
   [Make a node need an item](https://rklgaming.github.io/spellsystem/#how-items) ·
-  [A skill tree only for donators](https://rklgaming.github.io/spellsystem/#how-patron)
+  [A skill tree only for donators](https://rklgaming.github.io/spellsystem/#how-patron) ·
+  [One spell only for donators](https://rklgaming.github.io/spellsystem/#how-patronspell)
 * [Undo a mistake](https://rklgaming.github.io/spellsystem/#how-undo) ·
   [Add a spell from another script](https://rklgaming.github.io/spellsystem/#external)
 
@@ -170,6 +171,7 @@ Type them in the server console (txAdmin: Live Console) without a slash, or in g
 | `setclass <id> <class>` | give a player a class (`setclass 12 pyromancer,cryomancer` for two, `none` for no class) |
 | `addclass` / `removeclass <id> <class>` | add or remove one class; `checkclass <id>` shows them |
 | `treeaccess add <tree> <id>` | give a player a patron (donator) tree (`remove`, `list <tree>`) |
+| `spellaccess add <spell> <id>` | give a player a patron (donator) spell (`remove`, `list <spell>`) |
 | `arcana_export` | back up all spells and trees to a file |
 
 `<id>` = the player's server id (txAdmin's player list), or `me` in game. All commands:

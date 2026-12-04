@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/guide.css?v=5">
+<link rel="stylesheet" href="assets/guide.css?v=6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='%23d8b25a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -18,7 +18,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
   <a class="brand" href="#overview">RKL <span>Spell System</span> <small>Guide</small></a>
-  <span class="badge">rklspellcore 2.9.0</span>
+  <span class="badge">rklspellcore 2.10.0</span>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search: how to, spells, words, settings ... ( / )" autocomplete="off" aria-label="Search the guide">
@@ -38,7 +38,7 @@
   <div class="grp">The system</div>
   <a href="#spells"><span class="num">4</span>All spells</a>
   <a href="#grimoire"><span class="num">5</span>Grimoire &amp; Architect</a>
-  <a href="#classes"><span class="num">6</span>Classes &amp; patron trees</a>
+  <a href="#classes"><span class="num">6</span>Classes &amp; patrons</a>
   <div class="grp">Server owners</div>
   <a href="#howto"><span class="num">7</span>How to ... (no coding)</a>
   <a href="#commands"><span class="num">8</span>Commands</a>
@@ -287,7 +287,7 @@
     <p>Players earn XP, level up, get <span class="term">skill points</span> and spend them here. There is one tree per <span class="term">school</span>.</p>
     <figure class="shot" data-shot="tree"></figure>
     <p>Other ways to learn a spell: an altar in the world (a small rune trial), a shop, a tome item, or an admin gives it.</p>
-    <p>A node can also need a level, items or a class, and some trees are only for chosen players: see <a href="#classes">Classes &amp; patron trees</a>.</p>
+    <p>A node can also need a level, items or a class, and some trees and spells are only for chosen players: see <a href="#classes">Classes &amp; patrons</a>.</p>
   </div>
   <div class="tabpane" data-group="gr" data-tab="aspell">
     <p>Type <code>/arcana</code> (needs the <a href="#how-admin">editor permission</a>). Change numbers, press <b>SAVE · LIVE</b>, done.</p>
@@ -323,13 +323,14 @@
 
 <!-- ============================================================ CLASSES -->
 <section id="classes">
-  <h2>Classes, requirements &amp; patron trees</h2>
-  <p class="lead">Decide who may learn what: a <span class="term" data-t="Class">class</span> per player (or several), a level or <span class="term" data-t="Required item">items</span> per skill-tree node, and <span class="term" data-t="Patron tree">patron trees</span> that only chosen players (donators) can see.</p>
+  <h2>Classes, requirements &amp; patrons</h2>
+  <p class="lead">Decide who may learn what: a <span class="term" data-t="Class">class</span> per player (or several), a level or <span class="term" data-t="Required item">items</span> per skill-tree node, and <span class="term" data-t="Patron tree">patron trees</span> and <span class="term" data-t="Patron spell">patron spells</span> that only chosen players (donators) can use.</p>
 
   <div class="tabs" data-group="cl">
     <button class="on" data-tab="cls" type="button">Classes</button>
     <button data-tab="req" type="button">Level &amp; items</button>
     <button data-tab="patron" type="button">Patron trees</button>
+    <button data-tab="pspell" type="button">Patron spells</button>
   </div>
   <div class="tabpane on" data-group="cl" data-tab="cls">
     <p>A class is a player's calling for magic: Pyromancer, Cryomancer, Stormcaller ... It decides which skill trees they can learn and which spells they can cast. <b>It is not the job.</b> The spell system saves classes itself, so players keep any job they have.</p>
@@ -350,6 +351,7 @@
       <li><b>Required items</b> from the player's inventory, used up or only carried; for nodes with ranks, rank 1 only or every rank (<a href="#how-items">how</a>). Works with ox_inventory, ESX and QBCore.</li>
       <li><b>Nodes before it</b>: the lines in the tree.</li>
     </ul>
+    <p><b>Items need no setup.</b> Write the item name once in the node; the grimoire reads the player's inventory every time it opens, and the server checks the inventory again when they press Learn. Carry the items and the node turns green by itself.</p>
     <figure class="shot" data-shot="arch_node_items"></figure>
     <p>Players see each requirement in green (done) or red (missing), with how many of each item they carry:</p>
     <figure class="shot" data-shot="tree_items"></figure>
@@ -364,6 +366,20 @@
       <li>A patron tree can also belong to a class: then the player needs both.</li>
       <li>Only admins (<code>arcana.admin</code>) give or take patron trees.</li>
     </ul>
+  </div>
+  <div class="tabpane" data-group="cl" data-tab="pspell">
+    <p>A patron spell is ONE spell only chosen players can learn and cast, in any tree, even a normal one. Everyone else does not see it, or sees it locked as a teaser (<a href="#how-patronspell">how</a>).</p>
+    <figure class="shot" data-shot="arch_patron_spell"></figure>
+    <ul>
+      <li><b>Set it:</b> <code>/arcana</code> &gt; <b>Spells</b> &gt; the spell &gt; <b>WHO CAN USE IT</b> &gt; <b>Chosen players (patron)</b>.</li>
+      <li><b>One player:</b> the spell's PLAYERS WITH ACCESS, the Players page (<b>PATRON SPELLS</b>), or <code>spellaccess add phoenix_flame 12</code>. Giving the spell itself (<code>arcana_give</code>, Architect &gt; Players &gt; Give) also puts the player on the list.</li>
+      <li><b>A whole group:</b> an ace in <b>Or players with this ace</b>, then <code>add_ace group.donator arcana.donator allow</code> in server.cfg.</li>
+      <li><b>From your donator script:</b> <code>exports.rklspellcore:GiveSpellAccess(src, 'phoenix_flame')</code> (<a href="#api">For developers</a>).</li>
+      <li><b>Other players:</b> <b>Do not see it</b>, or <b>See it locked (a teaser)</b> with a crown and "chosen players only", so they know donators get it.</li>
+      <li>A patron spell that other nodes of its tree need always shows (locked) to everyone, so the branch after it is not cut off. Best place: the end of a branch, or a patron tree.</li>
+      <li>Taking the access away keeps the spell in the player's book, but they cannot cast it until they are on the list again.</li>
+    </ul>
+    <figure class="shot" data-shot="tree_patron_spell"></figure>
   </div>
 </section>
 
@@ -614,7 +630,7 @@ end)</code></pre>
   <p class="lead">Every word this guide uses, in plain language.</p>
   <div class="toolbar"><input type="search" id="glossSearch" placeholder="Find a word ..." aria-label="Find a word"></div>
   <dl class="gloss" id="glossList"></dl>
-  <footer>RKL Spell System &middot; guide for rklspellcore 2.9.0 &middot; <a href="https://github.com/rklgaming/spellsystem">github.com/rklgaming/spellsystem</a></footer>
+  <footer>RKL Spell System &middot; guide for rklspellcore 2.10.0 &middot; <a href="https://github.com/rklgaming/spellsystem">github.com/rklgaming/spellsystem</a></footer>
 </section>
 
 </main>
@@ -629,7 +645,7 @@ end)</code></pre>
   <div class="dlg-body" id="dlgBody"></div>
 </dialog>
 
-<script src="assets/visual.js?v=5"></script>
-<script src="assets/guide.js?v=5"></script>
+<script src="assets/visual.js?v=6"></script>
+<script src="assets/guide.js?v=6"></script>
 </body>
 </html>
