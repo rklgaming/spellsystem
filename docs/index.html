@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/guide.css?v=6">
+<link rel="stylesheet" href="assets/guide.css?v=7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='%23d8b25a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -18,7 +18,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
   <a class="brand" href="#overview">RKL <span>Spell System</span> <small>Guide</small></a>
-  <span class="badge">rklspellcore 2.10.0</span>
+  <span class="badge">rklspellcore 2.14.0</span>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search: how to, spells, words, settings ... ( / )" autocomplete="off" aria-label="Search the guide">
@@ -282,6 +282,8 @@
     <button data-tab="atree" type="button">Editing a tree</button>
     <button data-tab="aset" type="button">Game settings</button>
     <button data-tab="look" type="button">Looks</button>
+    <button data-tab="hud" type="button">HUD</button>
+    <button data-tab="altar" type="button">Altars &amp; shops</button>
   </div>
   <div class="tabpane on" data-group="gr" data-tab="tree">
     <p>Players earn XP, level up, get <span class="term">skill points</span> and spend them here. There is one tree per <span class="term">school</span>.</p>
@@ -316,8 +318,26 @@
       <div class="chips"><button type="button" class="chip on" data-theme="fantasy">Fantasy</button><button type="button" class="chip" data-theme="book">Book</button><button type="button" class="chip" data-theme="medieval">Fantasy medieval</button></div>
       <img src="img/theme_fantasy.webp" alt="The grimoire in the Fantasy theme" loading="lazy" width="1100" height="619">
     </div>
+    <p>A fourth look, <b>Arcane Crystal</b> (floating glass panels), is in the same menu. Each look also opens, turns its tabs and rests in its own way.</p>
     <p>Each player can pick their own with the <b>quill</b> button (top right of the grimoire) and move things around. You set the default (<a href="#how-look">how</a>).</p>
     <figure class="shot"><div class="shot-img" style="aspect-ratio:1440/810"><img src="img/appearance.webp" alt="The Appearance window: theme, layout and hotbar position" loading="lazy" width="1440" height="810"></div><figcaption>The Appearance window (quill button): theme, layout, hotbar position and size.</figcaption></figure>
+  </div>
+  <div class="tabpane" data-group="gr" data-tab="hud">
+    <p>The HUD has five parts: <b>Health</b>, <b>Mana</b>, the <b>Skill bar</b>, <b>Buffs</b> and the <b>Cast bar</b>. Every player places them one by one: quill button &gt; <b>EDIT HUD</b>, drag a part to move it, mouse wheel to resize it (hold Shift for no snapping). Saved per PC (<a href="#how-hud">how</a>).</p>
+    <ul>
+      <li><b>HUD look:</b> <b>Grimoire theme</b> (dressed like the grimoire), <b>Gilded orbs</b> (gold frames with wings), <b>Abyss globes</b> (big globes in iron cradles beside a stone console) or <b>Academy</b> (navy, gold and ivory with crest shields). A look brings its own layout.</li>
+      <li><b>Buffs row</b> above the skill bar: wards, flying, healing, and what hits you (burning, frozen, shocked, slowed ...) with the time left.</li>
+      <li>Your default for everyone: <code>AConfig.Hud.Vitals</code> and <code>AConfig.Hud.Look</code> in <code>rklspellcore/arcana/config.lua</code>.</li>
+    </ul>
+  </div>
+  <div class="tabpane" data-group="gr" data-tab="altar">
+    <p>An <span class="term">altar</span> teaches one spell: walk up, press <kbd>E</kbd>, pass a short rune trial, and the spell is yours. Each altar is a <b>tome</b>: a floating book turning its pages above a pedestal, with its own light and a turning ring of runes.</p>
+    <figure class="shot"><div class="shot-img" style="aspect-ratio:1100/240"><img src="img/tomes.webp" alt="The five tome altars: ember, tide, verdant, storm and umbral" loading="lazy" width="1100" height="240"></div><figcaption>Ember (fire), Tide (water, ice), Verdant (earth, beasts), Storm (lightning, light, arcane) and Umbral (dark, void, blood).</figcaption></figure>
+    <ul>
+      <li>With the model <b>Tome that fits its spell (auto)</b> the altar shows the tome of the taught spell's element by itself. Or pick one of the five yourself (<a href="#how-altar">how</a>).</li>
+      <li>The pedestal is solid (players cannot walk through it); the book floats above it.</li>
+      <li><b>Shops:</b> a merchant in the world with a shop window: shelves for tomes, spells, items and services, a search box, and your purse before and after buying. Double-click a ware to buy it.</li>
+    </ul>
   </div>
 </section>
 
@@ -331,6 +351,8 @@
     <button data-tab="req" type="button">Level &amp; items</button>
     <button data-tab="patron" type="button">Patron trees</button>
     <button data-tab="pspell" type="button">Patron spells</button>
+    <button data-tab="paths" type="button">Class paths</button>
+    <button data-tab="stats" type="button">Stats &amp; talents</button>
   </div>
   <div class="tabpane on" data-group="cl" data-tab="cls">
     <p>A class is a player's calling for magic: Pyromancer, Cryomancer, Stormcaller ... It decides which skill trees they can learn and which spells they can cast. <b>It is not the job.</b> The spell system saves classes itself, so players keep any job they have.</p>
@@ -380,6 +402,39 @@
       <li>Taking the access away keeps the spell in the player's book, but they cannot cast it until they are on the list again.</li>
     </ul>
     <figure class="shot" data-shot="tree_patron_spell"></figure>
+  </div>
+  <div class="tabpane" data-group="cl" data-tab="paths">
+    <p>A class path is a class with its <b>own skill tree</b>, filled with spells from every school, two passives and a keystone. Five come with the system:</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>Path</th><th>Class</th></tr>
+      <tr><td><b>Gloamfang</b></td><td>Werewolves (it owns the Wolf school)</td></tr>
+      <tr><td><b>Crimsonveil</b></td><td>Vampires</td></tr>
+      <tr><td><b>Cinderhorn</b></td><td>Demons</td></tr>
+      <tr><td><b>Starbough</b></td><td>Elves</td></tr>
+      <tr><td><b>Hollowhex</b></td><td>Witches</td></tr>
+    </table></div>
+    <ul>
+      <li>They are added at the first start. Missing one? <code>/arcana</code> &gt; <b>Classes</b> &gt; <b>ADD CLASS PATHS</b>, or <code>arcana_classes paths</code> (<a href="#how-paths">how</a>).</li>
+      <li>Give one like any class: <code>setclass 12 vampire</code>, or two: <code>setclass 12 vampire,witch</code>.</li>
+      <li>In the grimoire they have their own list, <b>CLASS PATHS</b>, under the schools. Any tree can be shown there: the tree's panel &gt; <b>Shown in the grimoire</b> &gt; <b>As a class path</b>.</li>
+      <li>Change them in the Architect like any tree; they are only added once.</li>
+    </ul>
+  </div>
+  <div class="tabpane" data-group="cl" data-tab="stats">
+    <p>The grimoire's <b>Stats</b> tab is a character sheet. Players get attribute points at the start and more each level, and spend them on:</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>Attribute</th><th>Gives</th></tr>
+      <tr><td><b>Power</b></td><td>more spell damage and healing</td></tr>
+      <tr><td><b>Intellect</b></td><td>more mana and faster mana regen</td></tr>
+      <tr><td><b>Vitality</b></td><td>more health and faster health regen</td></tr>
+      <tr><td><b>Agility</b></td><td>shorter cooldowns and cast times (up to a cap)</td></tr>
+      <tr><td><b>Focus</b></td><td>crit chance and crit damage</td></tr>
+    </table></div>
+    <ul>
+      <li>Shift + click = 10 points. <b>RESET</b> gives them back (it can cost money).</li>
+      <li>A class can add points of its own: <code>/arcana</code> &gt; <b>Classes</b> &gt; the class &gt; <b>Attribute bonuses</b>. The numbers per point are in <b>Settings</b> &gt; <b>Stats (attributes)</b> (<a href="#how-stats">how</a>).</li>
+      <li><b>Talents:</b> a skill tree everyone can learn, with 20 passives: crit chance, crit damage, spell resistance, life steal, more health and mana ...</li>
+    </ul>
   </div>
 </section>
 
@@ -630,7 +685,7 @@ end)</code></pre>
   <p class="lead">Every word this guide uses, in plain language.</p>
   <div class="toolbar"><input type="search" id="glossSearch" placeholder="Find a word ..." aria-label="Find a word"></div>
   <dl class="gloss" id="glossList"></dl>
-  <footer>RKL Spell System &middot; guide for rklspellcore 2.10.0 &middot; <a href="https://github.com/rklgaming/spellsystem">github.com/rklgaming/spellsystem</a></footer>
+  <footer>RKL Spell System &middot; guide for rklspellcore 2.14.0 &middot; <a href="https://github.com/rklgaming/spellsystem">github.com/rklgaming/spellsystem</a></footer>
 </section>
 
 </main>
@@ -645,7 +700,7 @@ end)</code></pre>
   <div class="dlg-body" id="dlgBody"></div>
 </dialog>
 
-<script src="assets/visual.js?v=6"></script>
-<script src="assets/guide.js?v=6"></script>
+<script src="assets/visual.js?v=7"></script>
+<script src="assets/guide.js?v=7"></script>
 </body>
 </html>

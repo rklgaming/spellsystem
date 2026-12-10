@@ -27,10 +27,13 @@ mana and a hotbar, and an in-game editor, so you can change everything **without
 | **Spells that look like scenes** | Casting circles, exploding domes, real snakes, storm clouds, blood moons. |
 | **A spell book (the grimoire)** | Skill trees, levels, mana, a hotbar, potions and spell tomes. Press **J**. |
 | **An editor in game (the Architect)** | Change any spell, skill tree, shop or setting live. No files, no restart. |
-| **Classes** | Pyromancer, Cryomancer, Stormcaller ... decide which trees a player learns. Give them with `/setclass` or let players choose. One class or several (multi-class). Players keep their job. |
+| **Classes** | Pyromancer, Hydromancer, Stormcaller ... decide which trees a player learns (one class per school is made for you at the first start). Give them with `/setclass` or let players choose. One class or several (multi-class). Players keep their job. |
+| **Class paths** | Werewolf (Gloamfang), vampire (Crimsonveil), demon (Cinderhorn), elf (Starbough) and witch (Hollowhex): classes with their own skill tree of spells from every school. |
+| **Stats & talents** | Power, Intellect, Vitality, Agility and Focus on a Stats tab, and a Talents tree of 20 passives (crits, spell resistance, life steal ...). |
+| **Tome altars** | Five animated altars of our own: a floating book turns its pages above a pedestal of fire, sea, roots, storm or shadow. Each altar shows the one that fits the spell it teaches. |
 | **Requirements** | Any skill-tree node can need a level, points spent, or items (used up or only carried; read from the inventory, no setup). |
 | **Patron trees & spells** | Skill trees, or single spells, only chosen players can use: donators, VIPs, event winners. Others do not see them, or see a locked teaser. |
-| **Three looks** | Fantasy, book or medieval; every player can pick their own. |
+| **Four looks + HUD looks** | Fantasy, book, medieval or arcane crystal for the grimoire; gilded orbs, abyss globes or academy crests for the HUD. Every player picks their own and can place health, mana, the skill bar and buffs wherever they like. |
 | **Fair and safe** | The server checks every hit. Cheaters cannot raise damage or range. |
 | **Other spell scripts welcome** | Put spells you bought elsewhere into the grimoire too, without editing them. |
 | **Easy on your server** | No dynamic lights, one shared particle pack, each spell only loads its own files. |
@@ -45,6 +48,11 @@ mana and a hotbar, and an in-game editor, so you can change everything **without
   <img src="docs/img/classes_pick.webp" alt="Choosing a class" width="440">
   <img src="docs/img/arch_patron.webp" alt="A patron tree and its player list in the Architect" width="440"><br>
   <sub>Left: a player choosing a class. Right: a patron (donator) tree and who may use it.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/img/tomes.webp" alt="The five tome altars: ember, tide, verdant, storm and umbral" width="900"><br>
+  <sub>The five tome altars (ember, tide, verdant, storm, umbral). Walk up, press <kbd>E</kbd>, pass the rune trial, learn the spell.</sub>
 </p>
 
 ## Install in 5 steps
@@ -129,6 +137,11 @@ Step-by-step recipes in the guide:
   [Make a node need an item](https://rklgaming.github.io/spellsystem/#how-items) ·
   [A skill tree only for donators](https://rklgaming.github.io/spellsystem/#how-patron) ·
   [One spell only for donators](https://rklgaming.github.io/spellsystem/#how-patronspell)
+* [Add the class paths](https://rklgaming.github.io/spellsystem/#how-paths) ·
+  [Give a player every spell, or one school](https://rklgaming.github.io/spellsystem/#how-giveall) ·
+  [Stats and talents](https://rklgaming.github.io/spellsystem/#how-stats)
+* [Put an altar in the world](https://rklgaming.github.io/spellsystem/#how-altar) ·
+  [Move the health, mana and skill bar](https://rklgaming.github.io/spellsystem/#how-hud)
 * [Undo a mistake](https://rklgaming.github.io/spellsystem/#how-undo) ·
   [Add a spell from another script](https://rklgaming.github.io/spellsystem/#external)
 
@@ -164,6 +177,7 @@ Type them in the server console (txAdmin: Live Console) without a slash, or in g
 | `/arcana` | open the Architect editor (in game) |
 | `/spelltest` | admin test menu: try any spell |
 | `arcana_give <id> <spell>` | teach a player a spell (`arcana_take` removes it) |
+| `arcana_giveall <id>` / `arcana_giveschool <id> <school>` | teach every spell, or every spell of one school (`arcana_takeschool`, `arcana_takeall <id> confirm` take them) |
 | `arcana_points <id> <amount>` / `arcana_xp <id> <amount>` | give skill points / XP |
 | `arcana_tome <id> <spell>` | give a spell tome item |
 | `arcana_player <id>` | show a player's level and spells |
@@ -172,6 +186,7 @@ Type them in the server console (txAdmin: Live Console) without a slash, or in g
 | `addclass` / `removeclass <id> <class>` | add or remove one class; `checkclass <id>` shows them |
 | `treeaccess add <tree> <id>` | give a player a patron (donator) tree (`remove`, `list <tree>`) |
 | `spellaccess add <spell> <id>` | give a player a patron (donator) spell (`remove`, `list <spell>`) |
+| `arcana_classes` | the class system: `on`, `off`, `max <n>`, `pick on/off`, `setup` (one class per school), `paths` (add the class paths) |
 | `arcana_export` | back up all spells and trees to a file |
 
 `<id>` = the player's server id (txAdmin's player list), or `me` in game. All commands:
