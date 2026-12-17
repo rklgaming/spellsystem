@@ -116,6 +116,12 @@
     ['AConfig.Cast.PauseOxHotkeys', 'true', "ox_inventory's 1-5 item keys pause while the stance is held.", 'Grimoire: casting'],
     ['AConfig.Cast.WheelPages', 'true', 'The mouse wheel changes the hotbar page while the stance is held.', 'Grimoire: casting'],
     ['AConfig.Cast.StopWeaponKeys', 'true', "GTA's own weapon keys and the weapon wheel are off while the stance is held.", 'Grimoire: casting'],
+    ['AConfig.Wheel.Enabled', 'true', 'The spell wheel (false = no wheel, no key, no wheel board in the grimoire).', 'Grimoire: spell wheel'],
+    ['AConfig.Wheel.Mode', "'choice'", "'choice' = each player picks HOTBAR or SPELL WHEEL in the Loadout tab; 'hotbar' or 'wheel' = everyone casts that way; 'both' = the bar and the wheel together.", 'Grimoire: spell wheel'],
+    ['AConfig.Wheel.Default', "'hotbar'", "With 'choice': what a player has before picking ('hotbar' or 'wheel').", 'Grimoire: spell wheel'],
+    ['AConfig.Wheel.Key', "'X'", 'Hold to open the wheel (players rebind it: "Arcana: spell wheel").', 'Grimoire: spell wheel'],
+    ['AConfig.Wheel.Slots', '8', 'Sockets on each player\'s own wheel (3 to 12).', 'Grimoire: spell wheel'],
+    ['AConfig.Wheel.Hold', 'true', 'true = hold the key and let go to cast; false = press to open, press again (or click) to cast.', 'Grimoire: spell wheel'],
     ['AConfig.World.SpawnDistance', '60.0', 'Altars and merchants only exist near the player.', 'Grimoire: world'],
     ['AConfig.Altar.DefaultModel', "'auto'", "Default altar model: 'auto' = the tome that fits the taught spell's element (each altar can set its own in the Architect).", 'Grimoire: world'],
     ['AConfig.Altar.ByElement', '{ fire = ember, water = tide, earth = verdant, electric = storm, dark = umbral, ... }', "Which tome 'auto' picks for each element.", 'Grimoire: world'],
@@ -126,12 +132,26 @@
     ['AConfig.Vitals.Potions', "{ health = 'arcana_health_potion', mana = 'arcana_mana_potion' }", 'ox_inventory potion items.', 'Grimoire: items'],
     ['AConfig.Hud.Show', "'always'", "Hotbar HUD: 'always', 'stance' (only while right mouse is held) or 'never'.", 'Grimoire: HUD'],
     ['AConfig.Hud.Vitals', "'bars'", "Starting health and mana layout: 'bars', 'orbs' or 'off' (players can move every part: EDIT HUD).", 'Grimoire: HUD'],
-    ['AConfig.Hud.Look', "'theme'", "Starting HUD look: 'theme' (like the grimoire), 'gilded', 'abyss' or 'academy'.", 'Grimoire: HUD'],
+    ['AConfig.Hud.Look', "'realm'", "Starting HUD look: 'realm' (portrait, bars, hunger and thirst, XP bar), 'gilded' (gold globes), 'abyss' (dark gothic globes), 'academy' or 'theme' (like the grimoire).", 'Grimoire: HUD'],
+    ['AConfig.Hud.Needs', "'auto'", "Hunger and thirst on the HUD: 'auto' = shown once a needs script sends them (esx_status, qb-core, or SetHudNeeds); false = never.", 'Grimoire: HUD'],
+    ['AConfig.Hud.Portrait', 'true', "The Realm portrait: true = the player's own face, false = a crest.", 'Grimoire: HUD'],
+    ['AConfig.Heals.Command', "'heals'", '/heals [id|me] for admins: full health and mana (and hunger and thirst with esx_status). Enabled = false turns it off.', 'Grimoire: HUD'],
+    ['AConfig.Heals.Needs', 'true', '/heals also fills hunger and thirst (esx_status).', 'Grimoire: HUD'],
+    ['AConfig.Area.Enabled', 'false', 'Where spells work. false = everywhere (as before). true = the server only allows spells as Mode, Zones and Buckets say.', 'Grimoire: where spells work'],
+    ['AConfig.Area.Mode', "'only'", "'only' = spells ONLY inside the zones / dimensions; 'except' = everywhere BUT there (safe zones).", 'Grimoire: where spells work'],
+    ['AConfig.Area.Zones', '{ }', 'Circles { name, coords, radius, height?, bucket? } or shapes { name, points = { vector2 ... }, minZ, maxZ }. /arcana_area prints a ready line where you stand.', 'Grimoire: where spells work'],
+    ['AConfig.Area.Buckets', '{ }', 'Whole dimensions (routing buckets) that count as inside, e.g. { 5, 6 }.', 'Grimoire: where spells work'],
+    ['AConfig.Area.Block', '{ Cast = true, Hud = true, Grimoire = true }', 'What stops outside: casting (always refused by the server), the spell HUD, the grimoire window.', 'Grimoire: where spells work'],
+    ['AConfig.Area.AdminGrimoire', 'true', 'Admins still open the grimoire anywhere.', 'Grimoire: where spells work'],
+    ['AConfig.Area.Message', 'true', 'A line on screen when a player walks into or out of a spell area.', 'Grimoire: where spells work'],
+    ['AConfig.Area.Check', 'nil', 'Your own rule, server side: function(src) return exports.my_pvp:IsInPvp(src) end (nil = the zones decide).', 'Grimoire: where spells work'],
     ['AConfig.Editor.Command', "'arcana'", 'Opens the Architect editor (needs an editor role).', 'Grimoire: Architect'],
     ['AConfig.Editor.Roles', '{ admin, designer, builder, teacher, viewer }', 'Ace per editor role; the first one a player has wins.', 'Grimoire: Architect'],
     ['AConfig.JobLocks', 'false', 'false = spells never check the job (classes decide instead). true = the old job lists in the Architect apply.', 'Grimoire: classes'],
     ['AConfig.Classes.AutoSetup', 'true', 'When no tree has a class yet: one class per school is made and players keep the spells they know.', 'Grimoire: classes'],
     ['AConfig.Classes.Paths', 'true', 'Add the five class paths (werewolf, vampire, demon, elf, witch) once at start.', 'Grimoire: classes'],
+    ['AConfig.Classes.PlayerPaths', 'true', 'Once at start: players pick ONE class, from the five class paths only. false = leave the class settings as they are.', 'Grimoire: classes'],
+    ['AConfig.Categories.Folders', "{ ['[ball]'] = 'Ball', ... }", 'The category a NEW spell gets from the [folder] it sits in (a spell or tree can also set its own in the Architect).', 'Grimoire: classes'],
     ['AConfig.Classes.Commands', "{ Set = 'setclass', Add = 'addclass', Remove = 'removeclass', Check = 'checkclass', TreeAccess = 'treeaccess', SpellAccess = 'spellaccess' }", 'Names of the class, patron-tree and patron-spell commands (false = that command is off). Classes themselves are set in game: Architect > Classes, a tree\'s panel, Settings > Classes.', 'Grimoire: classes'],
     ['AConfig.Save.DebounceMs', '5000', 'Player saves are batched: a change is written at most this long after it happened (always on disconnect).', 'Grimoire: storage'],
     ['AConfig.Rpc', '{ PerSecond = 6, Burst = 12 }', 'Rate limit for player requests (learn, respec, ...).', 'Grimoire: storage'],
@@ -139,7 +159,7 @@
     ['AConfig.Seed.UpgradeUntouched', 'true', 'A newer seed file replaces a catalog nobody edited in game (a backup is written first).', 'Grimoire: storage'],
     ['AConfig.Legacy.ImportOnFirstStart', 'true', 'Copy old rklgrimoire tables (player_spells / player_grimoire) on the first start. Old tables are only read.', 'Grimoire: storage'],
     ['AConfig.Backups.Keep', '50', 'Catalog snapshots kept in arcana/data/backups.', 'Grimoire: storage'],
-    ['AConfig.UI.Theme', "'fantasy'", "Default look: 'fantasy' (walnut and gold), 'book' (leather and parchment), 'medieval' (iron, banners, vellum) or 'crystal' (floating glass panels).", 'Grimoire: look'],
+    ['AConfig.UI.Theme', "'ironthorn'", "Default look: 'ironthorn' (forged iron and bronze, the tree on a magic circle), 'fantasy' (walnut and gold), 'book' (leather and parchment), 'medieval' (iron, banners, vellum) or 'crystal' (floating glass panels).", 'Grimoire: look'],
     ['AConfig.UI.PlayerTheme', 'true', 'Players may pick another theme and arrange the layout (saved per PC).', 'Grimoire: look'],
     ['AConfig.UI.Themes', 'nil', "nil offers every theme, or a list like { 'fantasy', 'book' }.", 'Grimoire: look'],
     ['AConfig.UI.Scale', '1.0', 'Multiplies every size of the grimoire window.', 'Grimoire: look'],
@@ -149,7 +169,11 @@
   const COMMANDS = [
     ['/grimoire  (key J)', 'Players', 'Open or close the grimoire: skill trees, codex, spellbook, loadout.'],
     ['Hold right mouse + 1 to 9', 'Players', 'Cast the spell in that hotbar slot. Mouse wheel changes the page.'],
+    ['Hold X', 'Players', 'The spell wheel (for players who chose it in the Loadout tab): point at a spell and let go to cast it.'],
     ['/arcana', 'Editor roles', 'Open the Architect editor (spells, schools, trees, altars, shops, players, history).'],
+    ['/heals [id|me]', 'Console / arcana.admin', 'Full health and mana, and full hunger and thirst with esx_status. A downed player is not revived.'],
+    ['/arcana_area', 'arcana.admin', 'Where you stand: position, dimension, zone, spells on or off. Draws the zones for 30 seconds and prints a ready zone line in F8.'],
+    ['/mockbattle [1-8] | stop', 'arcana.admin / rklmockbattle.use', 'NPC teams fight each other with real spells, near you. Only while Architect > Settings > MOCK BATTLE is on (off by default).'],
     ['/spelltest', 'Admins (command.spelltest)', 'Open the test menu: one tab per category, arrows to pick, ENTER to cast.'],
     ['/spelltest <resource>', 'Admins (command.spelltest)', 'Cast that spell at once, e.g. /spelltest rklfireball.'],
     ['/spelltest list', 'Admins (command.spelltest)', 'Print every spell in chat.'],
@@ -223,6 +247,9 @@
     ['Heal', 'server', 'exports.rklspellcore:Heal(src, 25)', 'Heal a player.'],
     ['AddMana', 'server', 'exports.rklspellcore:AddMana(src, 20)', 'Give mana.'],
     ['ConsumeCast / RefundCast', 'server', "exports.rklspellcore:ConsumeCast(src, spellId)", 'Cast tickets, for outside casting gates.'],
+    ['SetHudNeeds', 'client', 'exports.rklspellcore:SetHudNeeds(hunger, thirst)', 'Show hunger and thirst (0 to 100 each) on the HUD from your own needs script. esx_status and qb-core need nothing.'],
+    ['SetArcanaArea', 'server', 'exports.rklspellcore:SetArcanaArea(src, true)', 'Spells on (true) or off (false) for one player, e.g. from your PvP zone or arena. nil = the zones decide again.'],
+    ['IsArcanaAllowed', 'both', 'exports.rklspellcore:IsArcanaAllowed(src?)', 'Whether the player may use spells where they stand now.'],
   ];
 
   // [event, side, arguments, description]
@@ -236,10 +263,16 @@
     ['rklarcana:spellAccess', 'server', 'identifier, spellId, granted', 'A patron spell was given (true) or taken away (false).'],
     ['rklspellcore:externalCast', 'client', 'spellId, data', 'A spell with "Cast through: Hook" was approved (runs on the caster). data = numbers, target, ticket ...'],
     ['rklspellcore:externalCastServer', 'server', 'src, spellId, data', 'The same hook cast on the server.'],
+    ['rklarcana:areaChanged', 'client', 'allowed', 'The player walked into (true) or out of (false) a place where spells work.'],
+    ['rklarcana:needs', 'client', 'hunger, thirst', 'Trigger it (0 to 100 each) to show hunger and thirst on the HUD.'],
     ['<resource>:start', 'client', 'damage?, aoe?, radius?, range?, rank?, ticket?',"Every RKL spell's own start event (e.g. rklfireball:start)."],
   ];
 
   const FAQ = [
+    ['Spells stopped working in some places', 'Spell areas are on: <code>AConfig.Area.Enabled = true</code> in <code>rklspellcore/arcana/config.lua</code>. Stand there and type <code>/arcana_area</code>: it shows the zone, the dimension and whether spells are on. <code>Enabled = false</code> lets spells work everywhere again.'],
+    ['Hunger and thirst do not show on the HUD', 'They show once a needs script sends them: esx_status and qb-core work by themselves, other scripts call <code>exports.rklspellcore:SetHudNeeds(hunger, thirst)</code>. Check <code>AConfig.Hud.Needs</code> is <code>\'auto\'</code> and that the player did not hide them in EDIT HUD.'],
+    ['After an update the HUD sits in an odd place', 'Each player\'s layout is saved on their PC. Grimoire (J) &gt; quill &gt; <b>EDIT HUD</b>, then pick the look again or press <b>Reset</b>: the look\'s own layout comes back.'],
+    ['One spell of a class tree should be for everyone', 'Architect &gt; <b>Trees</b> &gt; the node &gt; <b>Classes</b> &gt; <b>ANY CLASS</b>. Only that node opens to every class; its level, items and earlier nodes still count (<a href="#how-anyclass">how</a>).'],
     ['A player cannot learn a tree ("Only the ... class can use this")', 'That tree belongs to a class. Give the player the class (<code>setclass 12 pyromancer</code>) or let players choose their own (<a href="#how-classes">Set up classes</a>). To open a tree to everyone, untick all its classes in the tree\'s panel.'],
     ['Do I have to set up the required items somewhere?', 'No. Type the item name in the node (Architect &gt; Trees &gt; the node &gt; Required items) and that is all. The grimoire reads the player\'s inventory each time it opens, and the server checks again when they press Learn. Works with ox_inventory, ESX and QBCore.'],
     ['A donator cannot cast the patron spell', 'Check the list: <code>spellaccess list phoenix_flame</code>, and add them with <code>spellaccess add phoenix_flame 12</code>. A spell they learned stays in their book after the access is taken away, but it cannot be cast until they are on the list again.'],
@@ -497,7 +530,7 @@
   }
   function initTables() {
     const POPULAR = new Set(['Config.Damage.Players', 'Config.Damage.Npcs', 'Config.Sound.Volume', 'Config.Aim.Confirm', 'Config.Cast.Bar.CancelKey',
-      'AConfig.Framework', 'AConfig.Locale', 'AConfig.Grimoire.Key', 'AConfig.Cast.Stance', 'AConfig.Hud.Show', 'AConfig.Hud.Vitals',
+      'AConfig.Framework', 'AConfig.Locale', 'AConfig.Grimoire.Key', 'AConfig.Cast.Stance', 'AConfig.Hud.Show', 'AConfig.Hud.Vitals', 'AConfig.Hud.Look', 'AConfig.Wheel.Mode', 'AConfig.Area.Enabled',
       'AConfig.UI.Theme', 'AConfig.UI.PlayerTheme', 'AConfig.Vitals.ManageHealth']);
     const cfgDraw = (rows) => {
       const only = $('#cfgPopular').checked;

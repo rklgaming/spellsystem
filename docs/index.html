@@ -18,7 +18,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
   <a class="brand" href="#overview">RKL <span>Spell System</span> <small>Guide</small></a>
-  <span class="badge">rklspellcore 2.14.0</span>
+  <span class="badge">rklspellcore 2.35.3</span>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search: how to, spells, words, settings ... ( / )" autocomplete="off" aria-label="Search the guide">
@@ -58,14 +58,14 @@
 <section id="overview">
   <div class="hero">
     <h1>RKL Spell System</h1>
-    <p class="lead">Magic for your FiveM server: 103 spells with their own effects and animations, a spell book (the
-      <span class="term">grimoire</span>) with skill trees, mana and a hotbar, and an in-game editor (the
+    <p class="lead">Magic for your FiveM server: 108 spells with their own effects and animations, a spell book (the
+      <span class="term">grimoire</span>) with skill trees, mana, a hotbar or a spell wheel, and an in-game editor (the
       <span class="term">Architect</span>) so you can change everything <b>without coding</b>.</p>
     <div class="stats">
-      <div class="stat"><b id="statSpells">103</b><span>spells</span></div>
+      <div class="stat"><b id="statSpells">108</b><span>spells</span></div>
       <div class="stat"><b id="statGroups">15</b><span>spell groups</span></div>
-      <div class="stat"><b>9</b><span>skill trees</span></div>
-      <div class="stat"><b>3</b><span>looks for the grimoire</span></div>
+      <div class="stat"><b>15</b><span>skill trees</span></div>
+      <div class="stat"><b>5</b><span>looks for the grimoire</span></div>
     </div>
     <div class="iconwall" id="iconWall" aria-label="Every spell: click one"></div>
   </div>
@@ -92,6 +92,19 @@
     <div class="card"><h4>Fair and safe</h4><p>The server checks every hit. Cheaters cannot raise damage or range.</p></div>
     <div class="card"><h4>Change it in game</h4><p>Numbers, skill trees, shops and altars are edited live in the Architect. No restart.</p></div>
     <div class="card"><h4>Use other spell scripts too</h4><p>Spells you bought elsewhere can join the grimoire, without editing them.</p></div>
+  </div>
+
+  <h3>New in this version</h3>
+  <div class="cards">
+    <div class="card"><h4>Spell wheel</h4><p>Hold <kbd>X</kbd>: your spells sit on a ring, point at one and let go. Each player picks the hotbar or the wheel (<a href="#how-wheel">how</a>).</p></div>
+    <div class="card"><h4>Realm HUD</h4><p>A fantasy MMORPG HUD: portrait, engraved bars, hunger and thirst, an XP bar, and gold or dark gothic globes with flames (<a href="#grimoire">see it</a>).</p></div>
+    <div class="card"><h4>Skill slots one by one</h4><p>Drag each slot of the skill bar on its own, anywhere on the screen (<a href="#how-hud">how</a>).</p></div>
+    <div class="card"><h4>Where spells work</h4><p>Only in zones, PvP areas or dimensions, or everywhere but safe zones. The server checks it (<a href="#how-area">how</a>).</p></div>
+    <div class="card"><h4>7 new spells</h4><p>Dash, Heal AoE, Heal over Time, Protego, Resurrect, Flash Target, Slow Target. Rock Ball and Rock Blast are now Earth Ball and Earth Blast.</p></div>
+    <div class="card"><h4>Ironthorn look</h4><p>Forged iron and bronze, the skill tree on a magic circle. Plus a full-screen button and right-click to learn.</p></div>
+    <div class="card"><h4>Altar book</h4><p>Altars open a big book you can read. One spell of a class tree can be open to every class (<a href="#how-anyclass">how</a>).</p></div>
+    <div class="card"><h4>20 class packs</h4><p>Add-on packs (Archer, Samurai, Necromancer ...): plain spells any player may learn (<a href="#classes">more</a>).</p></div>
+    <div class="card"><h4>/heals and mock battles</h4><p><code>/heals</code> refills health, mana, hunger and thirst. <code>/mockbattle</code>: NPCs fight with real spells (<a href="#how-mockbattle">how</a>).</p></div>
   </div>
 </section>
 
@@ -206,10 +219,12 @@
     <div class="key"><span class="k"><kbd>RMB</kbd></span><span>Hold right mouse to get ready to cast</span></div>
     <div class="key"><span class="k"><kbd>1</kbd>&ndash;<kbd>9</kbd></span><span>While holding right mouse: cast the spell in that slot</span></div>
     <div class="key"><span class="k"><kbd>Wheel</kbd></span><span>While holding right mouse: next hotbar page</span></div>
+    <div class="key"><span class="k"><kbd>X</kbd></span><span>Spell wheel (if you chose it): hold, point at a spell, let go to cast</span></div>
     <div class="key"><span class="k"><kbd>E</kbd></span><span>Cast where the circle is</span></div>
     <div class="key"><span class="k"><kbd>&#9003;</kbd></span><span>BACKSPACE: cancel (you get your mana back)</span></div>
   </div>
   <p class="count">Don't like a key? GTA Settings &gt; Key Bindings &gt; FiveM: look for "Arcana".</p>
+  <p><b>Hotbar or spell wheel?</b> Pick one at the top of the grimoire's <b>Loadout</b> tab: <b>HOTBAR</b> (right mouse + 1-9, the bar on the screen) or <b>SPELL WHEEL</b> (hold <kbd>X</kbd>, no bar on the screen). Drag spells onto the wheel in the same tab.</p>
 
   <h3>Casting a spell</h3>
   <div class="flow">
@@ -223,6 +238,8 @@
   <h3>Your hotbar</h3>
   <p>Point at a number (or tap it) to see what it is, or press <b>Start the tour</b>.</p>
   <figure class="shot" data-shot="hud"></figure>
+
+  <p class="count">Want the slots somewhere else? Quill button &gt; <b>EDIT HUD</b>, click the skill bar, <b>Slots</b>: <b>One by one</b>, then drag any slot on its own (mouse wheel on a slot = its size).</p>
 
   <h3>Putting spells on the hotbar</h3>
   <figure class="shot" data-shot="loadout"></figure>
@@ -288,7 +305,9 @@
   <div class="tabpane on" data-group="gr" data-tab="tree">
     <p>Players earn XP, level up, get <span class="term">skill points</span> and spend them here. There is one tree per <span class="term">school</span>.</p>
     <figure class="shot" data-shot="tree"></figure>
+    <p><b>Right-click</b> a node to learn it or rank it up (the same as its LEARN button). The spell's <b>HOW TO LEARN</b> box lists every way to get it.</p>
     <p>Other ways to learn a spell: an altar in the world (a small rune trial), a shop, a tome item, or an admin gives it.</p>
+    <p>Long lists are sorted into <b>categories</b> (Ball, Blast, Support ...) in the Codex, the Spellbook and the tree tabs. Passives and keystones are in the Codex too, with what each rank gives. The <b>Full screen</b> button next to the quill makes the grimoire fill the screen.</p>
     <p>A node can also need a level, items or a class, and some trees and spells are only for chosen players: see <a href="#classes">Classes &amp; patrons</a>.</p>
   </div>
   <div class="tabpane" data-group="gr" data-tab="aspell">
@@ -318,16 +337,21 @@
       <div class="chips"><button type="button" class="chip on" data-theme="fantasy">Fantasy</button><button type="button" class="chip" data-theme="book">Book</button><button type="button" class="chip" data-theme="medieval">Fantasy medieval</button></div>
       <img src="img/theme_fantasy.webp" alt="The grimoire in the Fantasy theme" loading="lazy" width="1100" height="619">
     </div>
-    <p>A fourth look, <b>Arcane Crystal</b> (floating glass panels), is in the same menu. Each look also opens, turns its tabs and rests in its own way.</p>
+    <p>Two more looks are in the same menu: <b>Arcane Crystal</b> (floating glass panels) and <b>Ironthorn</b>, the default (forged iron and bronze, thorned corners, ember light, the skill tree on a magic circle). Each look also opens, turns its tabs and rests in its own way.</p>
     <p>Each player can pick their own with the <b>quill</b> button (top right of the grimoire) and move things around. You set the default (<a href="#how-look">how</a>).</p>
     <figure class="shot"><div class="shot-img" style="aspect-ratio:1440/810"><img src="img/appearance.webp" alt="The Appearance window: theme, layout and hotbar position" loading="lazy" width="1440" height="810"></div><figcaption>The Appearance window (quill button): theme, layout, hotbar position and size.</figcaption></figure>
   </div>
   <div class="tabpane" data-group="gr" data-tab="hud">
-    <p>The HUD has five parts: <b>Health</b>, <b>Mana</b>, the <b>Skill bar</b>, <b>Buffs</b> and the <b>Cast bar</b>. Every player places them one by one: quill button &gt; <b>EDIT HUD</b>, drag a part to move it, mouse wheel to resize it (hold Shift for no snapping). Saved per PC (<a href="#how-hud">how</a>).</p>
+    <p>The HUD parts: <b>Health</b>, <b>Mana</b>, the <b>Skill bar</b>, <b>Buffs</b>, the <b>Cast bar</b> and, with the Realm look, a <b>portrait</b> (face, name, level), <b>hunger &amp; thirst</b> and an <b>XP bar</b>. Every player places them: quill button &gt; <b>EDIT HUD</b>, drag a part to move it, mouse wheel to resize it (hold Shift for no snapping). Saved per PC (<a href="#how-hud">how</a>).</p>
+    <figure class="shot"><div class="shot-img" style="aspect-ratio:1100/215"><img src="img/hud_realm.webp" alt="The Realm HUD: portrait frame with health, mana, hunger and thirst, and the forged action bar with the XP bar" loading="lazy" width="1100" height="215"></div><figcaption><b>Realm</b> (the default): portrait frame, engraved bars, hunger and thirst, a forged action bar with the XP bar.</figcaption></figure>
+    <figure class="shot"><div class="shot-img" style="aspect-ratio:1100/338"><img src="img/hud_gilded.webp" alt="The Gilded HUD: gold thorned globes with gems and flames beside the skill bar" loading="lazy" width="1100" height="338"></div><figcaption><b>Gilded orbs</b>: gold thorned frames with gems and flames.</figcaption></figure>
+    <figure class="shot"><div class="shot-img" style="aspect-ratio:1100/338"><img src="img/hud_abyss.webp" alt="The Abyss HUD: dark gothic iron globes with chains and a shield beside a stone console" loading="lazy" width="1100" height="338"></div><figcaption><b>Abyss globes</b>: dark gothic iron with chains, violet gems and a glowing sigil on the shield.</figcaption></figure>
     <ul>
-      <li><b>HUD look:</b> <b>Grimoire theme</b> (dressed like the grimoire), <b>Gilded orbs</b> (gold frames with wings), <b>Abyss globes</b> (big globes in iron cradles beside a stone console) or <b>Academy</b> (navy, gold and ivory with crest shields). A look brings its own layout.</li>
-      <li><b>Buffs row</b> above the skill bar: wards, flying, healing, and what hits you (burning, frozen, shocked, slowed ...) with the time left.</li>
-      <li>Your default for everyone: <code>AConfig.Hud.Vitals</code> and <code>AConfig.Hud.Look</code> in <code>rklspellcore/arcana/config.lua</code>.</li>
+      <li><b>HUD looks:</b> Realm, Gilded orbs, Abyss globes, Academy (navy, gold and ivory with crest shields) or Grimoire theme (dressed like the grimoire). A look brings its own layout; <b>Reset</b> puts it back.</li>
+      <li><b>Skill slots one by one:</b> in EDIT HUD click the skill bar and set <b>Slots</b> to <b>One by one</b>: drag any slot on its own, the mouse wheel on a slot changes its size. <b>Together</b> makes one bar again.</li>
+      <li><b>Hunger &amp; thirst</b> show once a needs script sends them: esx_status and qb-core work by themselves, other scripts call <code>exports.rklspellcore:SetHudNeeds(hunger, thirst)</code>. Players can hide them in EDIT HUD.</li>
+      <li><b>Buffs row</b>: wards, flying, healing, and what hits you (burning, frozen, shocked, slowed ...) with the time left.</li>
+      <li>Defaults for everyone: <code>AConfig.Hud.Look</code>, <code>AConfig.Hud.Vitals</code>, <code>AConfig.Hud.Needs</code> and <code>AConfig.Hud.Portrait</code> in <code>rklspellcore/arcana/config.lua</code>.</li>
     </ul>
   </div>
   <div class="tabpane" data-group="gr" data-tab="altar">
@@ -336,6 +360,9 @@
     <ul>
       <li>With the model <b>Tome that fits its spell (auto)</b> the altar shows the tome of the taught spell's element by itself. Or pick one of the five yourself (<a href="#how-altar">how</a>).</li>
       <li>The pedestal is solid (players cannot walk through it); the book floats above it.</li>
+      <li><b>Altar book:</b> walking up opens a big book the player can read: the spell, what it needs and the trial.</li>
+      <li><b>Open to every class:</b> if the taught spell sits in a class tree, set that node to <b>ANY CLASS</b> and only its level, items or earlier spells count (<a href="#how-anyclass">how</a>).</li>
+      <li>In the Architect, <b>Teaches</b> and <b>Trial rune</b> are picture pickers with categories and a search box.</li>
       <li><b>Shops:</b> a merchant in the world with a shop window: shelves for tomes, spells, items and services, a search box, and your purse before and after buying. Double-click a ware to buy it.</li>
     </ul>
   </div>
@@ -353,6 +380,7 @@
     <button data-tab="pspell" type="button">Patron spells</button>
     <button data-tab="paths" type="button">Class paths</button>
     <button data-tab="stats" type="button">Stats &amp; talents</button>
+    <button data-tab="packs" type="button">Class packs</button>
   </div>
   <div class="tabpane on" data-group="cl" data-tab="cls">
     <p>A class is a player's calling for magic: Pyromancer, Cryomancer, Stormcaller ... It decides which skill trees they can learn and which spells they can cast. <b>It is not the job.</b> The spell system saves classes itself, so players keep any job they have.</p>
@@ -362,6 +390,8 @@
       <li><b><span class="term" data-t="Multi-class">Multi-class</span>:</b> Settings &gt; CLASSES &gt; <b>Classes per player</b> 2 or more. A player with two classes learns the trees and casts the spells of both (<a href="#how-multiclass">how</a>).</li>
       <li><b>Other classes' trees</b> show with a lock (players can look), or are hidden: Settings &gt; CLASSES &gt; <b>Other classes' trees show (locked)</b>.</li>
       <li>Nothing changes until a tree has classes ticked: a tree with no classes is open to everyone, like before.</li>
+      <li><b>Out of the box</b> players choose ONE class from the five class paths (Gloamfang, Crimsonveil, Cinderhorn, Starbough, Hollowhex). The school classes (Pyromancer ...) stay for <code>setclass</code>. Change it in Settings &gt; CLASSES (<code>AConfig.Classes.PlayerPaths</code>).</li>
+      <li><b>One node for everyone:</b> a node set to <b>ANY CLASS</b> opens to every class while the rest of its tree stays locked (<a href="#how-anyclass">how</a>).</li>
     </ul>
     <figure class="shot" data-shot="arch_classes"></figure>
   </div>
@@ -434,6 +464,19 @@
       <li>Shift + click = 10 points. <b>RESET</b> gives them back (it can cost money).</li>
       <li>A class can add points of its own: <code>/arcana</code> &gt; <b>Classes</b> &gt; the class &gt; <b>Attribute bonuses</b>. The numbers per point are in <b>Settings</b> &gt; <b>Stats (attributes)</b> (<a href="#how-stats">how</a>).</li>
       <li><b>Talents:</b> a skill tree everyone can learn, with 20 passives: crit chance, crit damage, spell resistance, life steal, more health and mana ...</li>
+    </ul>
+  </div>
+  <div class="tabpane" data-group="cl" data-tab="packs">
+    <p>Class packs are add-ons, one per class, each with that class's own spells, looks and animations. They are <b>plain spells</b>: any player may learn them, they are not locked to a class. In the grimoire each pack is a skill tree named after its class, and its spells are filed by kind (Shoot, Blast, Melee, Support, Summon ...).</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>The 20 packs</th></tr>
+      <tr><td>Alchemist &middot; Archer &middot; Assassin &middot; Chronomancer &middot; Demon &middot; Dragonkin &middot; Elf &middot; Fairy &middot; Gods &middot; Kitsune &middot; Knight &middot; Merfolk &middot; Necromancer &middot; Oni &middot; Priest &middot; Samurai &middot; Shaman &middot; Vampire &middot; Werewolf &middot; Witch</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Install:</b> put the pack in <code>[spells]/[from class system]</code> and restart. It starts after <code>rklspellcore</code> (<code>ensure [spells]</code> does that) and does nothing without it.</li>
+      <li><b>Try it:</b> <code>/spelltest</code> has a CLASS SPELLS tab per pack.</li>
+      <li>Rename the tree, move spells or lock it to a class in the Architect, like any tree.</li>
+      <li>The Werewolf pack needs the Wolf spells <code>rklwolftransform</code> and <code>rkltransformfourleg</code> started.</li>
     </ul>
   </div>
 </section>
@@ -685,7 +728,7 @@ end)</code></pre>
   <p class="lead">Every word this guide uses, in plain language.</p>
   <div class="toolbar"><input type="search" id="glossSearch" placeholder="Find a word ..." aria-label="Find a word"></div>
   <dl class="gloss" id="glossList"></dl>
-  <footer>RKL Spell System &middot; guide for rklspellcore 2.14.0 &middot; <a href="https://github.com/rklgaming/spellsystem">github.com/rklgaming/spellsystem</a></footer>
+  <footer>RKL Spell System &middot; guide for rklspellcore 2.35.3 &middot; <a href="https://github.com/rklgaming/spellsystem">github.com/rklgaming/spellsystem</a></footer>
 </section>
 
 </main>
