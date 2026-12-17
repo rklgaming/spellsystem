@@ -1,5 +1,5 @@
 {
- "version": "2.35.3",
+ "version": "2.37.4",
  "schools": [
   {
    "id": "fire",
@@ -80,7 +80,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklbloodball.webp"
+   "icon": "img/spells/rklbloodball.webp",
+   "pack": "rklballspells"
   },
   {
    "res": "rkldarkball",
@@ -105,7 +106,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkldarkball.webp"
+   "icon": "img/spells/rkldarkball.webp",
+   "pack": "rklballspells"
   },
   {
    "res": "rklearthball",
@@ -130,7 +132,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklearthball.webp"
+   "icon": "img/spells/rklearthball.webp",
+   "pack": "rklballspells"
   },
   {
    "res": "rklelectricball",
@@ -155,7 +158,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklelectricball.webp"
+   "icon": "img/spells/rklelectricball.webp",
+   "pack": "rklballspells"
   },
   {
    "res": "rklfireball",
@@ -180,7 +184,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklfireball.webp"
+   "icon": "img/spells/rklfireball.webp",
+   "pack": "rklballspells"
   },
   {
    "res": "rkliceball",
@@ -205,7 +210,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkliceball.webp"
+   "icon": "img/spells/rkliceball.webp",
+   "pack": "rklballspells"
   },
   {
    "res": "rkllightball",
@@ -230,7 +236,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkllightball.webp"
+   "icon": "img/spells/rkllightball.webp",
+   "pack": "rklballspells"
   },
   {
    "res": "rklwaterball",
@@ -255,7 +262,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklwaterball.webp"
+   "icon": "img/spells/rklwaterball.webp",
+   "pack": "rklballspells"
   },
   {
    "res": "rklbloodblast",
@@ -280,7 +288,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklbloodblast.webp"
+   "icon": "img/spells/rklbloodblast.webp",
+   "pack": "rklblastspells"
   },
   {
    "res": "rkldarkblast",
@@ -305,7 +314,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkldarkblast.webp"
+   "icon": "img/spells/rkldarkblast.webp",
+   "pack": "rklblastspells"
   },
   {
    "res": "rklearthblast",
@@ -330,7 +340,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklearthblast.webp"
+   "icon": "img/spells/rklearthblast.webp",
+   "pack": "rklblastspells"
   },
   {
    "res": "rklelectricblast",
@@ -355,7 +366,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklelectricblast.webp"
+   "icon": "img/spells/rklelectricblast.webp",
+   "pack": "rklblastspells"
   },
   {
    "res": "rklfireblast",
@@ -380,7 +392,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklfireblast.webp"
+   "icon": "img/spells/rklfireblast.webp",
+   "pack": "rklblastspells"
   },
   {
    "res": "rkliceblast",
@@ -405,7 +418,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkliceblast.webp"
+   "icon": "img/spells/rkliceblast.webp",
+   "pack": "rklblastspells"
   },
   {
    "res": "rkllightblast",
@@ -430,7 +444,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkllightblast.webp"
+   "icon": "img/spells/rkllightblast.webp",
+   "pack": "rklblastspells"
   },
   {
    "res": "rklwaterblast",
@@ -455,7 +470,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklwaterblast.webp"
+   "icon": "img/spells/rklwaterblast.webp",
+   "pack": "rklblastspells"
   },
   {
    "res": "rklbloodbreath",
@@ -480,7 +496,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklbloodbreath.webp"
+   "icon": "img/spells/rklbloodbreath.webp",
+   "pack": "rklbreathspells"
   },
   {
    "res": "rkldarkbreath",
@@ -505,7 +522,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkldarkbreath.webp"
+   "icon": "img/spells/rkldarkbreath.webp",
+   "pack": "rklbreathspells"
   },
   {
    "res": "rklfirebreath",
@@ -530,7 +548,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklfirebreath.webp"
+   "icon": "img/spells/rklfirebreath.webp",
+   "pack": "rklbreathspells"
   },
   {
    "res": "rklholybreath",
@@ -555,7 +574,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklholybreath.webp"
+   "icon": "img/spells/rklholybreath.webp",
+   "pack": "rklbreathspells"
   },
   {
    "res": "rklicebreath",
@@ -580,7 +600,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklicebreath.webp"
+   "icon": "img/spells/rklicebreath.webp",
+   "pack": "rklbreathspells"
   },
   {
    "res": "rkllightningbreath",
@@ -605,7 +626,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkllightningbreath.webp"
+   "icon": "img/spells/rkllightningbreath.webp",
+   "pack": "rklbreathspells"
   },
   {
    "res": "rklsandbreath",
@@ -630,7 +652,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsandbreath.webp"
+   "icon": "img/spells/rklsandbreath.webp",
+   "pack": "rklbreathspells"
   },
   {
    "res": "rklsirenbreath",
@@ -655,7 +678,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsirenbreath.webp"
+   "icon": "img/spells/rklsirenbreath.webp",
+   "pack": "rklbreathspells"
   },
   {
    "res": "rklstormbreath",
@@ -680,7 +704,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklstormbreath.webp"
+   "icon": "img/spells/rklstormbreath.webp",
+   "pack": "rklbreathspells"
   },
   {
    "res": "rklwaterbreath",
@@ -705,7 +730,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklwaterbreath.webp"
+   "icon": "img/spells/rklwaterbreath.webp",
+   "pack": "rklbreathspells"
   },
   {
    "res": "rklcircleofblood",
@@ -730,7 +756,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklcircleofblood.webp"
+   "icon": "img/spells/rklcircleofblood.webp",
+   "pack": "rklcirclespells"
   },
   {
    "res": "rklcircleofdark",
@@ -755,7 +782,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklcircleofdark.webp"
+   "icon": "img/spells/rklcircleofdark.webp",
+   "pack": "rklcirclespells"
   },
   {
    "res": "rklcircleofearth",
@@ -780,7 +808,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklcircleofearth.webp"
+   "icon": "img/spells/rklcircleofearth.webp",
+   "pack": "rklcirclespells"
   },
   {
    "res": "rklcircleofelectric",
@@ -805,7 +834,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklcircleofelectric.webp"
+   "icon": "img/spells/rklcircleofelectric.webp",
+   "pack": "rklcirclespells"
   },
   {
    "res": "rklcircleoffire",
@@ -830,7 +860,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklcircleoffire.webp"
+   "icon": "img/spells/rklcircleoffire.webp",
+   "pack": "rklcirclespells"
   },
   {
    "res": "rklcircleofice",
@@ -855,7 +886,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklcircleofice.webp"
+   "icon": "img/spells/rklcircleofice.webp",
+   "pack": "rklcirclespells"
   },
   {
    "res": "rklcircleoflight",
@@ -880,7 +912,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklcircleoflight.webp"
+   "icon": "img/spells/rklcircleoflight.webp",
+   "pack": "rklcirclespells"
   },
   {
    "res": "rklcircleofwater",
@@ -905,7 +938,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklcircleofwater.webp"
+   "icon": "img/spells/rklcircleofwater.webp",
+   "pack": "rklcirclespells"
   },
   {
    "res": "rklhammer",
@@ -930,7 +964,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklhammer.webp"
+   "icon": "img/spells/rklhammer.webp",
+   "pack": "rklconjurespells"
   },
   {
    "res": "rklrockthrow",
@@ -955,7 +990,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklrockthrow.webp"
+   "icon": "img/spells/rklrockthrow.webp",
+   "pack": "rklconjurespells"
   },
   {
    "res": "rklshieldthrow",
@@ -980,7 +1016,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklshieldthrow.webp"
+   "icon": "img/spells/rklshieldthrow.webp",
+   "pack": "rklconjurespells"
   },
   {
    "res": "rklsummonsword",
@@ -1005,7 +1042,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsummonsword.webp"
+   "icon": "img/spells/rklsummonsword.webp",
+   "pack": "rklconjurespells"
   },
   {
    "res": "rklvoidslice",
@@ -1030,7 +1068,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklvoidslice.webp"
+   "icon": "img/spells/rklvoidslice.webp",
+   "pack": "rklconjurespells"
   },
   {
    "res": "rklprisonhand",
@@ -1055,7 +1094,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklprisonhand.webp"
+   "icon": "img/spells/rklprisonhand.webp",
+   "pack": "rklcontrolspells"
   },
   {
    "res": "rklprisontree",
@@ -1080,7 +1120,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklprisontree.webp"
+   "icon": "img/spells/rklprisontree.webp",
+   "pack": "rklcontrolspells"
   },
   {
    "res": "rklstonewall",
@@ -1105,7 +1146,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklstonewall.webp"
+   "icon": "img/spells/rklstonewall.webp",
+   "pack": "rklcontrolspells"
   },
   {
    "res": "rklblazefall",
@@ -1130,7 +1172,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklblazefall.webp"
+   "icon": "img/spells/rklblazefall.webp",
+   "pack": "rklgamespiredspells"
   },
   {
    "res": "rklfiretornado",
@@ -1155,7 +1198,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklfiretornado.webp"
+   "icon": "img/spells/rklfiretornado.webp",
+   "pack": "rklgamespiredspells"
   },
   {
    "res": "rklflamecast",
@@ -1180,7 +1224,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklflamecast.webp"
+   "icon": "img/spells/rklflamecast.webp",
+   "pack": "rklgamespiredspells"
   },
   {
    "res": "rkllightning",
@@ -1205,7 +1250,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkllightning.webp"
+   "icon": "img/spells/rkllightning.webp",
+   "pack": "rklgamespiredspells"
   },
   {
    "res": "rkloblivionray",
@@ -1230,7 +1276,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkloblivionray.webp"
+   "icon": "img/spells/rkloblivionray.webp",
+   "pack": "rklgamespiredspells"
   },
   {
    "res": "rklfly",
@@ -1255,7 +1302,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklfly.webp"
+   "icon": "img/spells/rklfly.webp",
+   "pack": "rklmobilityspells"
   },
   {
    "res": "rklportal",
@@ -1280,7 +1328,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklportal.webp"
+   "icon": "img/spells/rklportal.webp",
+   "pack": "rklmobilityspells"
   },
   {
    "res": "rklsuperjump",
@@ -1305,7 +1354,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsuperjump.webp"
+   "icon": "img/spells/rklsuperjump.webp",
+   "pack": "rklmobilityspells"
   },
   {
    "res": "rklsuperspeed",
@@ -1330,7 +1380,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsuperspeed.webp"
+   "icon": "img/spells/rklsuperspeed.webp",
+   "pack": "rklmobilityspells"
   },
   {
    "res": "rklteleport",
@@ -1355,7 +1406,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklteleport.webp"
+   "icon": "img/spells/rklteleport.webp",
+   "pack": "rklmobilityspells"
   },
   {
    "res": "rklarcanebolt",
@@ -1380,7 +1432,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklarcanebolt.webp"
+   "icon": "img/spells/rklarcanebolt.webp",
+   "pack": "rklshootspells"
   },
   {
    "res": "rklshootblood",
@@ -1405,7 +1458,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklshootblood.webp"
+   "icon": "img/spells/rklshootblood.webp",
+   "pack": "rklshootspells"
   },
   {
    "res": "rklshootdark",
@@ -1430,7 +1484,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklshootdark.webp"
+   "icon": "img/spells/rklshootdark.webp",
+   "pack": "rklshootspells"
   },
   {
    "res": "rklshootelectric",
@@ -1455,7 +1510,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklshootelectric.webp"
+   "icon": "img/spells/rklshootelectric.webp",
+   "pack": "rklshootspells"
   },
   {
    "res": "rklshootfire",
@@ -1480,7 +1536,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklshootfire.webp"
+   "icon": "img/spells/rklshootfire.webp",
+   "pack": "rklshootspells"
   },
   {
    "res": "rklshootice",
@@ -1505,7 +1562,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklshootice.webp"
+   "icon": "img/spells/rklshootice.webp",
+   "pack": "rklshootspells"
   },
   {
    "res": "rklshootlight",
@@ -1530,7 +1588,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklshootlight.webp"
+   "icon": "img/spells/rklshootlight.webp",
+   "pack": "rklshootspells"
   },
   {
    "res": "rklshootrock",
@@ -1555,7 +1614,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklshootrock.webp"
+   "icon": "img/spells/rklshootrock.webp",
+   "pack": "rklshootspells"
   },
   {
    "res": "rklshootwater",
@@ -1580,7 +1640,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklshootwater.webp"
+   "icon": "img/spells/rklshootwater.webp",
+   "pack": "rklshootspells"
   },
   {
    "res": "rklbloodsnake",
@@ -1605,7 +1666,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklbloodsnake.webp"
+   "icon": "img/spells/rklbloodsnake.webp",
+   "pack": "rklsnakesspells"
   },
   {
    "res": "rkldarksnake",
@@ -1630,7 +1692,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkldarksnake.webp"
+   "icon": "img/spells/rkldarksnake.webp",
+   "pack": "rklsnakesspells"
   },
   {
    "res": "rklelectricsnake",
@@ -1655,7 +1718,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklelectricsnake.webp"
+   "icon": "img/spells/rklelectricsnake.webp",
+   "pack": "rklsnakesspells"
   },
   {
    "res": "rklfiresnake",
@@ -1680,7 +1744,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklfiresnake.webp"
+   "icon": "img/spells/rklfiresnake.webp",
+   "pack": "rklsnakesspells"
   },
   {
    "res": "rklicesnake",
@@ -1705,7 +1770,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklicesnake.webp"
+   "icon": "img/spells/rklicesnake.webp",
+   "pack": "rklsnakesspells"
   },
   {
    "res": "rkllightsnake",
@@ -1730,7 +1796,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkllightsnake.webp"
+   "icon": "img/spells/rkllightsnake.webp",
+   "pack": "rklsnakesspells"
   },
   {
    "res": "rklrocksnake",
@@ -1755,7 +1822,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklrocksnake.webp"
+   "icon": "img/spells/rklrocksnake.webp",
+   "pack": "rklsnakesspells"
   },
   {
    "res": "rklwatersnake",
@@ -1780,7 +1848,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklwatersnake.webp"
+   "icon": "img/spells/rklwatersnake.webp",
+   "pack": "rklsnakesspells"
   },
   {
    "res": "rklinvisibility",
@@ -1805,7 +1874,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklinvisibility.webp"
+   "icon": "img/spells/rklinvisibility.webp",
+   "pack": "rklstealthspells"
   },
   {
    "res": "rklsmokescreen",
@@ -1830,7 +1900,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsmokescreen.webp"
+   "icon": "img/spells/rklsmokescreen.webp",
+   "pack": "rklstealthspells"
   },
   {
    "res": "rklsmoketransform",
@@ -1855,7 +1926,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsmoketransform.webp"
+   "icon": "img/spells/rklsmoketransform.webp",
+   "pack": "rklstealthspells"
   },
   {
    "res": "rklsummonblood",
@@ -1880,7 +1952,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsummonblood.webp"
+   "icon": "img/spells/rklsummonblood.webp",
+   "pack": "rklsummonelementspells"
   },
   {
    "res": "rklsummondark",
@@ -1905,7 +1978,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsummondark.webp"
+   "icon": "img/spells/rklsummondark.webp",
+   "pack": "rklsummonelementspells"
   },
   {
    "res": "rklsummonearth",
@@ -1930,7 +2004,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsummonearth.webp"
+   "icon": "img/spells/rklsummonearth.webp",
+   "pack": "rklsummonelementspells"
   },
   {
    "res": "rklsummonelectric",
@@ -1955,7 +2030,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsummonelectric.webp"
+   "icon": "img/spells/rklsummonelectric.webp",
+   "pack": "rklsummonelementspells"
   },
   {
    "res": "rklsummonfire",
@@ -1980,7 +2056,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsummonfire.webp"
+   "icon": "img/spells/rklsummonfire.webp",
+   "pack": "rklsummonelementspells"
   },
   {
    "res": "rklsummonice",
@@ -2005,7 +2082,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsummonice.webp"
+   "icon": "img/spells/rklsummonice.webp",
+   "pack": "rklsummonelementspells"
   },
   {
    "res": "rklsummonlight",
@@ -2030,7 +2108,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsummonlight.webp"
+   "icon": "img/spells/rklsummonlight.webp",
+   "pack": "rklsummonelementspells"
   },
   {
    "res": "rklsummonwater",
@@ -2055,7 +2134,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsummonwater.webp"
+   "icon": "img/spells/rklsummonwater.webp",
+   "pack": "rklsummonelementspells"
   },
   {
    "res": "rklheal",
@@ -2080,7 +2160,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklheal.webp"
+   "icon": "img/spells/rklheal.webp",
+   "pack": "rklsupportspells"
   },
   {
    "res": "rklbloodpull",
@@ -2105,7 +2186,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklbloodpull.webp"
+   "icon": "img/spells/rklbloodpull.webp",
+   "pack": "rklvampspells"
   },
   {
    "res": "rklbloodrush",
@@ -2130,7 +2212,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklbloodrush.webp"
+   "icon": "img/spells/rklbloodrush.webp",
+   "pack": "rklvampspells"
   },
   {
    "res": "rklcrimsoneruption",
@@ -2155,7 +2238,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklcrimsoneruption.webp"
+   "icon": "img/spells/rklcrimsoneruption.webp",
+   "pack": "rklvampspells"
   },
   {
    "res": "rklsuckblood",
@@ -2180,7 +2264,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsuckblood.webp"
+   "icon": "img/spells/rklsuckblood.webp",
+   "pack": "rklvampspells"
   },
   {
    "res": "rklsummonbats",
@@ -2205,7 +2290,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsummonbats.webp"
+   "icon": "img/spells/rklsummonbats.webp",
+   "pack": "rklvampspells"
   },
   {
    "res": "rklswordcircle",
@@ -2230,7 +2316,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklswordcircle.webp"
+   "icon": "img/spells/rklswordcircle.webp",
+   "pack": "rklvampspells"
   },
   {
    "res": "rklsworddance",
@@ -2255,7 +2342,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklsworddance.webp"
+   "icon": "img/spells/rklsworddance.webp",
+   "pack": "rklvampspells"
   },
   {
    "res": "rkljumpattack",
@@ -2280,7 +2368,8 @@
    "wait": 2.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkljumpattack.webp"
+   "icon": "img/spells/rkljumpattack.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rklrushattack",
@@ -2305,7 +2394,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklrushattack.webp"
+   "icon": "img/spells/rklrushattack.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rklscratch",
@@ -2330,7 +2420,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklscratch.webp"
+   "icon": "img/spells/rklscratch.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rklteleportstrike",
@@ -2355,7 +2446,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklteleportstrike.webp"
+   "icon": "img/spells/rklteleportstrike.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rkltransformfourleg",
@@ -2380,7 +2472,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rkltransformfourleg.webp"
+   "icon": "img/spells/rkltransformfourleg.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rklwolfdashstrike",
@@ -2405,7 +2498,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklwolfdashstrike.webp"
+   "icon": "img/spells/rklwolfdashstrike.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rklwolfhowl",
@@ -2430,7 +2524,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklwolfhowl.webp"
+   "icon": "img/spells/rklwolfhowl.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rklwolfjumpspin",
@@ -2455,7 +2550,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklwolfjumpspin.webp"
+   "icon": "img/spells/rklwolfjumpspin.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rklwolfslash",
@@ -2480,7 +2576,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklwolfslash.webp"
+   "icon": "img/spells/rklwolfslash.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rklwolfspecial",
@@ -2505,7 +2602,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklwolfspecial.webp"
+   "icon": "img/spells/rklwolfspecial.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rklwolfstomp",
@@ -2530,7 +2628,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklwolfstomp.webp"
+   "icon": "img/spells/rklwolfstomp.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rklwolfsummon",
@@ -2554,10 +2653,9 @@
    "cooldown": 1.0,
    "wait": 3.0,
    "ranks": 5,
-   "requires": [
-    "rkltransformfourleg"
-   ],
-   "icon": "img/spells/rklwolfsummon.webp"
+   "requires": [],
+   "icon": "img/spells/rklwolfsummon.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rklwolftransform",
@@ -2582,7 +2680,8 @@
    "wait": 3.0,
    "ranks": 5,
    "requires": [],
-   "icon": "img/spells/rklwolftransform.webp"
+   "icon": "img/spells/rklwolftransform.webp",
+   "pack": "rklwolfspells"
   },
   {
    "res": "rkldash",
@@ -2607,7 +2706,8 @@
    "mana": 10,
    "cooldown": 5.0,
    "wait": 3.0,
-   "ranks": 5
+   "ranks": 5,
+   "pack": "rklmobilityspells"
   },
   {
    "res": "rklflashtarget",
@@ -2632,7 +2732,8 @@
    "mana": 15,
    "cooldown": 12.0,
    "wait": 3.0,
-   "ranks": 5
+   "ranks": 5,
+   "pack": "rklsupportspells"
   },
   {
    "res": "rklhealaoe",
@@ -2657,7 +2758,8 @@
    "mana": 25,
    "cooldown": 20.0,
    "wait": 3.0,
-   "ranks": 5
+   "ranks": 5,
+   "pack": "rklsupportspells"
   },
   {
    "res": "rklhealtime",
@@ -2682,7 +2784,8 @@
    "mana": 15,
    "cooldown": 10.0,
    "wait": 3.0,
-   "ranks": 5
+   "ranks": 5,
+   "pack": "rklsupportspells"
   },
   {
    "res": "rklprotego",
@@ -2707,7 +2810,8 @@
    "mana": 20,
    "cooldown": 15.0,
    "wait": 3.0,
-   "ranks": 5
+   "ranks": 5,
+   "pack": "rklsupportspells"
   },
   {
    "res": "rklresurrect",
@@ -2732,7 +2836,8 @@
    "mana": 40,
    "cooldown": 60.0,
    "wait": 3.0,
-   "ranks": 5
+   "ranks": 5,
+   "pack": "rklsupportspells"
   },
   {
    "res": "rklslowtarget",
@@ -2757,7 +2862,8 @@
    "mana": 15,
    "cooldown": 10.0,
    "wait": 3.0,
-   "ranks": 5
+   "ranks": 5,
+   "pack": "rklsupportspells"
   }
  ]
 }

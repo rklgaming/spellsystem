@@ -59,6 +59,83 @@
   ];
 
   // [key, default, description, group]
+  // ------------------------------------------------------------------ class spells (the 20 class packs, assets/classspells.json)
+  let CLASSES = [];
+  let CSPELLS = [];
+  const cfilt = { q: '', cls: 'all', cat: 'all' };
+  function initClassSpells(data) {
+    CLASSES = data.classes || [];
+    CSPELLS = CLASSES.flatMap((k) => k.spells.map((s) => Object.assign({ cls: k }, s)));
+    const chips = $('#classChips'); if (!chips) return;
+    chips.innerHTML = '<button class="chip on" data-c="all">All</button>' + CLASSES.map((k) => '<button class="chip" data-c="' + esc(k.pack) + '">' +
+      esc(k.label) + ' <span class="count">' + k.spells.length + '</span></button>').join('');
+    chips.addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      cfilt.cls = b.dataset.c;
+      $$('.chip', chips).forEach((c) => c.classList.toggle('on', c === b));
+      drawClassSpells();
+    });
+    const cats = Array.from(new Set(CSPELLS.map((s) => s.category))).sort();
+    $('#clsCat').innerHTML = '<option value="all">Every kind</option>' + cats.map((c) => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join('');
+    $('#clsCat').addEventListener('change', (e) => { cfilt.cat = e.target.value; drawClassSpells(); });
+    $('#clsSearch').addEventListener('input', (e) => { cfilt.q = e.target.value.trim().toLowerCase(); drawClassSpells(); });
+    $('#clsGrid').addEventListener('click', (e) => { const b = e.target.closest('.spell'); if (b) openClassSpell(b.dataset.key); });
+    const n = $('#tabClsN'); if (n) n.textContent = CSPELLS.length;
+    drawClassSpells();
+  }
+  function cmatch(s) {
+    if (cfilt.cls !== 'all' && s.cls.pack !== cfilt.cls) return false;
+    if (cfilt.cat !== 'all' && s.category !== cfilt.cat) return false;
+    if (cfilt.q) {
+      const hay = [s.label, s.id, s.description, s.element, s.category, s.type, s.cls.label, s.cls.pack].join(' ').toLowerCase();
+      return cfilt.q.split(/\s+/).every((w) => hay.includes(w));
+    }
+    return true;
+  }
+  function drawClassSpells() {
+    const list = CSPELLS.filter(cmatch);
+    $('#clsCount').textContent = list.length + ' of ' + CSPELLS.length + ' class spells';
+    $('#clsGrid').innerHTML = list.map((s) => {
+      const el = ELEMENTS[s.element] || [s.element, '#999'];
+      return '<button class="spell" style="--el:' + el[1] + '" data-key="' + esc(s.cls.pack + ':' + s.id) + '">' +
+        (s.icon ? '<img class="sico" src="' + esc(s.icon) + '" alt="" width="48" height="48" loading="lazy">' : '<span class="sico"></span>') +
+        '<span class="sbody"><b>' + esc(s.label) + '</b><span class="meta">' + esc(s.cls.label) + ' class</span>' +
+        '<span class="tags"><span class="tag el">' + esc(el[0]) + '</span><span class="tag">' + esc(s.category) + '</span></span></span></button>';
+    }).join('') || '<p class="count">No class spell matches. Clear the search or pick "All".</p>';
+    const k = CLASSES.find((x) => x.pack === cfilt.cls);
+    $('#clsPassives').innerHTML = k ? '<h4>' + esc(k.label) + ': passives and keystone</h4><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Kind</th><th>Ranks</th><th>What it gives</th></tr></thead><tbody>' +
+      k.passives.map((p) => '<tr><td><b>' + esc(p.label) + '</b></td><td>' + (p.kind === 'keystone' ? 'Keystone' : 'Passive') + '</td><td>' + esc(p.ranks) +
+        '</td><td>' + esc(p.description) + '</td></tr>').join('') + '</tbody></table></div>' : '';
+  }
+  function openClassSpell(key) {
+    const s = CSPELLS.find((x) => x.cls.pack + ':' + x.id === key); if (!s) return;
+    const el = ELEMENTS[s.element] || [s.element, '#999'];
+    const d = $('#spellDlg');
+    $('#dlgTitle').innerHTML = (s.icon ? '<img class="dico" src="' + esc(s.icon) + '" alt="" width="56" height="56" style="--el:' + el[1] + '">' :
+      '<span style="color:' + el[1] + '">&#9670;</span> ') + esc(s.label);
+    $('#dlgSub').textContent = s.cls.label + ' class · pack ' + s.cls.pack + ' · ' + el[0] + ' · ' + s.category;
+    $('#dlgBody').innerHTML =
+      '<p>' + esc(s.description) + '</p>' +
+      '<div class="kv">' +
+      '<div><small>Damage</small>' + num(s.damage) + '</div>' +
+      '<div><small>Radius</small>' + num(s.radius, ' m') + '</div>' +
+      '<div><small>Range</small>' + num(s.range, ' m') + '</div>' +
+      '<div><small>Mana</small>' + num(s.mana) + '</div>' +
+      '<div><small>Cooldown</small>' + num(s.cooldown, ' s') + '</div>' +
+      '<div><small>Ranks</small>' + num(s.ranks) + '</div>' +
+      '</div>' +
+      '<p class="count">Mana, cooldown and ranks are the grimoire defaults; change them in the Architect.</p>' +
+      '<h4>How players get it</h4><ul>' +
+      '<li>In the grimoire: the <b>' + esc(s.cls.label) + '</b> skill tree, with skill points. Any player may learn it unless you lock that tree to a class.</li>' +
+      '<li>At an altar: <b>Teaches</b> &gt; <b>Class spells</b> &gt; ' + esc(s.cls.label) + '. Add <b>altar</b> to its node\'s <b>Learned by</b> first.</li>' +
+      '<li>From an admin: <code>arcana_give me ' + esc(s.id) + '</code></li></ul>' +
+      '<h4>server.cfg</h4><pre><code>ensure rklspellcore\nensure ' + esc(s.cls.pack) + '   # or ensure [spells]</code></pre>' +
+      '<p class="count">Spell id <code>' + esc(s.id) + '</code> &middot; pack <code>' + esc(s.cls.pack) + '</code> &middot; try it in <code>/spelltest</code> &gt; CLASS SPELLS</p>';
+    copyAll(d);
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+  }
+  function showClassTab() { const b = $('#tabCls'); if (b && !b.classList.contains('on')) b.click(); }
+
   const CONFIG = [
     // engine: rklspellcore/config.lua
     ['Config.Debug', 'false', 'Console prints for casts, hits and refusals.', 'Engine: general'],
@@ -102,9 +179,19 @@
     ['Config.Bridges.Protego', "'rklprotego'", 'A shield resource that can block hits (used only while it is started; false = never).', 'Engine: bridges'],
     ['Config.Bridges.StatusEffect', 'false', "A status resource to send statuses to instead of the built-in ones.", 'Engine: bridges'],
     ['Config.Bridges.SpawnMonster', "'rklspawnmonster'", 'Monster kills and loot are reported to this resource (only while it is started).', 'Engine: bridges'],
-    ['Config.TestCommand', "'spelltest'", 'Admin test command: /spelltest opens the test menu, /spelltest <resource> casts at once, /spelltest list prints every spell.', 'Engine: test menu'],
+    ['Config.TestCommand', "'spelltest'", 'Admin test command: /spelltest opens the test menu, /spelltest <pack>:<spell> casts at once (e.g. rklblastspells:fire_blast), /spelltest list prints every spell. Only while Architect > Settings > SPELL TEST is on (off on a new server).', 'Engine: test menu'],
     ['Config.TestMenu.Order', "{ 'Blast', 'Ball', ... }", 'Tab order in the test menu.', 'Engine: test menu'],
     ['Config.TestMenu.AutoNext', 'false', 'After a cast the selection moves to the next spell.', 'Engine: test menu'],
+    ['Config.Clash.Enabled', 'true', 'Spell clash: a ball, shot, snake, thrown weapon or beam fired back at a caster locks with that caster\'s spell and the two hammer a bar. false = no clashes.', 'Engine: spell clash'],
+    ['Config.Clash.Keys', '{ 24, 38 }', 'What a clasher hammers (24 = left mouse, 38 = E). KeyLabel is the text on the bar.', 'Engine: spell clash'],
+    ['Config.Clash.Ms', '7000', 'Milliseconds a clash lasts at most; then the one ahead wins (dead even = both spells burst, nobody is hurt).', 'Engine: spell clash'],
+    ['Config.Clash.Window', '1200', 'The second caster must fire within this many milliseconds of the first.', 'Engine: spell clash'],
+    ['Config.Clash.MinDistance / MaxDistance', '5.0 / 45.0', 'Metres between the two casters for a clash.', 'Engine: spell clash'],
+    ['Config.Clash.MaxPresses', '12', 'Presses a second that count (more are dropped, so a macro gains nothing).', 'Engine: spell clash'],
+    ['Config.Clash.PowerShare', '0.35', 'How much the stronger spell\'s damage weighs on each press (0 = presses only).', 'Engine: spell clash'],
+    ['Config.Clash.WinDamage', '1.5', 'The loser takes this many times the winner\'s spell damage (never past Config.Damage.MaxPerHit), and is thrown back (Knockback, Ragdoll).', 'Engine: spell clash'],
+    ['Config.Clash.Cooldown', '8000', 'Milliseconds before the same caster can clash again.', 'Engine: spell clash'],
+    ['Config.Clash.Npc', '{ Enabled = true, Chance = 0.5, ... }', 'NPC fighters (mock battles) clash too: how often a pair clashes and how fast they press.', 'Engine: spell clash'],
     // grimoire: rklspellcore/arcana/config.lua
     ['AConfig.Framework', "'auto'", "'auto', 'esx', 'qb', 'qbx' or 'standalone'.", 'Grimoire: general'],
     ['AConfig.Locale', "'en'", "Language of the grimoire: 'en' or 'tl'.", 'Grimoire: general'],
@@ -148,17 +235,21 @@
     ['AConfig.Editor.Command', "'arcana'", 'Opens the Architect editor (needs an editor role).', 'Grimoire: Architect'],
     ['AConfig.Editor.Roles', '{ admin, designer, builder, teacher, viewer }', 'Ace per editor role; the first one a player has wins.', 'Grimoire: Architect'],
     ['AConfig.JobLocks', 'false', 'false = spells never check the job (classes decide instead). true = the old job lists in the Architect apply.', 'Grimoire: classes'],
-    ['AConfig.Classes.AutoSetup', 'true', 'When no tree has a class yet: one class per school is made and players keep the spells they know.', 'Grimoire: classes'],
-    ['AConfig.Classes.Paths', 'true', 'Add the five class paths (werewolf, vampire, demon, elf, witch) once at start.', 'Grimoire: classes'],
-    ['AConfig.Classes.PlayerPaths', 'true', 'Once at start: players pick ONE class, from the five class paths only. false = leave the class settings as they are.', 'Grimoire: classes'],
+    ['AConfig.Classes.AutoSetup', 'false', 'true = when no tree has a class yet, one class per school is made and players keep the spells they know. false (since 2.37) = a new server makes no class: classes are an option.', 'Grimoire: classes'],
+    ['AConfig.Classes.Paths', 'false', 'true = add the five class paths (werewolf, vampire, demon, elf, witch) once at start. false = add them yourself (arcana_classes paths).', 'Grimoire: classes'],
+    ['AConfig.Classes.PlayerPaths', 'false', 'true = once at start, players pick ONE class from the five class paths only. false = leave the class settings as they are.', 'Grimoire: classes'],
     ['AConfig.Categories.Folders', "{ ['[ball]'] = 'Ball', ... }", 'The category a NEW spell gets from the [folder] it sits in (a spell or tree can also set its own in the Architect).', 'Grimoire: classes'],
     ['AConfig.Classes.Commands', "{ Set = 'setclass', Add = 'addclass', Remove = 'removeclass', Check = 'checkclass', TreeAccess = 'treeaccess', SpellAccess = 'spellaccess' }", 'Names of the class, patron-tree and patron-spell commands (false = that command is off). Classes themselves are set in game: Architect > Classes, a tree\'s panel, Settings > Classes.', 'Grimoire: classes'],
     ['AConfig.Save.DebounceMs', '5000', 'Player saves are batched: a change is written at most this long after it happened (always on disconnect).', 'Grimoire: storage'],
     ['AConfig.Rpc', '{ PerSecond = 6, Burst = 12 }', 'Rate limit for player requests (learn, respec, ...).', 'Grimoire: storage'],
     ['AConfig.Catalog.CacheOnClient', 'true', 'The catalog is cached on each client by version, so a rejoin downloads nothing when nothing changed.', 'Grimoire: storage'],
+    ['AConfig.Catalog.HideMissing', 'true', 'A spell whose pack is not on the server at all is hidden: trees, Codex, spellbook, shops, altars. Tree lines step over it; nothing is deleted. A pack that is there but not started still shows, greyed. false = show every spell.', 'Grimoire: storage'],
+    ['AConfig.Catalog.SelfInstall', 'true', 'A spell pack hands the grimoire its spells when it starts (only what is not there yet, only once, no tree spot). false = an admin adds new spells in the Architect.', 'Grimoire: storage'],
     ['AConfig.Seed.UpgradeUntouched', 'true', 'A newer seed file replaces a catalog nobody edited in game (a backup is written first).', 'Grimoire: storage'],
-    ['AConfig.Legacy.ImportOnFirstStart', 'true', 'Copy old rklgrimoire tables (player_spells / player_grimoire) on the first start. Old tables are only read.', 'Grimoire: storage'],
+    ['AConfig.Legacy.ImportOnFirstStart', 'false', 'true = copy old rklgrimoire tables (player_spells / player_grimoire) on the first start. Old tables are only read. Only for servers that ran rklgrimoire before.', 'Grimoire: storage'],
     ['AConfig.Backups.Keep', '50', 'Catalog snapshots kept in arcana/data/backups.', 'Grimoire: storage'],
+    ['AConfig.Monsters.Enabled', 'true', 'With rklspawnmonster running: every player who fought a killed monster gets grimoire XP and mana by its tier. Does nothing without rklspawnmonster.', 'Grimoire: monsters'],
+    ['AConfig.Monsters.Xp', '{ minion = 10, ... worldboss = 600 }', 'XP per monster tier (XpMult scales them all). AConfig.Monsters.Mana is the same for mana.', 'Grimoire: monsters'],
     ['AConfig.UI.Theme', "'ironthorn'", "Default look: 'ironthorn' (forged iron and bronze, the tree on a magic circle), 'fantasy' (walnut and gold), 'book' (leather and parchment), 'medieval' (iron, banners, vellum) or 'crystal' (floating glass panels).", 'Grimoire: look'],
     ['AConfig.UI.PlayerTheme', 'true', 'Players may pick another theme and arrange the layout (saved per PC).', 'Grimoire: look'],
     ['AConfig.UI.Themes', 'nil', "nil offers every theme, or a list like { 'fantasy', 'book' }.", 'Grimoire: look'],
@@ -174,8 +265,8 @@
     ['/heals [id|me]', 'Console / arcana.admin', 'Full health and mana, and full hunger and thirst with esx_status. A downed player is not revived.'],
     ['/arcana_area', 'arcana.admin', 'Where you stand: position, dimension, zone, spells on or off. Draws the zones for 30 seconds and prints a ready zone line in F8.'],
     ['/mockbattle [1-8] | stop', 'arcana.admin / rklmockbattle.use', 'NPC teams fight each other with real spells, near you. Only while Architect > Settings > MOCK BATTLE is on (off by default).'],
-    ['/spelltest', 'Admins (command.spelltest)', 'Open the test menu: one tab per category, arrows to pick, ENTER to cast.'],
-    ['/spelltest <resource>', 'Admins (command.spelltest)', 'Cast that spell at once, e.g. /spelltest rklfireball.'],
+    ['/spelltest', 'Admins (command.spelltest)', 'Open the test menu: one tab per category, arrows to pick, ENTER to cast. Only while Architect > Settings > SPELL TEST is on (off on a new server).'],
+    ['/spelltest <pack>:<spell>', 'Admins (command.spelltest)', 'Cast that spell at once, e.g. /spelltest rklblastspells:fire_blast (click a spell in the Spells list to see its line).'],
     ['/spelltest list', 'Admins (command.spelltest)', 'Print every spell in chat.'],
     ['arcana_status', 'Console / arcana.admin', 'Catalog and players summary.'],
     ['arcana_player <id|me>', 'Console / arcana.admin', "One player's level, points and spells."],
@@ -201,12 +292,13 @@
     ['arcana_tome <id|me> <spell>', 'Console / arcana.admin', 'Give a spell tome item (ox_inventory).'],
     ['arcana_export', 'Console / arcana.admin', 'Write the catalog to arcana/data/backups.'],
     ['arcana_import legacy', 'Console / arcana.admin', 'Copy the old rklgrimoire tables again (existing rows are never overwritten).'],
+    ['arcana_cleanslate confirm', 'Console / arcana.admin', 'Empty the school trees to build your own: every spell node leaves them (the spells stay in the catalog and stay learned), the class path trees, every class and class lock go, and altars that taught a removed node switch off. Passives, Talents and class-pack trees stay. A catalog backup and the characters\' classes are saved first. Points come back with arcana_respec.'],
     ['arcana_reseed confirm', 'Console / arcana.admin', 'Replace the catalog with the seed file (a backup is written first; player progress stays). In-game catalog edits are replaced.'],
   ];
 
   // [name, side, signature, description]
   const EXPORTS = [
-    ['Cast', 'client', "exports.rklspellcore:Cast(resource, damage?, aoe?, radius?, range?, rank?)", 'Cast an RKL spell by its resource name (the numbers are optional; the spell config fills the gaps).'],
+    ['Cast', 'client', "exports.rklspellcore:Cast(resource, damage?, aoe?, radius?, range?, rank?)", 'Cast an RKL spell by its name: a pack spell is pack:spell, e.g. \'rklblastspells:fire_blast\' (the numbers are optional; the spell config fills the gaps).'],
     ['CancelCast', 'client', 'exports.rklspellcore:CancelCast()', 'Break the current cast (nothing is paid).'],
     ['IsCasting', 'client', 'exports.rklspellcore:IsCasting()', 'true while the player is casting.'],
     ['IsAiming', 'client', 'exports.rklspellcore:IsAiming()', 'true while the aim marker is open.'],
@@ -249,6 +341,10 @@
     ['ConsumeCast / RefundCast', 'server', "exports.rklspellcore:ConsumeCast(src, spellId)", 'Cast tickets, for outside casting gates.'],
     ['SetHudNeeds', 'client', 'exports.rklspellcore:SetHudNeeds(hunger, thirst)', 'Show hunger and thirst (0 to 100 each) on the HUD from your own needs script. esx_status and qb-core need nothing.'],
     ['SetArcanaArea', 'server', 'exports.rklspellcore:SetArcanaArea(src, true)', 'Spells on (true) or off (false) for one player, e.g. from your PvP zone or arena. nil = the zones decide again.'],
+    ['GetClassList', 'server', 'exports.rklspellcore:GetClassList()', 'Every grimoire class: { [id] = { id, label, color, icon, enabled, pick } }.'],
+    ['GetPlayerClass', 'server', 'exports.rklspellcore:GetPlayerClass(src)', "The player's first class id, and the list of all of them."],
+    ['SetPlayerClass', 'server', "exports.rklspellcore:SetPlayerClass(src, 'vampire', quiet?)", 'Give the player ONE class (replaces the others); false = no class. quiet = no message to the player.'],
+    ['InstallSpell', 'server', 'exports.rklspellcore:InstallSpell(entry)', 'For spell packs: hand the grimoire a spell when the pack starts (the RKL packs do it themselves).'],
     ['IsArcanaAllowed', 'both', 'exports.rklspellcore:IsArcanaAllowed(src?)', 'Whether the player may use spells where they stand now.'],
   ];
 
@@ -269,6 +365,12 @@
   ];
 
   const FAQ = [
+    ['A spell (or a whole group) is missing from the grimoire', 'Its pack is not on the server: spells whose pack folder is not in resources are hidden from the trees, the Codex, shops and altars (nothing is deleted). Put the pack folder in <code>[spells]</code> and restart. To show every spell anyway: <code>AConfig.Catalog.HideMissing = false</code> in <code>rklspellcore/arcana/config.lua</code>. A pack that is there but not started still shows its spells, greyed.'],
+    ['/spelltest says "Spell test is OFF"', 'Turn it on: <code>/arcana</code> &gt; <b>Settings</b> &gt; <b>SPELL TEST (ADMINS)</b> &gt; <b>Spell test on</b>, then <b>SAVE · LIVE</b>. It is off on a new server, so nobody gets free test casts by accident. Turning it off again closes every open test menu.'],
+    ['I had the single spell folders (rklfireball ...): what now?', 'Delete the single spell folders of every pack you put in (each pack\'s <code>readme.md</code> lists them): a spell must not run twice. Players keep what they learned: each pack takes over its spells in the grimoire on its first start.'],
+    ['Two spells froze in the air and a bar showed up', 'That is a <a href="#clash">spell clash</a>: hammer left mouse or <kbd>E</kbd> to win it. To turn clashes off: <code>Config.Clash.Enabled = false</code> in <code>rklspellcore/config.lua</code>.'],
+    ['After the clean slate players have no class', 'The clean slate removes every class and class lock (classes are an option since 2.37). Each character\'s classes were saved first, in <code>arcana/data/backups/classes_..._before_cleanslate.json</code>. To use classes again: Settings &gt; CLASSES &gt; <b>Class system on</b>, make the classes, then <code>setclass</code>.'],
+    ['An altar says it taught something that is not in a tree any more', 'Its spell left the trees (for example after a clean slate), so the altar was switched off. <code>/arcana</code> &gt; <b>Altars</b> &gt; the altar &gt; <b>Teaches</b> &gt; CHANGE: pick a new one (a spell can be taught without a tree), switch the altar on and SAVE.'],
     ['Spells stopped working in some places', 'Spell areas are on: <code>AConfig.Area.Enabled = true</code> in <code>rklspellcore/arcana/config.lua</code>. Stand there and type <code>/arcana_area</code>: it shows the zone, the dimension and whether spells are on. <code>Enabled = false</code> lets spells work everywhere again.'],
     ['Hunger and thirst do not show on the HUD', 'They show once a needs script sends them: esx_status and qb-core work by themselves, other scripts call <code>exports.rklspellcore:SetHudNeeds(hunger, thirst)</code>. Check <code>AConfig.Hud.Needs</code> is <code>\'auto\'</code> and that the player did not hide them in EDIT HUD.'],
     ['After an update the HUD sits in an odd place', 'Each player\'s layout is saved on their PC. Grimoire (J) &gt; quill &gt; <b>EDIT HUD</b>, then pick the look again or press <b>Reset</b>: the look\'s own layout comes back.'],
@@ -283,7 +385,7 @@
     ['Where do I type commands like arcana_give?', 'In the <b>server console</b>: in txAdmin open <b>Live Console</b> and type the command there (no slash). In game you can type them in chat with a slash only if you have the admin permission.'],
     ['I changed config.lua but nothing changed', 'Save the file, then restart the server (or the resource). Check you edited the file on the SERVER, not a copy on your desktop. A typo (a missing comma or quote) stops the file from loading: the server console shows the line.'],
     ['Players cannot see the hotbar', 'The hotbar only shows once a player knows a spell (or only while right mouse is held if <code>AConfig.Hud.Show = \'stance\'</code>). Give a spell with <code>arcana_give</code> and check again.'],
-    ['A spell does nothing when I cast it', 'Check that the spell resource is started (<code>ensure rklfireball</code>) and that <code>rklspellcore</code> starts BEFORE <code>[spells]</code>. The console says when a spell runs on an older engine than it needs. F8 shows client errors.'],
+    ['A spell does nothing when I cast it', 'Check that the spell\'s pack is started (e.g. <code>ensure rklballspells</code>, or <code>ensure [spells]</code>) and that <code>rklspellcore</code> starts BEFORE <code>[spells]</code>. The console says when a spell runs on an older engine than it needs. F8 shows client errors.'],
     ['"Pool full" / PtFxAssetStore crash after adding other particle scripts', 'GTA has a limit of about 400 particle files. The whole spell system uses only its shared particle files in rklspellcore, never one per spell. If your server is near the limit, remove unused particle packs from other resources.'],
     ['Players are not hurt by spells', 'Check <code>Config.Damage.Players</code> / <code>Npcs</code>. Hits are checked on the server: the victim must be inside the spell radius at the target point (plus <code>Config.Damage.Tolerance</code>). A shield resource (Protego bridge) can block hits.'],
     ['New spells do not appear in the grimoire', 'The grimoire catalog lives in the database. A newer seed only replaces a catalog nobody edited in game. If you edited it in the Architect, add the spell there (Spells > New spell) or run <code>arcana_reseed confirm</code> (a backup is written first; player progress stays, catalog edits are replaced).'],
@@ -393,25 +495,19 @@
     if (ox) lines.push('ensure ox_inventory    # optional: tomes and potions (start it before the spell system)');
     lines.push('ensure rklspellcore    # the engine + the grimoire');
     if (all || !mine.length) {
-      lines.push('ensure [spells]        # every spell folder');
+      lines.push('ensure [spells]        # every spell pack');
     } else {
+      // 2.37: the spells come in packs (one per kind): start the pack of each ticked spell
       const byRes = new Map(SPELLS.map((s) => [s.res, s]));
-      const need = new Set(mine);
-      mine.forEach((r) => ((byRes.get(r) || {}).requires || []).forEach((d) => need.add(d)));
-      // a spell another spell needs starts first
-      const order = Array.from(need).sort((a, b) => {
-        const da = mine.some((r) => ((byRes.get(r) || {}).requires || []).includes(a)) ? 0 : 1;
-        const db = mine.some((r) => ((byRes.get(r) || {}).requires || []).includes(b)) ? 0 : 1;
-        return da - db || a.localeCompare(b);
-      });
-      order.forEach((r) => lines.push('ensure ' + r));
+      const packs = Array.from(new Set(mine.map((r) => (byRes.get(r) || {}).pack).filter(Boolean))).sort();
+      packs.forEach((p) => lines.push('ensure ' + p));
     }
     lines.push('', '# who may use the Architect editor and the admin commands', 'add_ace group.admin arcana.admin allow',
       '# /spelltest (already covered by "add_ace group.admin command allow" in the default server.cfg)',
-      'add_ace group.admin command.spelltest allow');
+      'add_ace group.admin command.spelltest allow', '# then switch it on in game: /arcana > Settings > SPELL TEST');
     $('#cfgOut').textContent = lines.join('\n');
-    $('#mineNote').innerHTML = all ? 'Starts every spell folder.' :
-      (mine.length ? 'Starts the <b>' + mine.length + '</b> spell(s) you ticked in the Spells section.' :
+    $('#mineNote').innerHTML = all ? 'Starts every spell pack.' :
+      (mine.length ? 'Starts the pack(s) of the <b>' + mine.length + '</b> spell(s) you ticked in the Spells section.' :
         'Tick spells in the <a href="#spells">Spells</a> section to list only those.');
     $('#fwOut').textContent = "AConfig.Framework = '" + fw + "'   -- rklspellcore/arcana/config.lua";
     $('#oxItems').style.display = ox ? '' : 'none';
@@ -466,7 +562,7 @@
     if (filt.el !== 'all' && s.element !== filt.el) return false;
     if (filt.type !== 'all' && s.type !== filt.type) return false;
     if (filt.q) {
-      const hay = [s.label, s.res, s.id, s.description, s.element, s.type, GROUPS[s.group], s.status].join(' ').toLowerCase();
+      const hay = [s.label, s.res, s.id, s.pack, s.description, s.element, s.type, GROUPS[s.group], s.status].join(' ').toLowerCase();
       return filt.q.split(/\s+/).every((w) => hay.includes(w));
     }
     return true;
@@ -480,7 +576,7 @@
       return '<button class="spell" style="--el:' + el[1] + '" data-res="' + esc(s.res) + '">' +
         (s.icon ? '<img class="sico" src="' + esc(s.icon) + '" alt="" width="48" height="48" loading="lazy">' : '<span class="sico"></span>') +
         '<span class="sbody"><b>' + esc(s.label) + (mine.has(s.res) ? ' <span title="On my server">&#10003;</span>' : '') + '</b>' +
-        '<span class="meta">' + esc(s.res) + '</span>' +
+        '<span class="meta">' + esc(s.pack || s.res) + '</span>' +
         '<span class="tags"><span class="tag el">' + esc(el[0]) + '</span><span class="tag">' + esc(GROUPS[s.group] || s.group) +
         '</span>' + (s.aim === 'self' ? '<span class="tag">on you</span>' : s.aim === 'melee' ? '<span class="tag">close range</span>' : '') + '</span></span></button>';
     }).join('') || '<p class="count">No spell matches. Clear the search or pick "All".</p>';
@@ -493,7 +589,7 @@
     const d = $('#spellDlg');
     $('#dlgTitle').innerHTML = (s.icon ? '<img class="dico" src="' + esc(s.icon) + '" alt="" width="56" height="56" style="--el:' + el[1] + '">' :
       '<span style="color:' + el[1] + '">&#9670;</span> ') + esc(s.label);
-    $('#dlgSub').textContent = (GROUPS[s.group] || s.group) + ' · ' + el[0] + ' · archetype ' + s.type;
+    $('#dlgSub').textContent = (GROUPS[s.group] || s.group) + ' · pack ' + (s.pack || s.res) + ' · ' + el[0] + ' · archetype ' + s.type;
     const aim = { marker: 'Aim marker (E casts, BACKSPACE cancels)', self: 'On the caster (no marker)', camera: 'Camera aim',
       melee: 'Close range: strikes in front of you right away (no marker)' }[s.aim];
     $('#dlgBody').innerHTML =
@@ -509,11 +605,11 @@
       '<p class="count">' + esc(aim) + '. Max ' + num(s.max) + ' damage per hit (server cap). ' + (s.ranks ? s.ranks + ' ranks.' : '') +
       ' Mana, cooldown and ranks are the grimoire defaults; change them in the Architect.</p>' +
       (s.requires && s.requires.length ? '<div class="note warn">Needs <b>' + s.requires.map(esc).join(', ') + '</b> started too (it streams a model this spell uses).</div>' : '') +
-      '<h4>server.cfg</h4><pre><code>ensure rklspellcore\n' + (s.requires || []).map((r) => 'ensure ' + esc(r) + '\n').join('') + 'ensure ' + esc(s.res) + '</code></pre>' +
-      '<h4>Cast it</h4><pre><code>-- test in game (admins)\n/spelltest ' + esc(s.res) + '\n\n-- from any client script (numbers optional)\nTriggerEvent(\'' + esc(s.event) + '\')\n\n-- from the grimoire / console\narcana_give me ' + esc(s.id) + '</code></pre>' +
-      '<p class="count">Spell id <code>' + esc(s.id) + '</code> &middot; start event <code>' + esc(s.event) + '</code> &middot; school <code>' + esc(s.school || '-') + '</code></p>' +
+      '<h4>server.cfg</h4><pre><code>ensure rklspellcore\n' + (s.requires || []).map((r) => 'ensure ' + esc(r) + '\n').join('') + 'ensure ' + esc(s.pack || s.res) + '   # the ' + esc(GROUPS[s.group] || s.group) + ' pack (or ensure [spells])</code></pre>' +
+      '<h4>Cast it</h4><pre><code>-- test in game (admins, with Settings > SPELL TEST on)\n/spelltest ' + esc(s.pack ? s.pack + ':' + s.id : s.res) + '\n\n-- from any client script (numbers optional)\nTriggerEvent(\'' + esc(s.event) + '\')\n\n-- from the grimoire / console\narcana_give me ' + esc(s.id) + '</code></pre>' +
+      '<p class="count">Spell id <code>' + esc(s.id) + '</code> &middot; pack <code>' + esc(s.pack || s.res) + '</code> &middot; start event <code>' + esc(s.event) + '</code> &middot; school <code>' + esc(s.school || '-') + '</code></p>' +
       '<label class="tick" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="dlgMine"' + (mine.has(s.res) ? ' checked' : '') +
-      '> On my server (adds it to the server.cfg in the install guide)</label>';
+      '> On my server (adds its pack to the server.cfg in the install guide)</label>';
     copyAll(d);
     $('#dlgMine').addEventListener('change', (e) => {
       const m = new Set(store.get('mine', []));
@@ -700,6 +796,8 @@
         .forEach((x) => out.push({ href: x.href, title: x.title, sub: x.sub }));
       SPELLS.filter((s) => (s.label + ' ' + s.res + ' ' + s.id).toLowerCase().includes(q)).slice(0, 6)
         .forEach((s) => out.push({ href: '#spells', res: s.res, title: s.label, sub: 'Spell · ' + s.res, icon: s.icon }));
+      CSPELLS.filter((s) => (s.label + ' ' + s.id + ' ' + s.cls.label).toLowerCase().includes(q)).slice(0, 4)
+        .forEach((s) => out.push({ href: '#spells', cls: s.cls.pack + ':' + s.id, title: s.label, sub: 'Class spell · ' + s.cls.label, icon: s.icon }));
       CONFIG.filter((r) => (r[0] + ' ' + r[2]).toLowerCase().includes(q)).slice(0, 4)
         .forEach((r) => out.push({ href: '#config', title: r[0], sub: 'Setting · ' + r[2] }));
       COMMANDS.filter((r) => (r[0] + ' ' + r[2]).toLowerCase().includes(q)).slice(0, 4)
@@ -708,7 +806,7 @@
         .forEach((r) => out.push({ href: '#api', title: r[0], sub: 'Export (' + r[1] + ') · ' + r[3] }));
       sections.filter((s) => s.text.includes(q)).slice(0, 5)
         .forEach((s) => out.push({ href: '#' + s.id, title: s.title, sub: 'Section' }));
-      box.innerHTML = out.map((o, i) => '<a href="' + o.href + '" data-i="' + i + '"' + (o.res ? ' data-res="' + esc(o.res) + '"' : '') + (o.icon ? ' class="hasico"' : '') + '>' +
+      box.innerHTML = out.map((o, i) => '<a href="' + o.href + '" data-i="' + i + '"' + (o.res ? ' data-res="' + esc(o.res) + '"' : '') + (o.cls ? ' data-cls="' + esc(o.cls) + '"' : '') + (o.icon ? ' class="hasico"' : '') + '>' +
         (o.icon ? '<img src="' + esc(o.icon) + '" alt="" width="32" height="32">' : '') + esc(o.title) + '<small>' + esc(o.sub) + '</small></a>').join('') ||
         '<a href="#faq">Nothing found<small>Try the Troubleshooting section</small></a>';
       box.classList.add('open');
@@ -729,6 +827,7 @@
       const a = e.target.closest('a'); if (!a) return;
       box.classList.remove('open');
       if (a.dataset.res) setTimeout(() => openSpell(a.dataset.res), 350);
+      if (a.dataset.cls) setTimeout(() => { showClassTab(); openClassSpell(a.dataset.cls); }, 350);
     });
     document.addEventListener('click', (e) => { if (!e.target.closest('.search')) box.classList.remove('open'); });
     document.addEventListener('keydown', (e) => {
@@ -741,7 +840,10 @@
     initTheme(); initNav(); initTabs(); initTables(); copyAll();
     $('#dlgClose').addEventListener('click', () => $('#spellDlg').close());
     $('#spellDlg').addEventListener('click', (e) => { if (e.target.id === 'spellDlg') e.target.close(); });
-    fetch('assets/spells.json?v=5').then((r) => r.json()).then((data) => {
+    fetch('assets/classspells.json?v=1').then((r) => r.json()).then(initClassSpells).catch(() => {
+      const g = $('#clsGrid'); if (g) g.innerHTML = '<p class="note warn">The class spell list could not load.</p>';
+    });
+    fetch('assets/spells.json?v=6').then((r) => r.json()).then((data) => {
       initSpells(data); initInstall(); initBuilder(data); initSearch();
     }).catch(() => {
       $('#spellGrid').innerHTML = '<p class="note warn">The spell list could not load (open this page through GitHub Pages or a local web server, not as a file).</p>';

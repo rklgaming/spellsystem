@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/guide.css?v=7">
+<link rel="stylesheet" href="assets/guide.css?v=8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='%23d8b25a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -18,7 +18,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
   <a class="brand" href="#overview">RKL <span>Spell System</span> <small>Guide</small></a>
-  <span class="badge">rklspellcore 2.35.3</span>
+  <span class="badge">rklspellcore 2.37.4</span>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search: how to, spells, words, settings ... ( / )" autocomplete="off" aria-label="Search the guide">
@@ -58,13 +58,13 @@
 <section id="overview">
   <div class="hero">
     <h1>RKL Spell System</h1>
-    <p class="lead">Magic for your FiveM server: 108 spells with their own effects and animations, a spell book (the
+    <p class="lead">Magic for your FiveM server: 108 spells in 15 spell packs, each with its own effects and animations, a spell book (the
       <span class="term">grimoire</span>) with skill trees, mana, a hotbar or a spell wheel, and an in-game editor (the
       <span class="term">Architect</span>) so you can change everything <b>without coding</b>.</p>
     <div class="stats">
       <div class="stat"><b id="statSpells">108</b><span>spells</span></div>
-      <div class="stat"><b id="statGroups">15</b><span>spell groups</span></div>
-      <div class="stat"><b>15</b><span>skill trees</span></div>
+      <div class="stat"><b id="statGroups">15</b><span>spell packs</span></div>
+      <div class="stat"><b>20</b><span>class packs (add-ons)</span></div>
       <div class="stat"><b>5</b><span>looks for the grimoire</span></div>
     </div>
     <div class="iconwall" id="iconWall" aria-label="Every spell: click one"></div>
@@ -96,16 +96,17 @@
 
   <h3>New in this version</h3>
   <div class="cards">
-    <div class="card"><h4>Spell wheel</h4><p>Hold <kbd>X</kbd>: your spells sit on a ring, point at one and let go. Each player picks the hotbar or the wheel (<a href="#how-wheel">how</a>).</p></div>
-    <div class="card"><h4>Realm HUD</h4><p>A fantasy MMORPG HUD: portrait, engraved bars, hunger and thirst, an XP bar, and gold or dark gothic globes with flames (<a href="#grimoire">see it</a>).</p></div>
-    <div class="card"><h4>Skill slots one by one</h4><p>Drag each slot of the skill bar on its own, anywhere on the screen (<a href="#how-hud">how</a>).</p></div>
-    <div class="card"><h4>Where spells work</h4><p>Only in zones, PvP areas or dimensions, or everywhere but safe zones. The server checks it (<a href="#how-area">how</a>).</p></div>
-    <div class="card"><h4>7 new spells</h4><p>Dash, Heal AoE, Heal over Time, Protego, Resurrect, Flash Target, Slow Target. Rock Ball and Rock Blast are now Earth Ball and Earth Blast.</p></div>
-    <div class="card"><h4>Ironthorn look</h4><p>Forged iron and bronze, the skill tree on a magic circle. Plus a full-screen button and right-click to learn.</p></div>
-    <div class="card"><h4>Altar book</h4><p>Altars open a big book you can read. One spell of a class tree can be open to every class (<a href="#how-anyclass">how</a>).</p></div>
-    <div class="card"><h4>20 class packs</h4><p>Add-on packs (Archer, Samurai, Necromancer ...): plain spells any player may learn (<a href="#classes">more</a>).</p></div>
-    <div class="card"><h4>/heals and mock battles</h4><p><code>/heals</code> refills health, mana, hunger and thirst. <code>/mockbattle</code>: NPCs fight with real spells (<a href="#how-mockbattle">how</a>).</p></div>
+    <div class="card"><h4>15 spell packs</h4><p>The 108 spells now come in 15 packs, one per kind (Blast, Ball, Shoot ...): 15 folders instead of 108. Start only the packs you want (<a href="#how-some">how</a>).</p></div>
+    <div class="card"><h4>Only what you have</h4><p>Spells of a pack your server does not have are hidden from the trees, the Codex, shops and altars. Tree lines step over them.</p></div>
+    <div class="card"><h4>Classes are an option</h4><p>A new server starts with no classes: every player can learn every tree. Switch classes on when you want them (<a href="#how-classes">how</a>).</p></div>
+    <div class="card"><h4>Clean slate</h4><p>One command empties the school trees, so you can build your own trees from the spells (<a href="#how-cleanslate">how</a>).</p></div>
+    <div class="card"><h4>Spell clash</h4><p>Fire a ball, shot or beam at someone who fires one back: the two spells lock, a bar shows up and the faster hammering wins (<a href="#clash">see it</a>).</p></div>
+    <div class="card"><h4>Real blasts and rocks</h4><p>Blasts with our own fire, smoke and rubble, and earth spells that throw our own broken rock chunks.</p></div>
+    <div class="card"><h4>Spell test switch</h4><p><code>/spelltest</code> only works after an admin turns it on in Settings &gt; SPELL TEST. Off on a new server (<a href="#how-spelltest">how</a>).</p></div>
+    <div class="card"><h4>Altars teach any spell</h4><p>The altar picker has tabs (Spells, Class spells, Passives &amp; talents), and an altar can teach a spell that sits in no tree (<a href="#how-altar">how</a>).</p></div>
+    <div class="card"><h4>Mock battles</h4><p>NPC fighters now heal their team, raise Protego and clash spells. A hit during a clash loses it (<a href="#how-mockbattle">how</a>).</p></div>
   </div>
+  <p class="count">Added in 2.35: the spell wheel (<a href="#how-wheel">how</a>), the Realm HUD, skill slots one by one (<a href="#how-hud">how</a>), spell areas (<a href="#how-area">how</a>), 7 new spells, the Ironthorn look, the altar book, 20 class packs and <code>/heals</code>.</p>
 </section>
 
 <!-- ============================================================ INSTALL -->
@@ -144,12 +145,14 @@
           <ul><li><span class="f">[new spell system]</span><small>any name in [brackets] is just a group folder</small>
             <ul>
               <li><span class="f">rklspellcore</span><small>the engine + the grimoire (needed)</small></li>
-              <li><span class="f">[spells]</span><small>all spells</small>
-                <ul><li><span class="f">[blast]</span> <span class="f">[ball]</span> <span class="f">[wolf]</span> ...<small>groups</small>
-                  <ul><li><span class="f">rklfireball</span><small>one spell = one folder</small></li></ul></li></ul></li>
+              <li><span class="f">[spells]</span><small>the spell packs</small>
+                <ul><li><span class="f">[blast]</span> <span class="f">[ball]</span> <span class="f">[wolf]</span> ...<small>one folder per kind</small>
+                  <ul><li><span class="f">rklblastspells</span><small>one pack = every spell of that kind (here 8 blasts)</small></li></ul></li>
+                  <li><span class="f">[from class system]</span><small>the class packs, if you have them (optional)</small></li></ul></li>
             </ul></li></ul></li>
       </ul></div>
       <details class="help"><summary>Where is my resources folder?</summary><div>In txAdmin, it's inside your server data folder (the one with <code>server.cfg</code>). On a hosting panel, open the file manager; it's usually <code>/resources</code> next to <code>server.cfg</code>.</div></details>
+      <details class="help"><summary>I had the old single spell folders (rklfireball ...)</summary><div>Delete the single spell folders of every pack you put in (each pack's <code>readme.md</code> lists them): a spell must not run twice. Players keep what they learned: on its first start each pack takes over its spells in the grimoire, and the console says <code>rklblastspells: 8 spell(s) now cast by the pack</code>.</div></details>
     </li>
     <li>
       <h4>Add the start lines to server.cfg <label class="tick"><input type="checkbox"> done</label></h4>
@@ -159,7 +162,7 @@
       <div class="order">
         <div class="box"><b>oxmysql</b><span>the database connection</span></div><div class="arr">&rarr;</div>
         <div class="box"><b>rklspellcore</b><span>the engine and the grimoire</span></div><div class="arr">&rarr;</div>
-        <div class="box"><b>[spells]</b><span>the spells (they need the engine)</span></div>
+        <div class="box"><b>[spells]</b><span>the spell packs (they need the engine)</span></div>
       </div>
       <details class="help"><summary>What does the add_ace line do?</summary><div>It lets everyone in your admin group open the editor (<code>/arcana</code>) and use the admin commands. Not an admin yet? See <a href="#how-admin">Give myself the editor</a>.</div></details>
     </li>
@@ -190,15 +193,16 @@
     <li>
       <h4>Restart the server and check the console <label class="tick"><input type="checkbox"> done</label></h4>
       <p>Restart the whole server. In the <span class="term">server console</span> (txAdmin: <b>Live Console</b>) you should see:</p>
-<pre><code>[rklspellcore] catalog v1: 9 schools, 103 spells, 9 trees, 130 nodes
+<pre><code>[rklspellcore] 2.37.4 started
 [rklspellcore] ready: framework esx, catalog v1</code></pre>
-      <p>The first start makes its own tables in the <span class="term">database</span> and fills in every spell. You don't import anything by hand.</p>
+      <p>The first start makes its own tables in the <span class="term">database</span> and fills in every spell. You don't import anything by hand. Each pack also prints one line the first time it starts, like <code>rklblastspells: 8 spell(s) now cast by the pack</code>.</p>
       <details class="help"><summary>I see red errors instead</summary><div>Most common: <code>oxmysql</code> is missing or starts after rklspellcore (fix the order in step 3), or a folder was copied one level too deep (the folder must contain <code>fxmanifest.lua</code> directly). See <a href="#faq">Problems &amp; fixes</a>.</div></details>
     </li>
     <li>
       <h4>Try it in game <label class="tick"><input type="checkbox"> done</label></h4>
       <ol>
-        <li>Join your server. Type <code>/spelltest</code> in chat: the test menu opens on the right (picture below). Pick a spell with the arrow keys and press ENTER.</li>
+        <li>Join your server. Turn the test menu on: type <code>/arcana</code>, open <b>Settings</b> &gt; <b>SPELL TEST (ADMINS)</b>, switch <b>Spell test on</b> and press <b>SAVE · LIVE</b> (it is off on a new server).</li>
+        <li>Type <code>/spelltest</code> in chat: the test menu opens on the right (picture below). Pick a spell with the arrow keys and press ENTER.</li>
         <li>Teach yourself a spell: in game chat type <code>/arcana_give me fire_blast</code>. (In the server console use your server id instead of <code>me</code>, e.g. <code>arcana_give 1 fire_blast</code>; txAdmin's player list shows the id.)</li>
         <li>Press <kbd>J</kbd>, open <b>Loadout</b>, drag Fire Blast onto slot 1.</li>
         <li>Hold <b>right mouse</b>, press <kbd>1</kbd>, aim the circle, press <kbd>E</kbd>. Done!</li>
@@ -254,20 +258,47 @@
     <tr><td>Prison Hand / Prison Tree</td><td>Holds the target in place for a few seconds. A shield spell frees them.</td></tr>
     <tr><td>Portal</td><td>Two gates open: walk into one, come out of the other.</td></tr>
   </table></div>
+
+  <h3 id="clash">Spell clash</h3>
+  <p>Fire a ball, a shot, a snake, a thrown weapon or a beam at a player who fires one back at you at nearly the same moment, and the two spells lock in mid-air between you. Above the clash you see which spells meet (for example <b>Fireball VS Water Ball</b>), and a bar shows up:</p>
+  <ul>
+    <li>Hammer <kbd>LMB</kbd> or <kbd>E</kbd> to push the clash point toward the other caster. The stronger spell pushes a little harder; more than 12 presses a second count for nothing.</li>
+    <li>After at most 7 seconds the one ahead wins: the loser takes 1.5 &times; the winner's spell damage (never more than the hit cap) and is thrown back. Dead even: both spells burst, both fall for a moment, nobody is hurt.</li>
+    <li>Get hit by anything else during a clash and you lose it at once.</li>
+    <li>Nobody casts while they clash, and the same caster can clash again after 8 seconds. Players near by see the bar too.</li>
+  </ul>
+  <p class="count">Server owners: every number is in <code>Config.Clash</code> in <code>rklspellcore/config.lua</code>; <code>Enabled = false</code> turns clashes off.</p>
 </section>
 
 <!-- ============================================================ SPELLS -->
 <section id="spells">
   <h2>All spells</h2>
-  <p class="lead">Click any spell to see what it does, its numbers, and the exact lines to start it. Tick "On my server" on the ones you want and the <a href="#install">install guide</a> writes your server.cfg lines.</p>
-  <div class="chips" id="groupChips"></div>
-  <div class="toolbar">
-    <input type="search" id="spellSearch" placeholder="Search: fire, wolf, heal, freeze ..." aria-label="Search spells">
-    <select id="elFilter" aria-label="Element"></select>
-    <select id="typeFilter" aria-label="Kind"></select>
-    <span class="count" id="spellCount"></span>
+  <p class="lead">Click any spell to see what it does, its numbers and the pack it comes in. Tick "On my server" on the ones you want and the <a href="#install">install guide</a> writes the start lines of their packs. The <b>Class spells</b> tab has every spell of the 20 class packs.</p>
+  <div class="tabs" data-group="spk">
+    <button class="on" data-tab="base" type="button">Spells (<span id="tabBaseN">108</span>)</button>
+    <button data-tab="cls" type="button" id="tabCls">Class spells (<span id="tabClsN">216</span>)</button>
   </div>
-  <div class="spell-grid" id="spellGrid"></div>
+  <div class="tabpane on" data-group="spk" data-tab="base">
+    <div class="chips" id="groupChips"></div>
+    <div class="toolbar">
+      <input type="search" id="spellSearch" placeholder="Search: fire, wolf, heal, freeze ..." aria-label="Search spells">
+      <select id="elFilter" aria-label="Element"></select>
+      <select id="typeFilter" aria-label="Kind"></select>
+      <span class="count" id="spellCount"></span>
+    </div>
+    <div class="spell-grid" id="spellGrid"></div>
+  </div>
+  <div class="tabpane" data-group="spk" data-tab="cls">
+    <p>The 20 class packs are add-ons in <code>[spells]/[from class system]</code>, one per class. Each brings its own spells, passives and a keystone, in a skill tree named after the class. They are <b>plain spells</b>: any player may learn them unless you lock the tree to a class (<a href="#classes">more</a>). Pick a class to see its passives and keystone too.</p>
+    <div class="chips" id="classChips"></div>
+    <div class="toolbar">
+      <input type="search" id="clsSearch" placeholder="Search: fox, arrow, time, heal ..." aria-label="Search class spells">
+      <select id="clsCat" aria-label="Kind"></select>
+      <span class="count" id="clsCount"></span>
+    </div>
+    <div class="spell-grid" id="clsGrid"></div>
+    <div id="clsPassives"></div>
+  </div>
 
   <div class="tabs" data-group="sref">
     <button class="on" data-tab="status" type="button">Status effects</button>
@@ -304,6 +335,7 @@
   </div>
   <div class="tabpane on" data-group="gr" data-tab="tree">
     <p>Players earn XP, level up, get <span class="term">skill points</span> and spend them here. There is one tree per <span class="term">school</span>.</p>
+    <p>A new server has nine school trees holding the 108 spells. Spells of packs your server does not have are left out, and a tree's lines step over them, so the first spell of a pack you have becomes a start of its tree. Want your own trees instead? Empty them with a <a href="#how-cleanslate">clean slate</a>.</p>
     <figure class="shot" data-shot="tree"></figure>
     <p><b>Right-click</b> a node to learn it or rank it up (the same as its LEARN button). The spell's <b>HOW TO LEARN</b> box lists every way to get it.</p>
     <p>Other ways to learn a spell: an altar in the world (a small rune trial), a shop, a tome item, or an admin gives it.</p>
@@ -362,7 +394,9 @@
       <li>The pedestal is solid (players cannot walk through it); the book floats above it.</li>
       <li><b>Altar book:</b> walking up opens a big book the player can read: the spell, what it needs and the trial.</li>
       <li><b>Open to every class:</b> if the taught spell sits in a class tree, set that node to <b>ANY CLASS</b> and only its level, items or earlier spells count (<a href="#how-anyclass">how</a>).</li>
-      <li>In the Architect, <b>Teaches</b> and <b>Trial rune</b> are picture pickers with categories and a search box.</li>
+      <li>In the Architect, <b>Teaches</b> and <b>Trial rune</b> are picture pickers with categories and a search box. <b>Teaches</b> has three tabs: <b>Spells</b> (every spell of your packs), <b>Class spells</b> (the class packs, by class) and <b>Passives &amp; talents</b>.</li>
+      <li>An altar can teach a spell that sits in no skill tree. A spell or passive that sits in a tree follows its node: that node's <b>Learned by</b> must list <b>altar</b>. A <b>!</b> on a picture means it does not yet (<a href="#how-altar">how</a>).</li>
+      <li>If the spell an altar teaches leaves the trees (for example after a <a href="#how-cleanslate">clean slate</a>), the altar is switched off and the Architect says so: pick a new one, switch the altar on and save.</li>
       <li><b>Shops:</b> a merchant in the world with a shop window: shelves for tomes, spells, items and services, a search box, and your purse before and after buying. Double-click a ware to buy it.</li>
     </ul>
   </div>
@@ -390,7 +424,7 @@
       <li><b><span class="term" data-t="Multi-class">Multi-class</span>:</b> Settings &gt; CLASSES &gt; <b>Classes per player</b> 2 or more. A player with two classes learns the trees and casts the spells of both (<a href="#how-multiclass">how</a>).</li>
       <li><b>Other classes' trees</b> show with a lock (players can look), or are hidden: Settings &gt; CLASSES &gt; <b>Other classes' trees show (locked)</b>.</li>
       <li>Nothing changes until a tree has classes ticked: a tree with no classes is open to everyone, like before.</li>
-      <li><b>Out of the box</b> players choose ONE class from the five class paths (Gloamfang, Crimsonveil, Cinderhorn, Starbough, Hollowhex). The school classes (Pyromancer ...) stay for <code>setclass</code>. Change it in Settings &gt; CLASSES (<code>AConfig.Classes.PlayerPaths</code>).</li>
+      <li><b>Out of the box</b> there are no classes (since 2.37): every player can learn every tree. Switch them on in Settings &gt; CLASSES &gt; <b>Class system on</b>, then make your own classes or add the five class paths (<a href="#how-classes">how</a>).</li>
       <li><b>One node for everyone:</b> a node set to <b>ANY CLASS</b> opens to every class while the rest of its tree stays locked (<a href="#how-anyclass">how</a>).</li>
     </ul>
     <figure class="shot" data-shot="arch_classes"></figure>
@@ -444,7 +478,7 @@
       <tr><td><b>Hollowhex</b></td><td>Witches</td></tr>
     </table></div>
     <ul>
-      <li>They are added at the first start. Missing one? <code>/arcana</code> &gt; <b>Classes</b> &gt; <b>ADD CLASS PATHS</b>, or <code>arcana_classes paths</code> (<a href="#how-paths">how</a>).</li>
+      <li>They are not added by themselves (classes are an option since 2.37). Add them with <code>/arcana</code> &gt; <b>Classes</b> &gt; <b>ADD CLASS PATHS</b>, or <code>arcana_classes paths</code>, and switch the class system on (<a href="#how-paths">how</a>).</li>
       <li>Give one like any class: <code>setclass 12 vampire</code>, or two: <code>setclass 12 vampire,witch</code>.</li>
       <li>In the grimoire they have their own list, <b>CLASS PATHS</b>, under the schools. Any tree can be shown there: the tree's panel &gt; <b>Shown in the grimoire</b> &gt; <b>As a class path</b>.</li>
       <li>Change them in the Architect like any tree; they are only added once.</li>
@@ -473,8 +507,10 @@
       <tr><td>Alchemist &middot; Archer &middot; Assassin &middot; Chronomancer &middot; Demon &middot; Dragonkin &middot; Elf &middot; Fairy &middot; Gods &middot; Kitsune &middot; Knight &middot; Merfolk &middot; Necromancer &middot; Oni &middot; Priest &middot; Samurai &middot; Shaman &middot; Vampire &middot; Werewolf &middot; Witch</td></tr>
     </table></div>
     <ul>
+      <li><b>Every class spell</b>, with its numbers, passives and keystone: <a href="#spells">All spells</a> &gt; <b>Class spells</b>.</li>
       <li><b>Install:</b> put the pack in <code>[spells]/[from class system]</code> and restart. It starts after <code>rklspellcore</code> (<code>ensure [spells]</code> does that) and does nothing without it.</li>
-      <li><b>Try it:</b> <code>/spelltest</code> has a CLASS SPELLS tab per pack.</li>
+      <li><b>Try it:</b> <code>/spelltest</code> has a CLASS SPELLS tab per pack (turn the spell test on first: <a href="#how-spelltest">how</a>).</li>
+      <li><b>Teach one at an altar:</b> the altar's <b>Teaches</b> &gt; <b>Class spells</b> tab. First add <b>altar</b> to that node's <b>Learned by</b> (class pack nodes are learned with points only until you do).</li>
       <li>Rename the tree, move spells or lock it to a class in the Architect, like any tree.</li>
       <li>The Werewolf pack needs the Wolf spells <code>rklwolftransform</code> and <code>rkltransformfourleg</code> started.</li>
     </ul>
@@ -728,7 +764,7 @@ end)</code></pre>
   <p class="lead">Every word this guide uses, in plain language.</p>
   <div class="toolbar"><input type="search" id="glossSearch" placeholder="Find a word ..." aria-label="Find a word"></div>
   <dl class="gloss" id="glossList"></dl>
-  <footer>RKL Spell System &middot; guide for rklspellcore 2.35.3 &middot; <a href="https://github.com/rklgaming/spellsystem">github.com/rklgaming/spellsystem</a></footer>
+  <footer>RKL Spell System &middot; guide for rklspellcore 2.37.4 &middot; <a href="https://github.com/rklgaming/spellsystem">github.com/rklgaming/spellsystem</a></footer>
 </section>
 
 </main>
@@ -743,7 +779,7 @@ end)</code></pre>
   <div class="dlg-body" id="dlgBody"></div>
 </dialog>
 
-<script src="assets/visual.js?v=7"></script>
-<script src="assets/guide.js?v=7"></script>
+<script src="assets/visual.js?v=8"></script>
+<script src="assets/guide.js?v=8"></script>
 </body>
 </html>
