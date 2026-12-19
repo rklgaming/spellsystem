@@ -19,7 +19,7 @@
   };
   const GROUPS = {
     blast: 'Blast', ball: 'Ball', shoot: 'Shoot', breath: 'Breath', circle: 'Circle', snakes: 'Snake',
-    'summon element': 'Summon', 'game spired': 'Spired', vamp: 'Vampire', wolf: 'Wolf', conjure: 'Conjure',
+    'summon element': 'Summon', 'game spired': 'Game-Inspired', vamp: 'Vampire', wolf: 'Wolf', conjure: 'Conjure',
     control: 'Control', mobility: 'Mobility', stealth: 'Stealth', support: 'Support',
   };
   const ARCH = {
@@ -29,7 +29,7 @@
     nova: 'A ring bursting out around the caster or the point.',
     column: 'A standing column, tornado or pillar that hurts while it lasts.',
     strike: 'A storm cloud gathers over the mark and bolts rain down.',
-    beam: 'A ray from the hand (or wand) to the point.',
+    beam: 'A ray from the hand to the point.',
     pull: 'Grabs a body and drags it to the caster.',
     drain: 'Hurts at the point and heals the caster from the hits.',
     eruption: 'A long build-up, then a big dome bursts.',
@@ -44,6 +44,7 @@
     wall: 'Raises a stone wall with real collision.',
     flight: 'Free flight like a winged mount: W A S D, SHIFT up, CTRL down, E lands.',
     portal: 'Opens a portal pair and moves the caster through it.',
+    superportal: 'Two stone gates: one in front of the caster, one at a place the player saved. Code of its own in the Mobility pack, not for your own spells.',
     heal: 'Heals the caster; the server applies the amount.',
   };
   const STATUS = [
@@ -261,6 +262,9 @@
     ['/grimoire  (key J)', 'Players', 'Open or close the grimoire: skill trees, codex, spellbook, loadout.'],
     ['Hold right mouse + 1 to 9', 'Players', 'Cast the spell in that hotbar slot. Mouse wheel changes the page.'],
     ['Hold X', 'Players', 'The spell wheel (for players who chose it in the Loadout tab): point at a spell and let go to cast it.'],
+    ['/portal', 'Players who know Super Portal', 'Open the window with your saved places: save, rename, move or clear a place, pick where your portal leads and the look of your gates.'],
+    ['/portal save|use|clear <1-3>', 'Players who know Super Portal', 'The same without the window: save where you stand, set the destination, or clear a place.'],
+    ['/portal list  |  /portal style <look>', 'Players who know Super Portal', 'List your places; change the look of your gates: arcane, web, gold or steel.'],
     ['/arcana', 'Editor roles', 'Open the Architect editor (spells, schools, trees, altars, shops, players, history).'],
     ['/heals [id|me]', 'Console / arcana.admin', 'Full health and mana, and full hunger and thirst with esx_status. A downed player is not revived.'],
     ['/arcana_area', 'arcana.admin', 'Where you stand: position, dimension, zone, spells on or off. Draws the zones for 30 seconds and prints a ready zone line in F8.'],
@@ -365,6 +369,9 @@
   ];
 
   const FAQ = [
+    ['Where did Arcane Bolt and Void Slice go?', 'They are in the Game-Inspired pack now (<code>rklgamespiredspells</code>); Arcane Bolt was in the Shoot pack and Void Slice in the Conjure pack. Update <code>rklspellcore</code> and the packs together. The grimoire moves both spells by itself and players keep what they learned.'],
+    ['Super Portal is not in any skill tree', 'It has no tree spot of its own. Put it in a tree (<a href="#how-tree">how</a>), an altar or a shop, or give it with <code>arcana_give 12 super_portal</code>. Full steps: <a href="#how-superportal">Set up Super Portal</a>.'],
+    ['Super Portal does not open', 'Read the message on the screen. Most common: the saved place is too close (it must be at least 30 m away), there is no open ground in front of you, you sit in a vehicle, or spells are not allowed at one of the two spots. With no place saved yet, the first cast saves where you stand and gives your mana back.'],
     ['A spell (or a whole group) is missing from the grimoire', 'Its pack is not on the server: spells whose pack folder is not in resources are hidden from the trees, the Codex, shops and altars (nothing is deleted). Put the pack folder in <code>[spells]</code> and restart. To show every spell anyway: <code>AConfig.Catalog.HideMissing = false</code> in <code>rklspellcore/arcana/config.lua</code>. A pack that is there but not started still shows its spells, greyed.'],
     ['/spelltest says "Spell test is OFF"', 'Turn it on: <code>/arcana</code> &gt; <b>Settings</b> &gt; <b>SPELL TEST (ADMINS)</b> &gt; <b>Spell test on</b>, then <b>SAVE · LIVE</b>. It is off on a new server, so nobody gets free test casts by accident. Turning it off again closes every open test menu.'],
     ['I had the single spell folders (rklfireball ...): what now?', 'Delete the single spell folders of every pack you put in (each pack\'s <code>readme.md</code> lists them): a spell must not run twice. Players keep what they learned: each pack takes over its spells in the grimoire on its first start.'],
@@ -393,7 +400,7 @@
     ['I press 1-9 and nothing is cast', 'Hold <b>right mouse</b> first (the stance), then press the slot key. The spell must be on the hotbar (grimoire > Loadout). Turn the stance off with <code>AConfig.Cast.Stance = false</code>.'],
     ['The cast was cancelled and my mana came back', 'BACKSPACE, death, ragdoll or a hit of 3+ damage breaks a cast. A broken cast costs nothing by design.'],
     ['How do I give a spell to a player?', 'Architect > Players > Give, the console <code>arcana_give &lt;id&gt; &lt;spell&gt;</code>, a tome item, or from a script <code>exports.rklspellcore:GrantSpell(src, spellId, "quest")</code>.'],
-    ['Can I use only some spells?', 'Yes. Every spell is its own resource. Start only the ones you have (or want) after rklspellcore. Spells that need another spell (Summon Wolf needs Transform Four Leg) say so in their fxmanifest and readme.'],
+    ['Can I use only some spells?', 'Yes. The spells come in packs, one per kind: start only the packs you have (or want) after rklspellcore (<a href="#how-some">how</a>). To switch off a single spell of a pack: <a href="#how-off">Turn a spell off</a>.'],
     ['Do spells use dynamic lights?', 'No. No spell casts a dynamic light, and no particle effect on a body looks like burning.'],
     ['Can I add a spell from another script?', 'Yes, without editing that script. See "Spells from other scripts" below and use the builder.'],
   ];
@@ -843,7 +850,7 @@
     fetch('assets/classspells.json?v=1').then((r) => r.json()).then(initClassSpells).catch(() => {
       const g = $('#clsGrid'); if (g) g.innerHTML = '<p class="note warn">The class spell list could not load.</p>';
     });
-    fetch('assets/spells.json?v=6').then((r) => r.json()).then((data) => {
+    fetch('assets/spells.json?v=7').then((r) => r.json()).then((data) => {
       initSpells(data); initInstall(); initBuilder(data); initSearch();
     }).catch(() => {
       $('#spellGrid').innerHTML = '<p class="note warn">The spell list could not load (open this page through GitHub Pages or a local web server, not as a file).</p>';

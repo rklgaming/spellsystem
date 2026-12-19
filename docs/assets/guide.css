@@ -482,3 +482,6 @@ details.help > div { padding: 0 14px 10px; font-size: .9rem; }
   .search { max-width: none; }
   .badge { display: none; }
 }
+
+/* long file names wrap on a phone instead of widening the page */
+:not(pre) > code { overflow-wrap: break-word; }

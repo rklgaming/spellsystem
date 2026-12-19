@@ -482,7 +482,7 @@ Config.Spell.nova = {
 
 ### `portal`
 
-A pair of linked gates, one in front of the caster and one at the marker. Whoever walks into one comes out of the other while they stay open. Example: Portal.
+A pair of linked gates, one in front of the caster and one at the marker. Whoever walks into one comes out of the other while they stay open. Example: Portal. (Super Portal is not an archetype: it has code of its own in the Mobility pack.)
 
 ```lua
 Config.Spell.portal = {

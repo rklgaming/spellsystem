@@ -46,6 +46,20 @@
         [88.2, 89.5, 'Show in the tree', 'Jumps to this spell in its skill tree.'],
       ],
     },
+    portal: {
+      img: 'img/portal_window.webp', w: 1440, h: 810, alt: 'The Super Portal window with three places and four gate looks',
+      caption: 'The Super Portal window (type /portal).',
+      spots: [
+        [16.4, 74.2, 'Where it leads', 'The place your portal opens to when you cast Super Portal.'],
+        [13, 82.6, 'Gate looks', 'Four looks for your own gates: Arcane, Web, Gold and Steel. Click one.'],
+        [50.6, 32.1, 'A saved place', 'Its name and how far away it is. DESTINATION marks the one your portal leads to.'],
+        [91.9, 46.6, 'Set destination', 'Makes your portal lead to this place.'],
+        [81.7, 26.8, 'Rename', 'The pencil: give the place your own name.'],
+        [85.3, 26.8, 'Move it here', 'The pin: moves this place to where you stand now.'],
+        [89, 26.8, 'Clear', 'The bin: empties the place.'],
+        [79.2, 67.6, 'Save here', 'Stand where you want to arrive, face the way you want to walk out, and press it.'],
+      ],
+    },
     tree: {
       img: 'img/tree.webp', w: 1440, h: 810, alt: 'The grimoire on the Skill Tree page',
       caption: 'Skill Tree page: spend points to learn spells and passives.',
@@ -275,7 +289,7 @@
 
   // ------------------------------------------------------------------ glossary + pop-ups
   const GLOSSARY = [
-    ['Resource', 'A folder of files your FiveM server runs, like a plug-in. rklspellcore is one resource; every spell is its own small resource.'],
+    ['Resource', 'A folder of files your FiveM server runs, like a plug-in. rklspellcore is one resource; every spell pack is one too.'],
     ['server.cfg', 'The text file that tells your server which resources to start, and in which order. txAdmin has a "CFG Editor" for it.'],
     ['ensure', 'The word in server.cfg that starts a resource: "ensure rklspellcore". The order of the lines is the order they start.'],
     ['txAdmin', 'The web panel most FiveM servers are run from. It has the Live Console, the CFG Editor and the player list.'],
@@ -529,6 +543,12 @@
         '<code>/arcana</code> &gt; <b>History</b> lists every change with who made it.',
         'Under <b>BACKUPS</b>: <b>EXPORT CATALOG</b> saves everything now; <b>RESTORE</b> next to a backup brings that version back.',
         'Tip: press EXPORT CATALOG before big changes.'], null],
+    ['superportal', 'Set up Super Portal', ['game', 'file'],
+      ['It comes with the Mobility pack (<code>rklmobilityspells</code>) but sits in no skill tree yet. Put it in one (<a href="#how-tree">how</a>), teach it at an altar or a shop, or give it: <code>arcana_give 12 super_portal</code>.',
+        'Players type <code>/portal</code>, stand where they want to arrive and press <b>SAVE HERE</b> (up to 3 places). Then they cast Super Portal somewhere else and walk through the gate.',
+        'Mana and cooldown: <code>/arcana</code> &gt; <b>Spells</b> &gt; Super Portal (25 mana and 45 seconds at rank I), then <b>SAVE · LIVE</b>.',
+        'More settings are in <code>rklmobilityspells/spells/super_portal.lua</code>, under <code>superportal = {</code>: <code>ms</code> (how long the gates stay open, 30000 = 30 seconds), <code>marks</code> (places per player), <code>who</code> (<code>\'all\'</code> or <code>\'caster\'</code>), <code>maxTravel</code> (metres, 0 = any distance), <code>playerStyle</code> (players pick their own look) and <code>command</code>.',
+        'No portals near a jail or a safe zone: <code>blocked = { { coords = { x = 1690.0, y = 2560.0 }, radius = 250.0 } }</code>. No gate opens and no place can be saved there. Save the file and restart.'], 'portal'],
     ['some', 'Start only some spell packs', ['file'],
       ['The spells come in 15 packs, one per kind: <code>[blast]/rklblastspells</code>, <code>[ball]/rklballspells</code> ... Keep only the pack folders you want in <code>[spells]</code>; <code>ensure [spells]</code> starts what is there.',
         'Or start them one by one: in the <a href="#spells">Spells</a> section tick <b>On my server</b> on the spells you want, then untick <b>I want every spell</b> in the <a href="#install">install guide</a>: it writes one <code>ensure</code> line per pack. Paste them into server.cfg instead of <code>ensure [spells]</code>.',

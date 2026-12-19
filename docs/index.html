@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/guide.css?v=8">
+<link rel="stylesheet" href="assets/guide.css?v=9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='%23d8b25a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -18,7 +18,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
   <a class="brand" href="#overview">RKL <span>Spell System</span> <small>Guide</small></a>
-  <span class="badge">rklspellcore 2.37.4</span>
+  <span class="badge">rklspellcore 2.37.7</span>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search: how to, spells, words, settings ... ( / )" autocomplete="off" aria-label="Search the guide">
@@ -58,11 +58,11 @@
 <section id="overview">
   <div class="hero">
     <h1>RKL Spell System</h1>
-    <p class="lead">Magic for your FiveM server: 108 spells in 15 spell packs, each with its own effects and animations, a spell book (the
+    <p class="lead">Magic for your FiveM server: 109 spells in 15 spell packs, each with its own effects and animations, a spell book (the
       <span class="term">grimoire</span>) with skill trees, mana, a hotbar or a spell wheel, and an in-game editor (the
       <span class="term">Architect</span>) so you can change everything <b>without coding</b>.</p>
     <div class="stats">
-      <div class="stat"><b id="statSpells">108</b><span>spells</span></div>
+      <div class="stat"><b id="statSpells">109</b><span>spells</span></div>
       <div class="stat"><b id="statGroups">15</b><span>spell packs</span></div>
       <div class="stat"><b>20</b><span>class packs (add-ons)</span></div>
       <div class="stat"><b>5</b><span>looks for the grimoire</span></div>
@@ -96,17 +96,18 @@
 
   <h3>New in this version</h3>
   <div class="cards">
-    <div class="card"><h4>15 spell packs</h4><p>The 108 spells now come in 15 packs, one per kind (Blast, Ball, Shoot ...): 15 folders instead of 108. Start only the packs you want (<a href="#how-some">how</a>).</p></div>
+    <div class="card"><h4>Super Portal</h4><p>Save up to three places and open a great stone gate to one of them. <code>/portal</code> opens a window to manage your places (<a href="#superportal">see it</a>).</p></div>
+    <div class="card"><h4>New looks</h4><p>Fuller breaths, balls charged overhead with both hands, rings that climb around the circle spells, and a look of its own for every Conjure and Support spell.</p></div>
+    <div class="card"><h4>Two spells moved</h4><p>Arcane Bolt and Void Slice are in the Game-Inspired pack now. The grimoire moves them by itself; players keep what they learned.</p></div>
+    <div class="card"><h4>15 spell packs</h4><p>The spells come in 15 packs, one per kind (Blast, Ball, Shoot ...): 15 folders instead of one per spell. Start only the packs you want (<a href="#how-some">how</a>).</p></div>
     <div class="card"><h4>Only what you have</h4><p>Spells of a pack your server does not have are hidden from the trees, the Codex, shops and altars. Tree lines step over them.</p></div>
     <div class="card"><h4>Classes are an option</h4><p>A new server starts with no classes: every player can learn every tree. Switch classes on when you want them (<a href="#how-classes">how</a>).</p></div>
     <div class="card"><h4>Clean slate</h4><p>One command empties the school trees, so you can build your own trees from the spells (<a href="#how-cleanslate">how</a>).</p></div>
-    <div class="card"><h4>Spell clash</h4><p>Fire a ball, shot or beam at someone who fires one back: the two spells lock, a bar shows up and the faster hammering wins (<a href="#clash">see it</a>).</p></div>
-    <div class="card"><h4>Real blasts and rocks</h4><p>Blasts with our own fire, smoke and rubble, and earth spells that throw our own broken rock chunks.</p></div>
+    <div class="card"><h4>Spell clash</h4><p>Fire a ball, shot or beam at someone who fires one back: the two spells lock, a bar shows up and the faster hammering wins. Snakes fight as whole snakes (<a href="#clash">see it</a>).</p></div>
     <div class="card"><h4>Spell test switch</h4><p><code>/spelltest</code> only works after an admin turns it on in Settings &gt; SPELL TEST. Off on a new server (<a href="#how-spelltest">how</a>).</p></div>
     <div class="card"><h4>Altars teach any spell</h4><p>The altar picker has tabs (Spells, Class spells, Passives &amp; talents), and an altar can teach a spell that sits in no tree (<a href="#how-altar">how</a>).</p></div>
-    <div class="card"><h4>Mock battles</h4><p>NPC fighters now heal their team, raise Protego and clash spells. A hit during a clash loses it (<a href="#how-mockbattle">how</a>).</p></div>
   </div>
-  <p class="count">Added in 2.35: the spell wheel (<a href="#how-wheel">how</a>), the Realm HUD, skill slots one by one (<a href="#how-hud">how</a>), spell areas (<a href="#how-area">how</a>), 7 new spells, the Ironthorn look, the altar book, 20 class packs and <code>/heals</code>.</p>
+  <p class="count">Also new since 2.35: blasts with real fire, smoke and rubble, mock battles (<a href="#how-mockbattle">how</a>), the spell wheel (<a href="#how-wheel">how</a>), the Realm HUD, skill slots one by one (<a href="#how-hud">how</a>), spell areas (<a href="#how-area">how</a>), 7 new spells, the Ironthorn look, the altar book, 20 class packs and <code>/heals</code>.</p>
 </section>
 
 <!-- ============================================================ INSTALL -->
@@ -193,7 +194,7 @@
     <li>
       <h4>Restart the server and check the console <label class="tick"><input type="checkbox"> done</label></h4>
       <p>Restart the whole server. In the <span class="term">server console</span> (txAdmin: <b>Live Console</b>) you should see:</p>
-<pre><code>[rklspellcore] 2.37.4 started
+<pre><code>[rklspellcore] 2.37.7 started
 [rklspellcore] ready: framework esx, catalog v1</code></pre>
       <p>The first start makes its own tables in the <span class="term">database</span> and fills in every spell. You don't import anything by hand. Each pack also prints one line the first time it starts, like <code>rklblastspells: 8 spell(s) now cast by the pack</code>.</p>
       <details class="help"><summary>I see red errors instead</summary><div>Most common: <code>oxmysql</code> is missing or starts after rklspellcore (fix the order in step 3), or a folder was copied one level too deep (the folder must contain <code>fxmanifest.lua</code> directly). See <a href="#faq">Problems &amp; fixes</a>.</div></details>
@@ -257,7 +258,18 @@
     <tr><td>Breaths</td><td>You stand still; the breath follows where you look.</td></tr>
     <tr><td>Prison Hand / Prison Tree</td><td>Holds the target in place for a few seconds. A shield spell frees them.</td></tr>
     <tr><td>Portal</td><td>Two gates open: walk into one, come out of the other.</td></tr>
+    <tr><td>Super Portal</td><td>Save your places with <code>/portal</code> first. The cast opens a stone gate to the place you chose (<a href="#superportal">below</a>).</td></tr>
   </table></div>
+
+  <h3 id="superportal"><img src="img/spells/rklspellsuperportal.webp" width="32" height="32" alt="" style="vertical-align:middle;margin-right:8px">Super Portal</h3>
+  <p>Travel between places you saved yourself. The places belong to your character and stay after a restart.</p>
+  <ol>
+    <li>Go where you want to arrive, type <code>/portal</code> and press <b>SAVE HERE</b>. You can save three places and give them names.</li>
+    <li>Go anywhere else (at least 30 m away) and cast Super Portal. A stone gate rises in front of you and another one at your place.</li>
+    <li>Walk up the steps into the light. You come out of the other gate. The gates stay open for 30 seconds, work both ways, and other players can walk through too.</li>
+  </ol>
+  <figure class="shot" data-shot="portal"></figure>
+  <p class="count">No place saved yet? Your first cast saves where you stand and gives your mana back. You must be on foot to walk through. Want a key for the window? GTA Settings &gt; Key Bindings &gt; FiveM: look for "Super Portal". Server owners: <a href="#how-superportal">Set up Super Portal</a>.</p>
 
   <h3 id="clash">Spell clash</h3>
   <p>Fire a ball, a shot, a snake, a thrown weapon or a beam at a player who fires one back at you at nearly the same moment, and the two spells lock in mid-air between you. Above the clash you see which spells meet (for example <b>Fireball VS Water Ball</b>), and a bar shows up:</p>
@@ -275,7 +287,7 @@
   <h2>All spells</h2>
   <p class="lead">Click any spell to see what it does, its numbers and the pack it comes in. Tick "On my server" on the ones you want and the <a href="#install">install guide</a> writes the start lines of their packs. The <b>Class spells</b> tab has every spell of the 20 class packs.</p>
   <div class="tabs" data-group="spk">
-    <button class="on" data-tab="base" type="button">Spells (<span id="tabBaseN">108</span>)</button>
+    <button class="on" data-tab="base" type="button">Spells (<span id="tabBaseN">109</span>)</button>
     <button data-tab="cls" type="button" id="tabCls">Class spells (<span id="tabClsN">216</span>)</button>
   </div>
   <div class="tabpane on" data-group="spk" data-tab="base">
@@ -335,7 +347,7 @@
   </div>
   <div class="tabpane on" data-group="gr" data-tab="tree">
     <p>Players earn XP, level up, get <span class="term">skill points</span> and spend them here. There is one tree per <span class="term">school</span>.</p>
-    <p>A new server has nine school trees holding the 108 spells. Spells of packs your server does not have are left out, and a tree's lines step over them, so the first spell of a pack you have becomes a start of its tree. Want your own trees instead? Empty them with a <a href="#how-cleanslate">clean slate</a>.</p>
+    <p>A new server has nine school trees holding 108 of the 109 spells (you place <a href="#how-superportal">Super Portal</a> yourself). Spells of packs your server does not have are left out, and a tree's lines step over them, so the first spell of a pack you have becomes a start of its tree. Want your own trees instead? Empty them with a <a href="#how-cleanslate">clean slate</a>.</p>
     <figure class="shot" data-shot="tree"></figure>
     <p><b>Right-click</b> a node to learn it or rank it up (the same as its LEARN button). The spell's <b>HOW TO LEARN</b> box lists every way to get it.</p>
     <p>Other ways to learn a spell: an altar in the world (a small rune trial), a shop, a tome item, or an admin gives it.</p>
@@ -764,7 +776,7 @@ end)</code></pre>
   <p class="lead">Every word this guide uses, in plain language.</p>
   <div class="toolbar"><input type="search" id="glossSearch" placeholder="Find a word ..." aria-label="Find a word"></div>
   <dl class="gloss" id="glossList"></dl>
-  <footer>RKL Spell System &middot; guide for rklspellcore 2.37.4 &middot; <a href="https://github.com/rklgaming/spellsystem">github.com/rklgaming/spellsystem</a></footer>
+  <footer>RKL Spell System &middot; guide for rklspellcore 2.37.7 &middot; <a href="https://github.com/rklgaming/spellsystem">github.com/rklgaming/spellsystem</a></footer>
 </section>
 
 </main>
@@ -779,7 +791,7 @@ end)</code></pre>
   <div class="dlg-body" id="dlgBody"></div>
 </dialog>
 
-<script src="assets/visual.js?v=8"></script>
-<script src="assets/guide.js?v=8"></script>
+<script src="assets/visual.js?v=9"></script>
+<script src="assets/guide.js?v=9"></script>
 </body>
 </html>
